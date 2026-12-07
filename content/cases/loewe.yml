@@ -68,6 +68,11 @@ blocks:
   alt: 'Дизайн-система фильма: шрифт, цвета, 3D-материалы'
   caption: 'Дизайн-система фильма: шрифт, цвета, материалы'
   size: full
+- type: media
+  file: /assets/media/loewe/speaker-close.jpg
+  alt: Крупный план акустической ткани колонки LOEWE
+  caption: 'Фактура важнее слов: ткань, металл, свет'
+  size: full
 - type: photo_text
   image: /assets/media/loewe/speaker.jpg
   alt: Колонка LOEWE klang mr
@@ -77,6 +82,12 @@ blocks:
   label: иллюстрации
   height: medium
   items:
+  - file: /assets/media/loewe/parts.jpg
+    alt: 'Рисунок: детали радиоприёмника'
+    caption: Детали — от руки
+  - file: /assets/media/loewe/circuits.jpg
+    alt: 'Рисунки: схемы и платы'
+    caption: Схемы и платы
   - file: /assets/media/loewe/icons-dark.jpg
     alt: Иллюстрации для фильма LOEWE на тёмном фоне
   - file: /assets/media/loewe/icons-light.jpg
@@ -99,3 +110,9 @@ blocks:
 credits:
 - name: Сергей Кондык
   role: сценарий, стилистика, арт-дирекшен, анимация
+- name: Татьяна Сорокина
+  role: продюсер
+- name: Антон Луговской
+  role: графический дизайн
+- name: Денис Данин (Артман)
+  role: поддержка проекта
