@@ -160,7 +160,6 @@
     box.addEventListener('pointermove', aim);
     box.addEventListener('pointerleave', () => cancelAnimationFrame(raf));
   });
-  $$('[data-reel-btn]').forEach(b => b.addEventListener('click', () => openReel(b.dataset.video, b.dataset.poster)));
 
   /* полноэкранный плеер: звук включён, громкость 50%, интерфейс гаснет через 3 с */
   let idleT = null;
@@ -303,15 +302,6 @@
       }
     } catch (e) {}
   })();
-  const days = [
-    'Воскресенье. Отдыхаю, отвечу в понедельник.',
-    'Понедельник. Хорошее время начать проект.',
-    'Вторник. Самый рабочий день недели.',
-    'Среда. Половина недели позади.',
-    'Четверг. Успеем до выходных.',
-    'Пятница. Отличный день для брифа.',
-    'Суббота. Я у моря, но почта работает.'
-  ];
   const pool = {
     morning: ['Утро, пью чай и смотрю почту.'],
     day: ['Идёт рендер. Можно писать — отвечу между кадрами.', 'Рисую раскадровку карандашом.', 'На созвоне с клиентом. Напишите — перезвоню.', 'Анимирую. Почта работает.'],
@@ -335,13 +325,7 @@
       : hh < 8 ? 'night' : hh < 10 ? 'morning' : hh < 13 ? 'day' : hh < 14 ? 'lunch' : hh < 18 ? 'afternoon' : hh < 22 ? 'evening' : 'night';
     const d = new Date(); const seed = d.getUTCFullYear() * 1e5 + (d.getUTCMonth() + 1) * 1e3 + d.getUTCDate() * 30 + hh;
     $$('[data-place]').forEach(el => (el.textContent = `Геленджик · ${time} · море ${SEA}`));
-    // в меню — без «Ушёл за детьми», в футере — полный набор
-    const MENU_SKIP = ['Ушёл за детьми, почта работает.'];
-    $$('[data-now]').forEach(el => {
-      const list = el.closest('.menu') ? pool[slot].filter(s => !MENU_SKIP.includes(s)) : pool[slot];
-      el.textContent = pick(list.length ? list : pool[slot], seed);
-    });
-    $$('[data-today]').forEach(el => (el.textContent = days[wd]));
+    $$('[data-now]').forEach(el => (el.textContent = pick(pool[slot], seed)));
   };
   updateStatus(); setInterval(updateStatus, 30000);
   $$('[data-year]').forEach(el => (el.textContent = new Date().getFullYear()));
