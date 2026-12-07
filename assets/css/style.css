@@ -520,3 +520,4 @@ body.is-lab{background-color:var(--bg);
 .reel__frame{position:absolute;inset:60px var(--m) var(--m);width:calc(100% - 2*var(--m));height:calc(100% - 60px - var(--m));border:0}
 .reel.is-vimeo .player{display:none}
 .case-film>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.status__now.is-off::before{background:#a99bff}

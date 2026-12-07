@@ -401,9 +401,14 @@
   })();
   const pool = {
     morning: ['Утро, пью чай и смотрю почту.'],
-    day: ['Идёт рендер. Можно писать — отвечу между кадрами.', 'Рисую раскадровку карандашом.', 'На созвоне с клиентом. Напишите — перезвоню.', 'Анимирую. Почта работает.'],
+    day: ['Рисую раскадровку карандашом. Но я на связи.', 'Моделирую сборочный механизм. Сложно, но вроде что-то получается.',
+      'Сижу, вдохновляюсь новыми кейсами на Behance.', 'Настраиваю материалы в Houdini. Пишите, звоните.',
+      'Слушаю Daft Punk и рисую скетч для 3D-иллюстрации. Я на связи.', 'Стою и смотрю в окно. Сегодня необычайно красивые облака.',
+      'Идёт рендер. Вроде что-то красивое вырисовывается.', 'Заполняю бухгалтерские бумажки. Не люблю, но заполняю.'],
     lunch: ['Обед. Ненадолго. Но я на связи.'],
-    afternoon: ['Идёт рендер. Можно писать — отвечу между кадрами.', 'Паяю что-то для Лаборатории.', 'Собираю адаптации. Почта работает.', 'Ушёл за детьми, почта работает.', 'Снимаю на набережной. Почта в кармане.'],
+    afternoon: ['Паяю что-то для Лаборатории.', 'Собираю адаптации. Телефон и почта работают.',
+      'Ушёл за детьми в сад, скоро вернусь.', 'Снимаю на набережной. Я на связи.',
+      'Идёт рендер. Вроде что-то красивое вырисовывается.', 'Моделирую сборочный механизм. Сложно, но вроде что-то получается.'],
     evening: ['Вечер, монтирую под музыку.', 'Смотрю на море и думаю над идеей.'],
     night: ['Ночь. Отвечу утром — или пишите в Telegram.'],
     weekend: ['Выходной, у моря. Срочное — в Telegram.']
@@ -414,6 +419,14 @@
     const wd = new Date(new Date().toLocaleString('en-US', { timeZone: TZ })).getDay();
     return { hh: +o.hour, time: `${o.hour}:${o.minute}`, wd };
   };
+  // сезонное: в декабре — новогодние кейвижуалы, во второй половине декабря — итоги года
+  const seasonal = () => {
+    const d = new Date(new Date().toLocaleString('en-US', { timeZone: TZ }));
+    const out = [];
+    if (d.getMonth() === 11) out.push('Работаю над новогодними кейвижуалами. Скоро покажу.');
+    if (d.getMonth() === 11 && d.getDate() >= 15) out.push('Подвожу итоги года.');
+    return out;
+  };
   const pick = (arr, seed) => arr[Math.abs(Math.sin(seed) * 10000 | 0) % arr.length];
   const updateStatus = () => {
     const { hh, time, wd } = parts();
@@ -422,7 +435,9 @@
       : hh < 8 ? 'night' : hh < 10 ? 'morning' : hh < 13 ? 'day' : hh < 14 ? 'lunch' : hh < 18 ? 'afternoon' : hh < 22 ? 'evening' : 'night';
     const d = new Date(); const seed = d.getUTCFullYear() * 1e5 + (d.getUTCMonth() + 1) * 1e3 + d.getUTCDate() * 30 + hh;
     $$('[data-place]').forEach(el => (el.textContent = `Геленджик · ${time} · море ${SEA}`));
-    $$('[data-now]').forEach(el => (el.textContent = pick(pool[slot], seed)));
+    const list = (slot === 'day' || slot === 'afternoon') ? [...pool[slot], ...seasonal()] : pool[slot];
+    const off = slot === 'night' || slot === 'weekend';         // ночь и выходные — лампочка фиолетовая
+    $$('[data-now]').forEach(el => { el.textContent = pick(list, seed); el.classList.toggle('is-off', off); });
   };
   updateStatus(); setInterval(updateStatus, 30000);
   $$('[data-year]').forEach(el => (el.textContent = new Date().getFullYear()));
