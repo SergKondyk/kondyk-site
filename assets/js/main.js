@@ -258,7 +258,28 @@
 
   /* ---------- Живой статус: время в Геленджике, день недели, «что сейчас» ---------- */
   const TZ = 'Europe/Moscow';                 // Геленджик живёт по московскому времени
-  const SEA = '+11°';                         // температура моря: пока вручную
+  // Температура моря: живые данные Open-Meteo (бухта Геленджика), кэш 3 часа.
+  // Пока ответа нет — среднее по месяцу.
+  const SEA_AVG = [8, 8, 9, 12, 17, 22, 25, 26, 22, 18, 14, 11];
+  const fmtSea = t => `${t > 0 ? '+' : ''}${Math.round(t)}°`;
+  let SEA = fmtSea(SEA_AVG[new Date().getMonth()]);
+  (async () => {
+    await null; // дождаться объявления updateStatus ниже
+    const KEY = 'kondyk-sea';
+    try {
+      const c = JSON.parse(localStorage.getItem(KEY) || 'null');
+      if (c && Date.now() - c.at < 3 * 3600e3) { SEA = fmtSea(c.t); return updateStatus(); }
+    } catch (e) {}
+    try {
+      const r = await fetch('https://marine-api.open-meteo.com/v1/marine?latitude=44.55&longitude=38.05&current=sea_surface_temperature&timezone=Europe%2FMoscow');
+      const t = (await r.json())?.current?.sea_surface_temperature;
+      if (typeof t === 'number') {
+        SEA = fmtSea(t);
+        try { localStorage.setItem(KEY, JSON.stringify({ t, at: Date.now() })); } catch (e) {}
+        updateStatus();
+      }
+    } catch (e) {}
+  })();
   const days = [
     'Воскресенье. Отдыхаю, отвечу в понедельник.',
     'Понедельник. Хорошее время начать проект.',
