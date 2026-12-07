@@ -258,7 +258,7 @@
       $('.lightbox__count', lb).textContent = `${String(cur + 1).padStart(2, '0')} / ${String(tiles.length).padStart(2, '0')}`;
     };
     const open = i => { show(i); lb.classList.add('is-open'); lb.setAttribute('aria-hidden', 'false'); lenis && lenis.stop(); lb._tiles = { show: d => show(cur + d) }; };
-    tiles.forEach((t, i) => { t.addEventListener('click', () => open(i)); t.addEventListener('keydown', e => { if (e.key === 'Enter') open(i); }); });
+    tiles.forEach((t, i) => { t.addEventListener('click', e => { open(i); lb._aim && lb._aim(e); }); t.addEventListener('keydown', e => { if (e.key === 'Enter') open(i); }); });
     // курсор-плашка «Увеличить», как «Смотреть»
     if (!touch) {
       const grid = $('.mosaic__grid', sec);
@@ -277,7 +277,21 @@
     }
     if (!lb._bound) {
       lb._bound = true;
-      const close = () => { lb.classList.remove('is-open'); lb.setAttribute('aria-hidden', 'true'); $('.lightbox__media', lb).innerHTML = ''; lenis && lenis.start(); };
+      const close = () => { lb.classList.remove('is-open', 'is-hover'); lb.setAttribute('aria-hidden', 'true'); $('.lightbox__media', lb).innerHTML = ''; lenis && lenis.start(); };
+      // курсор-плашка «Закрыть» — в той же стилистике, что «Увеличить»
+      if (!touch) {
+        lb.insertAdjacentHTML('beforeend', '<div class="hc hc--bg" aria-hidden="true"></div><div class="hc hc--fg" aria-hidden="true">Закрыть</div>');
+        const bg = $('.hc--bg', lb), fg = $('.hc--fg', lb);
+        let px = 0, py = 0, cx = 0, cy = 0, raf = 0;
+        const aim = e => { cx = e.clientX - fg.offsetWidth / 2; cy = e.clientY - 22; };
+        const loop = () => { px += (cx - px) * .22; py += (cy - py) * .22; const t = `${px.toFixed(1)}px ${py.toFixed(1)}px`; bg.style.translate = t; fg.style.translate = t; raf = lb.classList.contains('is-open') ? requestAnimationFrame(loop) : 0; };
+        lb.addEventListener('pointermove', e => {
+          aim(e);
+          if (!lb.classList.contains('is-hover')) { bg.style.setProperty('--w', fg.offsetWidth + 'px'); px = cx; py = cy; lb.classList.add('is-hover'); }
+          if (!raf) raf = requestAnimationFrame(loop);
+        });
+        lb._aim = e => { aim(e); bg.style.setProperty('--w', fg.offsetWidth + 'px'); px = cx; py = cy; lb.classList.add('is-hover'); if (!raf) raf = requestAnimationFrame(loop); };
+      }
       lb.addEventListener('click', close);
       addEventListener('keydown', e => {
         if (!lb.classList.contains('is-open')) return;

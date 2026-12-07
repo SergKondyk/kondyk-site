@@ -50,7 +50,7 @@ blocks:
 - type: mosaic
   label: архив
   text: 'С этим пришлось работать: семейные фото, этикетки, плакаты и старая реклама. Здесь — лишь малая часть архива: каждую карточку нужно было найти, почистить и вписать в историю.'
-  note: 14 из сотен снимков
+  note: 13 из сотен снимков
   items:
   - file: /assets/media/gancia/archive-tasting.jpg
     caption: Дегустация
@@ -104,10 +104,6 @@ blocks:
   - file: /assets/media/gancia/poster-bianco.jpg
     caption: Постер Vermouth Bianco Gancia
     alt: 'Архив Gancia: постер vermouth bianco gancia'
-    shape: auto
-  - file: /assets/media/gancia/archive-asti-label.jpg
-    caption: Этикетка Asti Spumante
-    alt: 'Архив Gancia: этикетка asti spumante'
     shape: auto
 - type: text
   label: коллаж
