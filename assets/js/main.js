@@ -280,7 +280,7 @@
       const close = () => { lb.classList.remove('is-open', 'is-hover'); lb.setAttribute('aria-hidden', 'true'); $('.lightbox__media', lb).innerHTML = ''; lenis && lenis.start(); };
       // курсор-плашка «Закрыть» — в той же стилистике, что «Увеличить»
       if (!touch) {
-        lb.insertAdjacentHTML('beforeend', '<div class="hc hc--bg" aria-hidden="true"></div><div class="hc hc--fg" aria-hidden="true">Закрыть</div>');
+        lb.insertAdjacentHTML('beforeend', '<div class="hc hc--bg" aria-hidden="true"></div><div class="hc hc--fg hc--x" aria-hidden="true" title="Закрыть"><i></i></div>');
         const bg = $('.hc--bg', lb), fg = $('.hc--fg', lb);
         let px = 0, py = 0, cx = 0, cy = 0, raf = 0;
         const aim = e => { cx = e.clientX - fg.offsetWidth / 2; cy = e.clientY - 22; };

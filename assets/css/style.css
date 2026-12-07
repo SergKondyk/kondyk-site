@@ -556,8 +556,11 @@ body.is-lab{background-color:var(--bg);
 .lightbox img,.lightbox video{max-width:calc(100vw - 2*var(--m));max-height:calc(100vh - 120px);object-fit:contain}
 .lightbox__cap{position:absolute;left:var(--m);bottom:24px;font:400 12px/1.4 var(--mono);color:#bdb8b0}
 .lightbox__count{position:absolute;right:var(--m);bottom:24px;font:400 12px/1.4 var(--mono);color:#8f8a82}
-.mosaic .hc--bg,.lightbox .hc--bg{background:#fff;mix-blend-mode:normal}
-.mosaic .hc--fg,.lightbox .hc--fg{color:#161616}
+.mosaic .hc--fg,.lightbox .hc--fg{mix-blend-mode:difference;color:#fff}   /* текст читается и на светлом, и на тёмном */
+.lightbox .hc--x{width:44px;padding:0;justify-content:center}
+.lightbox .hc--x i{position:relative;width:18px;height:18px;display:block}
+.lightbox .hc--x i::before,.lightbox .hc--x i::after{content:"";position:absolute;left:50%;top:50%;width:22px;height:1px;background:currentColor;translate:-50% -50%}
+.lightbox .hc--x i::before{rotate:45deg}.lightbox .hc--x i::after{rotate:-45deg}
 @media (hover:none){.mosaic__tile{cursor:pointer}}
 .credits__cols.has-client li{grid-template-columns:1fr;gap:2px}
 @media (max-width:820px){
