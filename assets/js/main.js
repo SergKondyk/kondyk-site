@@ -235,7 +235,7 @@
     };
     const stop = () => {
       clearTimeout(loadT); card.classList.remove('is-loading');
-      if (v) { v.pause(); if (!card.hasAttribute('data-autoplay')) { card.classList.remove('is-playing'); v.currentTime = 0; } }
+      if (v) v.pause();                   // замирает на текущем кадре; при наведении — продолжает с того же места
       if (slides.length) { clearInterval(timer); slides.forEach(s => s.classList.remove('is-on')); slides[0].classList.add('is-on'); idx = 0; }
     };
     if (touch || card.hasAttribute('data-autoplay')) {
