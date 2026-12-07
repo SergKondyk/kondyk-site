@@ -161,56 +161,81 @@
     box.addEventListener('pointerleave', () => cancelAnimationFrame(raf));
   });
 
-  /* ---------- Карусель: тянуть мышкой, листать тачпадом, свайп на телефоне ---------- */
+  /* ---------- Карусель: плавная лента с инерцией (как прокрутка страницы) ---------- */
   $$('[data-carousel]').forEach(sec => {
-    const track = $('[data-track]', sec), items = $$('.carousel__item', track), count = $('[data-count]', sec);
+    const track = $('[data-track]', sec), rail = $('[data-rail]', sec), items = $$('.carousel__item', rail), count = $('[data-count]', sec);
     if (!items.length) return;
     const pad = n => String(n).padStart(2, '0');
-    const nearest = x => items.reduce((best, it, i) => Math.abs(it.offsetLeft - track.offsetLeft - x - pad0()) < Math.abs(items[best].offsetLeft - track.offsetLeft - x - pad0()) ? i : best, 0);
-    const pad0 = () => parseFloat(getComputedStyle(track).paddingLeft) || 0;
-    const upd = () => { if (count) count.textContent = `${pad(nearest(track.scrollLeft) + 1)} / ${pad(items.length)}`; };
-    track.addEventListener('scroll', () => requestAnimationFrame(upd), { passive: true });
-    // горизонтальный жест тачпада — карусели, вертикальный — странице
-    track.addEventListener('wheel', e => { if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) e.stopPropagation(); }, { passive: true });
+    const setCount = x => {
+      if (!count) return;
+      let i = 0; items.forEach((it, k) => { if (it.offsetLeft - items[0].offsetLeft <= x + 40) i = k; });
+      const t = `${pad(i + 1)} / ${pad(items.length)}`; if (count.textContent !== t) count.textContent = t;
+    };
+    if (touch) {                       // телефон: родная прокрутка, только счётчик
+      track.addEventListener('scroll', () => setCount(track.scrollLeft), { passive: true });
+      return;
+    }
+    let x = 0, tx = 0, raf = 0, max = 0;
+    const measure = () => { max = Math.max(0, rail.scrollWidth - track.clientWidth); tx = Math.min(max, Math.max(0, tx)); };
+    const loop = () => {
+      x += (tx - x) * 0.09;                                    // мягкое догоняние, как у Lenis
+      if (Math.abs(tx - x) < 0.3) x = tx;
+      rail.style.transform = `translate3d(${-x.toFixed(2)}px,0,0)`;
+      setCount(x);
+      raf = x !== tx || down ? requestAnimationFrame(loop) : 0;
+    };
+    const kick = () => { if (!raf) raf = requestAnimationFrame(loop); };
+    const go = v => { tx = Math.min(max, Math.max(0, v)); kick(); };
+    measure(); addEventListener('resize', () => { measure(); go(tx); });
+    items.forEach(it => $$('img', it).forEach(im => im.complete || im.addEventListener('load', measure, { once: true })));
+
+    // тачпад: горизонтальный жест листает ленту, вертикальный — страницу
+    track.addEventListener('wheel', e => {
+      if (Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return;
+      e.preventDefault(); e.stopPropagation(); go(tx + e.deltaX);
+    }, { passive: false });
+    // клавиатура: к следующему / предыдущему кадру
     track.addEventListener('keydown', e => {
       if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
-      e.preventDefault(); const i = Math.max(0, Math.min(items.length - 1, nearest(track.scrollLeft) + (e.key === 'ArrowRight' ? 1 : -1)));
-      track.scrollTo({ left: items[i].offsetLeft - track.offsetLeft - pad0(), behavior: 'smooth' });
+      e.preventDefault();
+      const offs = items.map(it => it.offsetLeft - items[0].offsetLeft);
+      const next = e.key === 'ArrowRight' ? offs.find(o => o > tx + 5) : [...offs].reverse().find(o => o < tx - 5);
+      go(next ?? (e.key === 'ArrowRight' ? max : 0));
     });
-    if (touch) return;
-    // курсор-плашка «тянуть», как «Смотреть»
-    sec.classList.add('dragzone');
-    sec.insertAdjacentHTML('beforeend', '<div class="hc hc--bg" aria-hidden="true"></div><div class="hc hc--fg" aria-hidden="true">‹ тянуть ›</div>');
-    const bg = $('.hc--bg', sec), fg = $('.hc--fg', sec);
-    let px = 0, py = 0, tx = 0, ty = 0, raf = 0;
-    const aim = e => { const r = sec.getBoundingClientRect(); tx = e.clientX - r.left - fg.offsetWidth / 2; ty = e.clientY - r.top - 22; };
-    const loop = () => { px += (tx - px) * .22; py += (ty - py) * .22; const t = `${px.toFixed(1)}px ${py.toFixed(1)}px`; bg.style.translate = t; fg.style.translate = t; raf = requestAnimationFrame(loop); };
-    track.addEventListener('pointerenter', e => { bg.style.setProperty('--w', fg.offsetWidth + 'px'); aim(e); px = tx; py = ty; cancelAnimationFrame(raf); loop(); sec.classList.add('is-hover'); });
-    track.addEventListener('pointerleave', () => { cancelAnimationFrame(raf); sec.classList.remove('is-hover'); });
-    // перетаскивание с инерцией и доводкой до ближайшего кадра
-    let down = false, sx = 0, sl = 0, lx = 0, lt = 0, vel = 0, moved = 0;
+
+    // перетаскивание мышкой: лента идёт за курсором, после отпускания — плавный выбег
+    let down = false, sx = 0, st = 0, moved = 0, samples = [];
     track.addEventListener('pointerdown', e => {
       if (e.pointerType !== 'mouse' || e.button !== 0) return;
-      down = true; moved = 0; sx = lx = e.clientX; sl = track.scrollLeft; lt = performance.now(); vel = 0;
-      track.setPointerCapture(e.pointerId);
+      down = true; moved = 0; sx = e.clientX; st = tx; samples = [[e.clientX, performance.now()]];
+      track.setPointerCapture(e.pointerId); kick();
     });
     track.addEventListener('pointermove', e => {
       aim(e);
       if (!down) return;
       const dx = e.clientX - sx; moved = Math.max(moved, Math.abs(dx));
-      if (moved > 4) track.classList.add('is-drag');
-      track.scrollLeft = sl - dx;
-      const now = performance.now(); vel = (e.clientX - lx) / Math.max(1, now - lt); lx = e.clientX; lt = now;
+      if (moved > 3) track.classList.add('is-drag');
+      tx = Math.min(max + 80, Math.max(-80, st - dx));      // небольшой «резиновый» запас у краёв
+      samples.push([e.clientX, performance.now()]); if (samples.length > 6) samples.shift();
     });
     const end = () => {
-      if (!down) return; down = false;
-      const target = track.scrollLeft - vel * 260;
-      track.classList.remove('is-drag');
-      const i = nearest(target);
-      track.scrollTo({ left: items[i].offsetLeft - track.offsetLeft - pad0(), behavior: 'smooth' });
+      if (!down) return; down = false; track.classList.remove('is-drag');
+      const [a, b] = [samples[0], samples[samples.length - 1]];
+      const v = (b[0] - a[0]) / Math.max(16, b[1] - a[1]);  // px/мс по последним движениям
+      go(tx - v * 320);                                      // выбег, потом мягкая остановка
     };
     track.addEventListener('pointerup', end); track.addEventListener('pointercancel', end);
-    track.addEventListener('click', e => { if (moved > 4) { e.preventDefault(); e.stopPropagation(); } }, true);
+    track.addEventListener('click', e => { if (moved > 3) { e.preventDefault(); e.stopPropagation(); } }, true);
+
+    // курсор-плашка «тянуть», как «Смотреть»
+    sec.classList.add('dragzone');
+    sec.insertAdjacentHTML('beforeend', '<div class="hc hc--bg" aria-hidden="true"></div><div class="hc hc--fg" aria-hidden="true">‹ тянуть ›</div>');
+    const bg = $('.hc--bg', sec), fg = $('.hc--fg', sec);
+    let px = 0, py = 0, cx = 0, cy = 0, craf = 0;
+    function aim(e) { const r = sec.getBoundingClientRect(); cx = e.clientX - r.left - fg.offsetWidth / 2; cy = e.clientY - r.top - 22; }
+    const cloop = () => { px += (cx - px) * .22; py += (cy - py) * .22; const t = `${px.toFixed(1)}px ${py.toFixed(1)}px`; bg.style.translate = t; fg.style.translate = t; craf = requestAnimationFrame(cloop); };
+    track.addEventListener('pointerenter', e => { bg.style.setProperty('--w', fg.offsetWidth + 'px'); aim(e); px = cx; py = cy; cancelAnimationFrame(craf); cloop(); sec.classList.add('is-hover'); });
+    track.addEventListener('pointerleave', () => { cancelAnimationFrame(craf); sec.classList.remove('is-hover'); });
   });
 
   /* полноэкранный плеер: звук включён, громкость 50%, интерфейс гаснет через 3 с */

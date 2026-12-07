@@ -304,7 +304,9 @@ function block(ctx, b) {
       <span class="carousel__count mono" data-count>01 / ${String(items.length).padStart(2, '0')}</span>
     </div>
     <div class="carousel__track" data-track tabindex="0" aria-label="Карусель: листайте вбок">
+      <div class="carousel__rail" data-rail>
       ${items.map(i => `<figure class="carousel__item">${mediaEl(ctx, i.file, i.poster, i.alt || i.caption, { attrs: ' draggable="false"' })}${i.caption ? `<figcaption>${typo(i.caption)}</figcaption>` : ''}</figure>`).join('\n      ')}
+      </div>
     </div>
   </section>`;
     }
