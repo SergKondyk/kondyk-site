@@ -57,19 +57,41 @@ blocks:
   - file: /assets/media/barilla/oil.jpg
     alt: Масло, сыр, специи
 - type: text
-  label: скетчи
-  text: С этого всё началось — с карандашных набросков, по которым потом рисовались иллюстрации и собирался интерфейс.
-  quiet: true
+  label: процесс
+  text: Всё начиналось с бумаги и карандаша. Тосканский пейзаж для фона — сначала красками на бумаге, потом в линию.
+  quiet: false
+- type: pair
+  left: /assets/media/barilla/landscape-paint.jpg
+  left_alt: Тосканский пейзаж, написанный красками от руки
+  left_caption: Пейзаж красками
+  right: /assets/media/barilla/landscape-pencil.jpg
+  right_alt: Тот же пейзаж в линию для фона интерфейса
+  right_caption: И он же в линию — для фона
+  split: equal
 - type: carousel
   label: скетчи
   height: small
   items:
+  - file: /assets/media/barilla/pot-funnel.jpg
+    alt: 'Скетч: кастрюля и воронка'
+    caption: Как готовят песто
+  - file: /assets/media/barilla/jars.jpg
+    alt: 'Скетч: руки и банки на конвейере'
+    caption: Банки на конвейере
+  - file: /assets/media/barilla/table-color.jpg
+    alt: 'Цветной эскиз: паста, пицца, песто'
+    caption: Стол в цвете
   - file: /assets/media/barilla/sketch-1.jpg
     alt: Скетч 1
   - file: /assets/media/barilla/sketch-2.jpg
     alt: Скетч 2
   - file: /assets/media/barilla/sketch-3.jpg
     alt: Скетч 3
+- type: photo_text
+  image: /assets/media/barilla/feedback.jpg
+  alt: Правки от клиента по иллюстрации банки с песто
+  caption: Из переписки с клиентом
+  text: Правки бывают разные. «Выглядит как солёный огурец — можем поизящнее?» Такие сообщения — тоже часть процесса.
 credits:
 - name: Сергей Кондык
   role: UI-дизайн, анимация
