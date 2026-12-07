@@ -230,12 +230,19 @@ content:
       - name: blocks
         component: pageBlocks
       - name: credits
-        label: 'Страница: кредиты'
+        label: 'Страница: кредиты — команда'
         type: object
         list: true
         fields:
           - { name: name, label: Кто, type: string }
           - { name: role, label: Что делал, type: string }
+      - name: client_credits
+        label: 'Страница: кредиты — со стороны клиента (стоят рядом с командой, на телефоне — первыми)'
+        type: object
+        list: true
+        fields:
+          - { name: name, label: Кто, type: string }
+          - { name: role, label: 'Компания или роль, например «бренд-менеджер, Roust»', type: string }
 
       # --- поиск и превью ссылок
       - { name: seo_title, label: 'Поиск: заголовок вкладки (до 60 знаков)', type: string }

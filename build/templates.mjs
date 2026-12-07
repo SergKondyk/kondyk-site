@@ -377,12 +377,23 @@ export function casePage(ctx, c, next) {
     ${(c.facts || []).length ? `<div class="facts rv">${c.facts.map(f => `<span>${esc(f)}</span>`).join('')}</div>` : ''}
   </section>
 ${(c.blocks || []).map(b => block(ctx, b)).join('\n')}
-${(c.credits || []).length ? `
+${(c.credits || []).length || (c.client_credits || []).length ? `
   <section class="credits grid">
     <span class="label">кредиты</span>
-    <ul class="rv">
-      ${c.credits.map(k => `<li><span>${esc(k.name)}</span><span>${esc(k.role)}</span></li>`).join('\n      ')}
-    </ul>
+    <div class="credits__cols${(c.client_credits || []).length ? ' has-client' : ''}">
+      ${(c.credits || []).length ? `<div class="credits__col">
+        <p class="credits__h mono">команда</p>
+        <ul class="rv">
+          ${c.credits.map(k => `<li><span>${esc(k.name)}</span><span>${esc(k.role)}</span></li>`).join('\n          ')}
+        </ul>
+      </div>` : ''}
+      ${(c.client_credits || []).length ? `<div class="credits__col credits__col--client">
+        <p class="credits__h mono">со стороны клиента</p>
+        <ul class="rv">
+          ${c.client_credits.map(k => `<li><span>${esc(k.name)}</span><span>${esc(k.role)}</span></li>`).join('\n          ')}
+        </ul>
+      </div>` : ''}
+    </div>
   </section>` : ''}
 ${next ? `
   <a class="next" href="${next.url || 'index.html#work'}">
