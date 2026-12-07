@@ -70,7 +70,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .menu__in{min-height:100%;width:min(620px,100% - 2*var(--m));margin:0 auto;display:grid;
   grid-template-columns:minmax(0,1fr) 300px;column-gap:28px;row-gap:44px;align-content:center;padding:110px 0 72px}
 .menu__about{grid-column:1/-1;display:flex;align-items:center;gap:16px}
-.ava{flex:none;width:60px;height:60px;border-radius:50%;overflow:hidden;background:var(--soft);position:relative}
+.ava{flex:none;width:84px;height:84px;border-radius:50%;overflow:hidden;background:var(--soft);position:relative}
 .ava img,.ava video{width:100%;height:100%;object-fit:cover}
 .ava::after{content:"";position:absolute;inset:0;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(0,0,0,.06)}
 .menu .ava{scale:.86;transition:scale .6s cubic-bezier(.22,1,.36,1)}
@@ -308,7 +308,7 @@ figcaption{padding-top:10px;color:var(--muted);font:400 12px/1.5 var(--mono)}
   .player__vol{width:56px}
   .menu__in{grid-template-columns:1fr;align-content:start;padding-top:88px;row-gap:36px;width:calc(100% - 2*var(--m))}
   .menu__about,.menu__nav,.menu__touch,  .menu__about{align-items:flex-start;gap:16px}
-  .ava{width:64px;height:64px}
+  .ava{width:76px;height:76px}
   .menu__who p:first-child{font-size:19px}
 
   .player__time{min-width:0}
