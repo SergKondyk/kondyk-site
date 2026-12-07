@@ -186,6 +186,12 @@
     };
     const kick = () => { if (!raf) raf = requestAnimationFrame(loop); };
     const go = v => { tx = Math.min(max, Math.max(0, v)); kick(); };
+    // доводка: ближайший кадр к точке, где лента остановилась бы сама (плюс самый конец ленты)
+    const snap = v => {
+      const pts = [...items.map(it => Math.min(max, it.offsetLeft - items[0].offsetLeft)), max];
+      return pts.reduce((a, b) => Math.abs(b - v) < Math.abs(a - v) ? b : a, 0);
+    };
+    let wheelT = 0;
     measure(); addEventListener('resize', () => { measure(); go(tx); });
     items.forEach(it => $$('img', it).forEach(im => im.complete || im.addEventListener('load', measure, { once: true })));
 
@@ -193,6 +199,7 @@
     track.addEventListener('wheel', e => {
       if (Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return;
       e.preventDefault(); e.stopPropagation(); go(tx + e.deltaX);
+      clearTimeout(wheelT); wheelT = setTimeout(() => go(snap(tx)), 160);   // жест закончился — доезжаем до кадра
     }, { passive: false });
     // клавиатура: к следующему / предыдущему кадру
     track.addEventListener('keydown', e => {
@@ -222,7 +229,7 @@
       if (!down) return; down = false; track.classList.remove('is-drag');
       const [a, b] = [samples[0], samples[samples.length - 1]];
       const v = (b[0] - a[0]) / Math.max(16, b[1] - a[1]);  // px/мс по последним движениям
-      go(tx - v * 320);                                      // выбег, потом мягкая остановка
+      go(snap(tx - v * 320));                                // выбег и мягкая остановка на ближайшем кадре
     };
     track.addEventListener('pointerup', end); track.addEventListener('pointercancel', end);
     track.addEventListener('click', e => { if (moved > 3) { e.preventDefault(); e.stopPropagation(); } }, true);
