@@ -397,13 +397,16 @@ figcaption{padding-top:10px;color:var(--muted);font:400 12px/1.5 var(--mono)}
   .case-meta dd{margin-left:0}
   .case-head{padding-bottom:40px}
   .case-head .lead{font-size:18px}
-  .m-full,.m-l,.m-r,.m-l7,.m-r5{margin-left:calc(-1*var(--m));margin-right:calc(-1*var(--m))}
-  .m-full figcaption,.m-l figcaption,.m-r figcaption{padding-left:var(--m)}
-  .m-off{width:84%;justify-self:end;margin-left:auto}
   .m-portrait{width:72%}
   .insert{padding-top:48px;padding-bottom:48px}
   .insert p{font-size:22px}
   .credits li{font-size:15px}
 }
 @media (max-width:820px){.d-only{display:none}}
-@media (max-width:820px){.m-full.band__cap{margin-left:0;margin-right:0;padding-left:0;padding-right:0}}
+/* mobile case media: inside margins, like Takram — only the hero bleeds */
+@media (max-width:820px){
+  .m-l,.m-l7{grid-column:1/7}.m-r,.m-r5{grid-column:7/13}
+  .m-off{grid-column:1/13}
+  .m-bleed{padding:0 var(--m)}
+  .band{margin-left:var(--m);margin-right:var(--m)}
+}
