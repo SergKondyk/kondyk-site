@@ -310,6 +310,24 @@ function block(ctx, b) {
     </div>
   </section>`;
     }
+    case 'mosaic': {
+      const items = (b.items || []).filter(i => i.file);
+      const shape = i => (i.shape && i.shape !== 'auto') ? i.shape : i.big ? 'big' : (i.w && i.h ? (i.w / i.h > 1.3 ? 'wide' : i.w / i.h < 0.8 ? 'tall' : 'sq') : 'sq');
+      return `
+  <section class="mosaic" data-mosaic>
+    <div class="mosaic__head grid">
+      <span class="label">${esc(b.label || 'архив')}</span>
+      ${b.text ? `<p class="mosaic__note rv">${typo(b.text)}</p>` : ''}
+      ${b.note ? `<span class="mosaic__count mono">${esc(b.note)}</span>` : ''}
+    </div>
+    <div class="mosaic__grid">
+      ${items.map((i, k) => `<figure class="mosaic__tile t-${shape(i)}${isVideo(i.file) ? ' is-video' : ''} rv" style="--d:${k % 8};--r:${(i.w && i.h ? i.w / i.h : (isVideo(i.file) ? 1.22 : 1.33)).toFixed(3)};--k:${shape(i) === 'big' ? 2 : 1}" data-full="${asset(isVideo(i.file) ? i.file : i.file)}" data-cap="${esc(i.caption || '')}" tabindex="0">
+        ${isVideo(i.file) ? `<video src="${asset(i.file)}"${i.poster ? ` poster="${asset(i.poster)}"` : ''} muted loop playsinline preload="none" data-inview></video>` : `<img src="${asset(i.file)}" alt="${esc(i.alt || i.caption || '')}" loading="lazy">`}
+        ${i.caption ? `<figcaption>${esc(i.caption)}</figcaption>` : ''}
+      </figure>`).join('\n      ')}
+    </div>
+  </section>`;
+    }
     case 'model':
       return `
   <section class="grid">

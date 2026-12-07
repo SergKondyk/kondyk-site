@@ -245,6 +245,33 @@
     track.addEventListener('pointerleave', () => { cancelAnimationFrame(craf); sec.classList.remove('is-hover'); });
   });
 
+  /* ---------- Плитка-архив: клик — кадр крупно, стрелки листают, Esc закрывает ---------- */
+  $$('[data-mosaic]').forEach(sec => {
+    const tiles = $$('.mosaic__tile', sec); if (!tiles.length) return;
+    let lb = $('.lightbox');
+    if (!lb) { document.body.insertAdjacentHTML('beforeend', '<div class="lightbox" aria-hidden="true"><div class="lightbox__media"></div><span class="lightbox__cap"></span><span class="lightbox__count"></span></div>'); lb = $('.lightbox'); }
+    let cur = 0;
+    const show = i => {
+      cur = (i + tiles.length) % tiles.length; const t = tiles[cur]; const src = t.dataset.full;
+      $('.lightbox__media', lb).innerHTML = /\.(mp4|webm)/.test(src) ? `<video src="${src}" autoplay muted loop playsinline></video>` : `<img src="${src}" alt="">`;
+      $('.lightbox__cap', lb).textContent = t.dataset.cap || '';
+      $('.lightbox__count', lb).textContent = `${String(cur + 1).padStart(2, '0')} / ${String(tiles.length).padStart(2, '0')}`;
+    };
+    const open = i => { show(i); lb.classList.add('is-open'); lb.setAttribute('aria-hidden', 'false'); lenis && lenis.stop(); lb._tiles = { show: d => show(cur + d) }; };
+    tiles.forEach((t, i) => { t.addEventListener('click', () => open(i)); t.addEventListener('keydown', e => { if (e.key === 'Enter') open(i); }); });
+    if (!lb._bound) {
+      lb._bound = true;
+      const close = () => { lb.classList.remove('is-open'); lb.setAttribute('aria-hidden', 'true'); $('.lightbox__media', lb).innerHTML = ''; lenis && lenis.start(); };
+      lb.addEventListener('click', close);
+      addEventListener('keydown', e => {
+        if (!lb.classList.contains('is-open')) return;
+        if (e.key === 'Escape') close();
+        if (e.key === 'ArrowRight') lb._tiles.show(1);
+        if (e.key === 'ArrowLeft') lb._tiles.show(-1);
+      });
+    }
+  });
+
   /* полноэкранный плеер: звук включён, громкость 50%, интерфейс гаснет через 3 с */
   let idleT = null;
   const wake = () => {

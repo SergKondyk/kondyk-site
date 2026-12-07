@@ -56,6 +56,20 @@ const lab = list('content/lab').filter(c => c.published !== false).sort(byOrder)
   .map(c => ({ ...c, slug: c.slug || c.file.replace(/\.ya?ml$/, '') }));
 for (const c of cases) { c.url = c.has_page ? `${c.slug}.html` : ''; c.lq = await lqip(c.cover_image); }
 for (const l of lab) { l.url = l.has_page ? `lab-${l.slug}.html` : ''; }
+// плитка: размеры кадров, чтобы решить, какая плитка широкая, а какая высокая
+async function dims(p) {
+  if (!p) return null;
+  const rel = p.replace(/^\/+/, '');
+  try {
+    if (/\.(mp4|webm|mov)$/i.test(rel)) return null;
+    if (sharp) { const m = await sharp(path.join(ROOT, rel)).metadata(); return { w: m.width, h: m.height }; }
+  } catch {}
+  return null;
+}
+for (const item of [...cases, ...lab]) for (const b of item.blocks || []) {
+  if (b.type !== 'mosaic') continue;
+  for (const it of b.items || []) { const d = await dims(it.poster || it.file); if (d) { it.w = d.w; it.h = d.h; } }
+}
 
 const ctx = { site, cases, lab, asset, B: (site.domain || '').replace(/\/$/, '') };
 

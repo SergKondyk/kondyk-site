@@ -100,6 +100,29 @@ components:
               - { name: caption, label: Подпись, type: string }
               - { name: alt, label: Описание для поиска, type: string }
 
+      - name: mosaic
+        label: Плитка-архив (много маленьких кадров, по клику — крупно)
+        fields:
+          - { name: label, label: 'Подпись слева, например «архив»', type: string, default: архив }
+          - { name: text, label: Текст над плиткой, type: text }
+          - { name: note, label: 'Подпись справа, например «13 из сотен снимков»', type: string }
+          - name: items
+            label: Кадры (широкие и вертикальные раскладываются сами)
+            type: object
+            list: true
+            fields:
+              - { name: file, label: 'Фото или короткое видео', type: file, required: true, options: { extensions: [jpg, jpeg, png, webp, mp4] } }
+              - { name: poster, label: Превью видео, type: image }
+              - { name: caption, label: Подпись, type: string }
+              - { name: alt, label: Описание для поиска, type: string }
+              - name: shape
+                label: Форма плитки
+                type: select
+                options:
+                  values:
+                    - { value: auto, label: 'Сама (по пропорциям кадра)' }
+                    - { value: big, label: Крупная (вдвое больше) }
+
       - name: model
         label: 3D-модель (крутится мышкой)
         fields:

@@ -51,6 +51,68 @@ blocks:
   label: коллаж
   text: Архивные фотографии, гравюры и пятна цвета. Вместе с иллюстратором из Мексики мы собрали коллаж, который движется так, будто кто-то листает старый семейный альбом.
   quiet: false
+- type: mosaic
+  label: архив
+  text: 'С этим пришлось работать: семейные фото, этикетки, плакаты и старая реклама. Здесь — лишь малая часть архива: каждую карточку нужно было найти, почистить и вписать в историю.'
+  note: 14 из сотен снимков
+  items:
+  - file: /assets/media/gancia/archive-tasting.jpg
+    caption: Дегустация
+    alt: 'Архив Gancia: дегустация'
+    shape: auto
+  - file: /assets/media/gancia/archive-bottles-poster.jpg
+    caption: Плакат Fratelli Gancia
+    alt: 'Архив Gancia: плакат fratelli gancia'
+    shape: auto
+  - file: /assets/media/gancia/archive-ad.mp4
+    poster: /assets/media/gancia/archive-ad.jpg
+    caption: Старая реклама Asti Spumante Gancia
+    alt: 'Архив Gancia: старая реклама asti spumante gancia'
+    shape: big
+  - file: /assets/media/gancia/archive-car.jpg
+    caption: Americano Gancia
+    alt: 'Архив Gancia: americano gancia'
+    shape: auto
+  - file: /assets/media/gancia/poster-moto.jpg
+    caption: Постер Vermouth Bianco
+    alt: 'Архив Gancia: постер vermouth bianco'
+    shape: auto
+  - file: /assets/media/gancia/archive-gate.jpg
+    caption: Ворота завода в Канелли
+    alt: 'Архив Gancia: ворота завода в канелли'
+    shape: auto
+  - file: /assets/media/gancia/archive-moscato-label.jpg
+    caption: Этикетка Moscato
+    alt: 'Архив Gancia: этикетка moscato'
+    shape: auto
+  - file: /assets/media/gancia/archive-bottling.jpg
+    caption: Розлив
+    alt: 'Архив Gancia: розлив'
+    shape: auto
+  - file: /assets/media/gancia/archive-ad-grapes.jpg
+    caption: Реклама Gancia
+    alt: 'Архив Gancia: реклама gancia'
+    shape: auto
+  - file: /assets/media/gancia/archive-vermouth-label.jpg
+    caption: Этикетка Vino Vermouth
+    alt: 'Архив Gancia: этикетка vino vermouth'
+    shape: auto
+  - file: /assets/media/gancia/archive-harvest.jpg
+    caption: Сбор винограда
+    alt: 'Архив Gancia: сбор винограда'
+    shape: auto
+  - file: /assets/media/gancia/archive-factory.jpg
+    caption: Завод Gancia в Канелли
+    alt: 'Архив Gancia: завод gancia в канелли'
+    shape: auto
+  - file: /assets/media/gancia/poster-bianco.jpg
+    caption: Постер Vermouth Bianco Gancia
+    alt: 'Архив Gancia: постер vermouth bianco gancia'
+    shape: auto
+  - file: /assets/media/gancia/archive-asti-label.jpg
+    caption: Этикетка Asti Spumante
+    alt: 'Архив Gancia: этикетка asti spumante'
+    shape: auto
 - type: carousel
   label: кадры
   height: medium
@@ -70,3 +132,7 @@ credits:
   role: иллюстрации
 - name: Денис Блинов
   role: саунд-дизайн
+- name: Анастасия Минтюкова
+  role: бренд-менеджер, Roust
+- name: Сергей Ефимов, Екатерина Дмитриченко
+  role: менеджеры проекта, Roust
