@@ -150,6 +150,7 @@ content:
             - { value: 3d, label: 3D }
             - { value: illustration, label: иллюстрация }
             - { value: identity, label: айдентика и оформление }
+            - { value: shooting, label: видеосъёмка }
 
       # --- карточка на главной
       - { name: card_desc, label: 'Карточка: одна строка описания', type: string, required: true }
