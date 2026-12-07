@@ -1,0 +1,304 @@
+/* kondyk.com — прототип v2 */
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const touch = matchMedia('(hover: none)').matches;
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+
+  /* ---------- Мобильный тизер: вертикальная нарезка вместо широкой полосы ---------- */
+  const mob = matchMedia('(max-width: 820px)');
+  const heroSrc = () => $$('video[data-src-m]').forEach(v => {
+    if (!v.dataset.srcD) { v.dataset.srcD = v.getAttribute('src'); v.dataset.posterD = v.getAttribute('poster') || ''; }
+    const want = mob.matches ? v.dataset.srcM : v.dataset.srcD;
+    if (v.getAttribute('src') !== want) {
+      v.poster = mob.matches ? v.dataset.posterM : v.dataset.posterD;
+      v.src = want; v.play().catch(() => {});
+      const img = v.parentElement.querySelector('img'); if (img) img.src = v.poster;
+    }
+  });
+  heroSrc(); mob.addEventListener('change', heroSrc);
+
+  /* ---------- Плавный скролл ---------- */
+  let lenis = null;
+  if (!reduce && window.Lenis) {
+    lenis = new Lenis({ lerp: 0.085, wheelMultiplier: 0.9 });
+    const raf = t => { lenis.raf(t); requestAnimationFrame(raf); };
+    requestAnimationFrame(raf);
+  }
+  const scrollTo = id => {
+    const el = document.querySelector(id);
+    if (!el) return false;
+    lenis ? lenis.scrollTo(el, { offset: -10 }) : el.scrollIntoView({ behavior: 'smooth' });
+    return true;
+  };
+
+  /* ---------- Шапка: прячется при скролле вниз, появляется при скролле вверх ---------- */
+  const nav = $('[data-nav]');
+  let lastY = window.scrollY, menuOpen = false;
+  const onScroll = () => {
+    const y = window.scrollY, dy = y - lastY;
+    if (!menuOpen) {
+      if (y < 80) nav.classList.remove('is-hidden');
+      else if (dy > 4) nav.classList.add('is-hidden');
+      else if (dy < -4) nav.classList.remove('is-hidden');
+    }
+    lastY = y;
+  };
+  lenis ? lenis.on('scroll', onScroll) : addEventListener('scroll', onScroll, { passive: true });
+
+  /* ---------- Бургер и полноэкранное меню ---------- */
+  const burger = $('.burger'), menu = $('#menu');
+  const setMenu = open => {
+    menuOpen = open;
+    burger.setAttribute('aria-expanded', open);
+    burger.setAttribute('aria-label', open ? 'Закрыть меню' : 'Открыть меню');
+    menu.classList.toggle('is-open', open);
+    menu.setAttribute('aria-hidden', !open);
+    nav.classList.toggle('is-open', open);
+    nav.classList.remove('is-hidden');
+    document.documentElement.style.overflow = open ? 'hidden' : '';
+    if (lenis) open ? lenis.stop() : lenis.start();
+  };
+  burger.addEventListener('click', () => setMenu(!menuOpen));
+  addEventListener('keydown', e => { if (e.key === 'Escape') { if (menuOpen) setMenu(false); closeReel(); } });
+
+  /* якорные ссылки (в шапке и в меню) */
+  $$('a[href*="#"]').forEach(a => a.addEventListener('click', e => {
+    const url = new URL(a.href, location.href);
+    if (url.pathname !== location.pathname || !url.hash) return;
+    if (menuOpen) setMenu(false);
+    if (scrollTo(url.hash)) e.preventDefault();
+  }));
+  $$('.menu a').forEach(a => a.addEventListener('click', () => setMenu(false)));
+
+  /* ---------- Плеер с контролами по наведению ---------- */
+  const ICON = {
+    play: '<svg viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></svg>',
+    pause: '<svg viewBox="0 0 24 24"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>',
+    sound: '<svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16 8.5a5 5 0 0 1 0 7" stroke="currentColor" stroke-width="1.6" fill="none"/><path d="M18.5 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="1.6" fill="none"/></svg>',
+    muted: '<svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16 9l5 6M21 9l-5 6" stroke="currentColor" stroke-width="1.6"/></svg>'
+  };
+  const fmt = t => { t = Math.max(0, t || 0); return `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, '0')}`; };
+  const players = [];
+  $$('[data-player]').forEach(p => {
+    const v = $('video', p);
+    p.insertAdjacentHTML('beforeend', `
+      <div class="player__big" aria-hidden="true"><span></span></div>
+      <div class="player__ui">
+        <button class="player__btn" data-pp aria-label="Пауза">${ICON.pause}</button>
+        <span class="player__time" data-time>0:00 / 0:00</span>
+        <div class="player__bar" data-bar role="slider" aria-label="Перемотка" tabindex="0"><span class="player__fill" data-fill></span></div>
+        <button class="player__btn" data-mute aria-label="Звук">${ICON.muted}</button>
+        <input class="player__vol" data-vol type="range" min="0" max="1" step="0.01" value="0.5" aria-label="Громкость">
+      </div>`);
+    const vol = $('[data-vol]', p);
+    const paintVol = () => vol.style.setProperty('--v', (v.muted ? 0 : v.volume) * 100 + '%');
+    vol.addEventListener('input', e => { e.stopPropagation(); v.volume = +vol.value; v.muted = v.volume === 0; paintVol(); });
+    vol.addEventListener('click', e => e.stopPropagation());
+    v.addEventListener('volumechange', () => { if (!v.muted) vol.value = v.volume; paintVol(); });
+    paintVol();
+    const pp = $('[data-pp]', p), mute = $('[data-mute]', p), bar = $('[data-bar]', p), fill = $('[data-fill]', p), time = $('[data-time]', p);
+    const sync = () => {
+      p.classList.toggle('is-paused', v.paused);
+      pp.innerHTML = v.paused ? ICON.play : ICON.pause;
+      pp.setAttribute('aria-label', v.paused ? 'Смотреть' : 'Пауза');
+      mute.innerHTML = v.muted ? ICON.muted : ICON.sound;
+      mute.setAttribute('aria-label', v.muted ? 'Включить звук' : 'Выключить звук');
+    };
+    const toggle = () => (v.paused ? v.play().catch(() => {}) : v.pause());
+    pp.addEventListener('click', e => { e.stopPropagation(); toggle(); });
+    v.addEventListener('click', toggle);
+    mute.addEventListener('click', e => { e.stopPropagation(); v.muted = !v.muted; if (!v.muted && v.paused) v.play().catch(() => {}); sync(); });
+    ['play', 'pause', 'volumechange', 'loadedmetadata'].forEach(ev => v.addEventListener(ev, sync));
+    v.addEventListener('timeupdate', () => {
+      if (v.duration) fill.style.width = (v.currentTime / v.duration) * 100 + '%';
+      time.textContent = `${fmt(v.currentTime)} / ${fmt(v.duration)}`;
+    });
+    let drag = false;
+    const seek = e => { const r = bar.getBoundingClientRect(); const k = Math.min(1, Math.max(0, (e.clientX - r.left) / r.width)); if (v.duration) v.currentTime = k * v.duration; };
+    bar.addEventListener('pointerdown', e => { drag = true; bar.setPointerCapture(e.pointerId); seek(e); e.stopPropagation(); });
+    bar.addEventListener('pointermove', e => drag && seek(e));
+    bar.addEventListener('pointerup', () => (drag = false));
+    bar.addEventListener('click', e => e.stopPropagation());
+    bar.addEventListener('keydown', e => { if (e.key === 'ArrowRight') v.currentTime += 5; if (e.key === 'ArrowLeft') v.currentTime -= 5; });
+    sync();
+    players.push({ p, v });
+  });
+
+  /* ---------- Тизер шоурила: курсор-кнопка и модальный плеер ---------- */
+  const TRI = '<svg viewBox="0 0 10 12" aria-hidden="true"><path d="M0 0l10 6-10 6z"/></svg>';
+  const reel = $('#reel');
+  const rv = reel ? $('video', reel) : null;
+
+  /* курсор-кнопка «Шоурил ▶» / «Смотреть ▶»: центр кнопки — на кончике курсора */
+  $$('[data-watch]').forEach(box => {
+    const label = box.dataset.label || 'Смотреть';
+    box.insertAdjacentHTML('beforeend',
+      `<div class="hc hc--bg" aria-hidden="true"></div><div class="hc hc--fg" aria-hidden="true">${label} ${TRI}</div>` +
+      `<span class="watch__m" aria-hidden="true">${label} ${TRI}</span>`);
+    const bg = $('.hc--bg', box), fg = $('.hc--fg', box);
+    const open = () => openReel(box.dataset.video, box.dataset.poster);
+    box.addEventListener('click', open);
+    box.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } });
+    if (touch) return;
+    let x = 0, y = 0, tx = 0, ty = 0, raf = 0;
+    const W = () => fg.offsetWidth, H = 44, PAD = 10;
+    const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
+    const aim = e => {
+      const r = box.getBoundingClientRect();
+      tx = clamp(e.clientX - r.left - W() / 2, PAD, r.width - W() - PAD);
+      ty = clamp(e.clientY - r.top - H / 2, PAD, r.height - H - PAD);
+    };
+    const loop = () => {
+      x += (tx - x) * 0.22; y += (ty - y) * 0.22;
+      // позиция — свойством translate: масштаб подложки (scale) не сдвигает её центр
+      const t = `${x.toFixed(1)}px ${y.toFixed(1)}px`;
+      bg.style.translate = t; fg.style.translate = t;
+      raf = requestAnimationFrame(loop);
+    };
+    box.addEventListener('pointerenter', e => { bg.style.setProperty('--w', W() + 'px'); aim(e); x = tx; y = ty; cancelAnimationFrame(raf); loop(); });
+    box.addEventListener('pointermove', aim);
+    box.addEventListener('pointerleave', () => cancelAnimationFrame(raf));
+  });
+  $$('[data-reel-btn]').forEach(b => b.addEventListener('click', () => openReel(b.dataset.video, b.dataset.poster)));
+
+  /* полноэкранный плеер: звук включён, громкость 50%, интерфейс гаснет через 3 с */
+  let idleT = null;
+  const wake = () => {
+    if (!reel) return;
+    reel.classList.remove('is-idle');
+    clearTimeout(idleT);
+    idleT = setTimeout(() => { if (rv && !rv.paused) reel.classList.add('is-idle'); }, 3000);
+  };
+  function openReel(src, poster) {
+    if (!reel || !src) return;
+    if (rv.getAttribute('src') !== src) { rv.src = src; rv.poster = poster || ''; }
+    reel.classList.add('is-open'); reel.setAttribute('aria-hidden', 'false');
+    document.documentElement.style.overflow = 'hidden'; lenis && lenis.stop();
+    rv.muted = false; rv.volume = 0.5; rv.currentTime = 0;
+    rv.play().catch(() => { rv.muted = true; rv.play().catch(() => {}); });
+    if (reel.requestFullscreen) reel.requestFullscreen().catch(() => {});
+    wake();
+  }
+  function closeReel() {
+    if (!reel || !reel.classList.contains('is-open')) return;
+    reel.classList.remove('is-open', 'is-idle'); reel.setAttribute('aria-hidden', 'true');
+    document.documentElement.style.overflow = ''; lenis && lenis.start();
+    rv.pause(); clearTimeout(idleT);
+    if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+  }
+  if (reel) {
+    $('.reel__close', reel).addEventListener('click', closeReel);
+    ['pointermove', 'pointerdown', 'keydown'].forEach(ev => reel.addEventListener(ev, wake));
+    rv.addEventListener('pause', () => { reel.classList.remove('is-idle'); clearTimeout(idleT); });
+    rv.addEventListener('play', wake);
+    document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement && reel.classList.contains('is-open')) closeReel(); });
+  }
+
+  /* ---------- Появление при скролле ---------- */
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
+  $$('.rv').forEach(el => io.observe(el));
+
+  /* ---------- Видео в кейсе: играют, только когда видны ---------- */
+  const vio = new IntersectionObserver(es => es.forEach(e => (e.isIntersecting ? e.target.play().catch(() => {}) : e.target.pause())), { threshold: 0.15 });
+  $$('video[data-inview]').forEach(v => vio.observe(v));
+
+  /* ---------- Обложки: часть играет сразу, остальные — по наведению ---------- */
+  $$('.card').forEach(card => {
+    const v = $('video', card);
+    const slides = $$('.card__slides img', card);
+    let timer = null, idx = 0;
+    const start = () => {
+      if (v) {
+        if (!v.src) v.src = v.dataset.src;
+        v.play().then(() => card.classList.add('is-playing')).catch(() => {});
+      }
+      if (slides.length) {
+        clearInterval(timer);
+        timer = setInterval(() => { slides[idx].classList.remove('is-on'); idx = (idx + 1) % slides.length; slides[idx].classList.add('is-on'); }, 700);
+      }
+    };
+    const stop = () => {
+      if (v) { v.pause(); if (!card.hasAttribute('data-autoplay')) { card.classList.remove('is-playing'); v.currentTime = 0; } }
+      if (slides.length) { clearInterval(timer); slides.forEach(s => s.classList.remove('is-on')); slides[0].classList.add('is-on'); idx = 0; }
+    };
+    if (touch || card.hasAttribute('data-autoplay')) {
+      new IntersectionObserver(es => es.forEach(e => (e.isIntersecting ? start() : stop())), { threshold: touch ? 0.6 : 0.25 }).observe(card);
+    } else {
+      card.addEventListener('mouseenter', start);
+      card.addEventListener('mouseleave', stop);
+      card.addEventListener('focus', start);
+      card.addEventListener('blur', stop);
+    }
+  });
+
+  /* ---------- Кейсы, которые ещё переносятся ---------- */
+  $$('.card[aria-disabled="true"]').forEach(c => c.addEventListener('click', e => {
+    e.preventDefault();
+    const d = $('.card__desc', c);
+    if (!d.dataset.orig) d.dataset.orig = d.textContent;
+    d.textContent = 'Кейс переезжает на новый сайт — скоро здесь.';
+    setTimeout(() => (d.textContent = d.dataset.orig), 2200);
+  }));
+
+  /* ---------- Фильтр по тегам ---------- */
+  const filters = $$('.filters button');
+  filters.forEach(b => b.addEventListener('click', () => {
+    filters.forEach(x => x.setAttribute('aria-pressed', x === b));
+    const f = b.dataset.f;
+    $$('.card').forEach(c => c.classList.toggle('is-hidden', !(f === 'all' || c.dataset.tags.split(' ').includes(f))));
+  }));
+
+  /* ---------- Копировать почту ---------- */
+  $$('[data-copy]').forEach(b => b.addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(b.dataset.copy); } catch (e) {}
+    const t = b.textContent; b.textContent = 'скопировано ✓';
+    setTimeout(() => (b.textContent = t), 1600);
+  }));
+
+  /* ---------- Живой статус: время в Геленджике, день недели, «что сейчас» ---------- */
+  const TZ = 'Europe/Moscow';                 // Геленджик живёт по московскому времени
+  const SEA = '+11°';                         // температура моря: пока вручную
+  const days = [
+    'Воскресенье. Отдыхаю, отвечу в понедельник.',
+    'Понедельник. Хорошее время начать проект.',
+    'Вторник. Самый рабочий день недели.',
+    'Среда. Половина недели позади.',
+    'Четверг. Успеем до выходных.',
+    'Пятница. Отличный день для брифа.',
+    'Суббота. Я у моря, но почта работает.'
+  ];
+  const pool = {
+    morning: ['Утро, пью чай и смотрю почту.'],
+    day: ['Идёт рендер. Можно писать — отвечу между кадрами.', 'Рисую раскадровку карандашом.', 'На созвоне с клиентом. Напишите — перезвоню.', 'Анимирую. Почта работает.'],
+    lunch: ['Обед. Ненадолго. Но я на связи.'],
+    afternoon: ['Идёт рендер. Можно писать — отвечу между кадрами.', 'Паяю что-то для Лаборатории.', 'Собираю адаптации. Почта работает.', 'Ушёл за детьми, почта работает.', 'Снимаю на набережной. Почта в кармане.'],
+    evening: ['Вечер, монтирую под музыку.', 'Смотрю на море и думаю над идеей.'],
+    night: ['Ночь. Отвечу утром — или пишите в Telegram.'],
+    weekend: ['Выходной, у моря. Срочное — в Telegram.']
+  };
+  const parts = () => {
+    const f = new Intl.DateTimeFormat('ru-RU', { timeZone: TZ, hour: '2-digit', minute: '2-digit', hourCycle: 'h23' });
+    const o = Object.fromEntries(f.formatToParts(new Date()).map(p => [p.type, p.value]));
+    const wd = new Date(new Date().toLocaleString('en-US', { timeZone: TZ })).getDay();
+    return { hh: +o.hour, time: `${o.hour}:${o.minute}`, wd };
+  };
+  const pick = (arr, seed) => arr[Math.abs(Math.sin(seed) * 10000 | 0) % arr.length];
+  const updateStatus = () => {
+    const { hh, time, wd } = parts();
+    const weekend = wd === 0 || wd === 6;
+    const slot = weekend && hh >= 9 && hh < 21 ? 'weekend'
+      : hh < 8 ? 'night' : hh < 10 ? 'morning' : hh < 13 ? 'day' : hh < 14 ? 'lunch' : hh < 18 ? 'afternoon' : hh < 22 ? 'evening' : 'night';
+    const d = new Date(); const seed = d.getUTCFullYear() * 1e5 + (d.getUTCMonth() + 1) * 1e3 + d.getUTCDate() * 30 + hh;
+    $$('[data-place]').forEach(el => (el.textContent = `Геленджик · ${time} · море ${SEA}`));
+    // в меню — без «Ушёл за детьми», в футере — полный набор
+    const MENU_SKIP = ['Ушёл за детьми, почта работает.'];
+    $$('[data-now]').forEach(el => {
+      const list = el.closest('.menu') ? pool[slot].filter(s => !MENU_SKIP.includes(s)) : pool[slot];
+      el.textContent = pick(list.length ? list : pool[slot], seed);
+    });
+    $$('[data-today]').forEach(el => (el.textContent = days[wd]));
+  };
+  updateStatus(); setInterval(updateStatus, 30000);
+  $$('[data-year]').forEach(el => (el.textContent = new Date().getFullYear()));
+})();
