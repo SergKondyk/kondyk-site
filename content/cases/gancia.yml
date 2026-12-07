@@ -21,8 +21,8 @@ cover_alt: Gancia — Карло Ганча, коллаж из архива
 has_page: true
 seo_title: 'Gancia: ролик к 150-летию винодельни — кейс · Сергей Кондык'
 seo_description: Имиджевая анимация к 150-летию винодельни Gancia из архивных снимков. Ролик открывается по QR-коду на юбилейной бутылке. Концепция, арт-дирекшен, анимация.
-hero_image: /assets/media/gancia/carlo.jpg
-hero_alt: Карло Ганча, основатель винодельни, коллаж
+hero_image: /assets/media/gancia/archive-tasting.jpg
+hero_alt: 'Архивное фото Gancia: люди разливают игристое и пьют за праздник'
 meta:
 - label: Тип
   value: имиджевая анимация
@@ -40,7 +40,6 @@ facts:
 - QR на бутылке
 - '#архив'
 - '#коллаж'
-- 18+
 blocks:
 - type: film
   vimeo: https://vimeo.com/1055952371
@@ -133,3 +132,5 @@ client_credits:
   role: бренд-менеджер, Roust
 - name: Сергей Ефимов, Екатерина Дмитриченко
   role: менеджеры проекта, Roust
+hero_focus: 50% 14%
+age: 18+

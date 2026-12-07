@@ -163,7 +163,7 @@ function caseCard(ctx, c) {
         <div class="card__cap">
           <h3 class="card__title">${esc(c.title)}${c.url ? ' <span class="arrow">→</span>' : ''}</h3>
           <p class="card__desc">${typo(c.card_desc)}</p>
-          <p class="card__tags mono">${esc(c.card_tags)}</p>
+          <p class="card__tags mono">${esc(c.card_tags)}${c.age ? ` <span class="card__age">${esc(c.age)}</span>` : ''}</p>
         </div>
       </a>`;
 }
@@ -357,7 +357,8 @@ export function casePage(ctx, c, next) {
   + nav(ctx, 'work') + `
 <main>
   <section class="case-hero" aria-label="${esc(c.title)}">
-    <img src="${asset(c.hero_image || c.cover_image)}" alt="${esc(c.hero_alt || c.title)}">
+    <img src="${asset(c.hero_image || c.cover_image)}" alt="${esc(c.hero_alt || c.title)}"${c.hero_focus ? ` style="object-position:${esc(c.hero_focus)}"` : ''}>
+    ${c.age ? `<span class="age-mark mono" title="Только для совершеннолетних">${esc(c.age)}</span>` : ''}
   </section>
 
   <section class="case-top grid">

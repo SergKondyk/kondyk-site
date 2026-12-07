@@ -217,6 +217,8 @@ content:
       - { name: has_page, label: 'Есть страница кейса (иначе карточка без ссылки)', type: boolean, default: false }
       - { name: hero_image, label: 'Страница: картинка сверху', type: image }
       - { name: hero_alt, label: 'Страница: описание верхней картинки', type: string }
+      - { name: hero_focus, label: 'Страница: что держать в кадре сверху, например «50% 15%» (по горизонтали и вертикали)', type: string }
+      - { name: age, label: 'Возрастная пометка, например «18+» (алкоголь)', type: string }
       - name: meta
         label: 'Страница: строка «Тип / Клиент / Сделано»'
         type: object

@@ -568,3 +568,6 @@ body.is-lab{background-color:var(--bg);
   .credits__cols.has-client{grid-template-columns:1fr}
   .credits__col--client{order:-1}            /* на телефоне клиент — первым */
 }
+.case-hero{position:relative}
+.age-mark{position:absolute;right:var(--m);bottom:14px;font-size:12px;line-height:1;padding:6px 8px;border:1px solid currentColor;border-radius:99px;color:#fff;mix-blend-mode:difference}
+.card__age{margin-left:6px;padding:2px 6px;border:1px solid var(--line);border-radius:99px}
