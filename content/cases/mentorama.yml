@@ -1,0 +1,56 @@
+slug: mentorama
+title: Mentorama
+published: true
+order: 10
+filters:
+- identity
+card_desc: Анимационная заставка для онлайн-школы из Бразилии
+card_tags: '#айдентика #анимация'
+card_layout: wide-right
+card_ratio: 16/9
+cover_type: video
+cover_image: /assets/media/mentorama/card.jpg
+cover_video: /assets/media/mentorama/card.mp4
+cover_slides: []
+cover_alt: Mentorama — анимация фирменного знака
+has_page: true
+seo_title: 'Mentorama: анимационная заставка — кейс · Сергей Кондык'
+seo_description: 'Анимационная заставка для бразильской онлайн-школы Mentorama, собранная только из брендбука: логотипа, цветов и одного графического элемента.'
+hero_image: /assets/media/mentorama/hero.jpg
+hero_alt: 'Mentorama: синий фон и фирменные знаки'
+meta:
+- label: Тип
+  value: анимационная заставка
+- label: Клиент
+  value: Mentorama (Бразилия)
+- label: Сделано
+  value: дизайн, анимация
+h1: 'Mentorama: заставка из одного кружочка'
+lead: 'Онлайн-школа из Бразилии. На входе — только брендбук: логотип, фирменные цвета и один графический элемент, кружок с крестиком.
+
+
+  Из этого нужно было собрать запоминающуюся заставку, которая передаёт энергию школы и работает в любом её видео.'
+facts:
+- только брендбук
+- '#айдентика'
+- '#анимация'
+blocks:
+- type: film
+  video: /assets/media/mentorama/film.mp4
+  preview: /assets/media/mentorama/card.mp4
+  poster: /assets/media/mentorama/hero.jpg
+  button: Смотреть
+  caption: Заставка · со звуком
+- type: text
+  label: подход
+  text: Минимум деталей, быстрые движения, лёгкие переходы. Каждое появление элемента — акцент, который держит ритм и не перегружает зрителя.
+  quiet: false
+- type: text
+  label: результат
+  text: 'Заставка стала универсальным инструментом: вписывается в любые форматы школы, усиливает узнаваемость и поддерживает дружелюбную атмосферу. Даже из лаконичного брендбука можно сделать выразительную цифровую визитку.'
+  quiet: true
+credits:
+- name: Сергей Кондык
+  role: дизайн, анимация
+- name: Александра Тарсакова
+  role: продюсер

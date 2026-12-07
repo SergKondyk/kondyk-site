@@ -1,0 +1,63 @@
+slug: moscow-urban-forum
+title: Московский урбанистический форум
+published: true
+order: 9
+filters:
+- identity
+- 3d
+- video
+card_desc: Генеративная видеоайдентика форума в Houdini
+card_tags: '#оформление #houdini'
+card_layout: medium-right
+card_ratio: 16/9
+cover_type: video
+cover_image: /assets/media/muf/card.jpg
+cover_video: /assets/media/muf/card.mp4
+cover_slides: []
+cover_alt: Московский урбанистический форум — красные волны
+has_page: true
+seo_title: 'Московский урбанистический форум: видеоайдентика — кейс · Сергей Кондык'
+seo_description: 'Генеративная видеоайдентика Московского урбанистического форума в Houdini: анимационная заставка, перебивки номинаций, карточки спикеров.'
+hero_image: /assets/media/muf/forum.jpg
+hero_alt: 'Московский урбанистический форум: красные волны и надпись Forum'
+meta:
+- label: Тип
+  value: видеобрендинг мероприятия
+- label: Клиент
+  value: Московский урбанистический форум
+- label: Сделано
+  value: стилистика, генеративная анимация в Houdini
+h1: 'MosUrbanForum: генеративная видеоайдентика'
+lead: 'Всё, что нужно, — это идея. Даже из единственной статичной картинки можно вырастить стиль, который станет лицом события.
+
+
+  Для Московского урбанистического форума я сделал анимацию, которая перетекает в кадры, перебивки для номинаций и карточки спикеров.'
+facts:
+- Houdini
+- '#оформление'
+- '#генеративное'
+blocks:
+- type: film
+  video: /assets/media/muf/film.mp4
+  poster: /assets/media/muf/film.jpg
+  button: Смотреть
+  caption: Заставка форума · со звуком
+- type: text
+  label: Houdini
+  text: 'Генеративная анимация в Houdini даёт ощущение живого движения: форма будто растекается сама по себе. Всё выглядит естественно, нерукотворно.'
+  quiet: false
+- type: media
+  file: /assets/media/muf/nomination.mp4
+  poster: /assets/media/muf/nomination.jpg
+  alt: Перебивка номинации «Городские технологии»
+  caption: Перебивка номинации
+  size: full
+- type: pair
+  left: /assets/media/muf/forum.jpg
+  left_alt: 'Кадр: Forum'
+  right: /assets/media/muf/tech.jpg
+  right_alt: 'Кадр: Городские технологии'
+  split: equal
+credits:
+- name: Сергей Кондык
+  role: стилистика, генеративная анимация

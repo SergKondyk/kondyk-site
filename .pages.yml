@@ -62,7 +62,8 @@ components:
       - name: film
         label: Ролик с кнопкой «Смотреть» (на весь экран со звуком)
         fields:
-          - { name: video, label: Полный ролик со звуком (mp4), type: file, required: true, options: { extensions: [mp4] } }
+          - { name: video, label: 'Полный ролик со звуком (mp4) — или ссылка на Vimeo ниже', type: file, options: { extensions: [mp4] } }
+          - { name: vimeo, label: 'Ссылка на Vimeo (если ролик там)', type: string }
           - { name: preview, label: 'Короткая петля без звука (необязательно)', type: file, options: { extensions: [mp4] } }
           - { name: poster, label: Кадр-превью, type: image, required: true }
           - { name: button, label: Текст кнопки, type: string, default: Смотреть }
@@ -148,6 +149,7 @@ content:
             - { value: ui, label: интерфейсы и стенды }
             - { value: 3d, label: 3D }
             - { value: illustration, label: иллюстрация }
+            - { value: identity, label: айдентика и оформление }
 
       # --- карточка на главной
       - { name: card_desc, label: 'Карточка: одна строка описания', type: string, required: true }
@@ -174,6 +176,7 @@ content:
             - { value: '1/1', label: '1:1, квадрат' }
             - { value: '4/5', label: '4:5, вертикальная' }
             - { value: '3/2', label: '3:2' }
+            - { value: '4/3', label: '4:3' }
       - name: cover_type
         label: 'Карточка: тип обложки'
         type: select

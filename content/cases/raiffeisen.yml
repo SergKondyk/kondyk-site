@@ -1,0 +1,63 @@
+slug: raiffeisen
+title: Raiffeisen
+published: true
+order: 8
+filters:
+- identity
+- 3d
+- video
+card_desc: Видеооформление онлайн-конференции банка
+card_tags: '#оформление #3d'
+card_layout: small-left
+card_ratio: 1/1
+cover_type: video
+cover_image: /assets/media/raif/card.jpg
+cover_video: /assets/media/raif/card.mp4
+cover_slides: []
+cover_alt: Raiffeisen — жёлтая 3D-монета
+has_page: true
+seo_title: 'Raiffeisen: видеооформление конференции — кейс · Сергей Кондык'
+seo_description: 'Видеооформление онлайн-конференции Fintech Design Conf банка Raiffeisen: открывающий ролик, таймер, перебивки, карточки спикеров в 3D-стилистике.'
+hero_image: /assets/media/raif/hero.jpg
+hero_alt: 'Fintech Design Conf: 3D-объекты в стиле Raiffeisen'
+meta:
+- label: Тип
+  value: видеооформление мероприятия
+- label: Клиент
+  value: Raiffeisen Bank
+- label: Сделано
+  value: стилистика, 3D, анимация
+h1: 'Raiffeisen: оформление онлайн-конференции'
+lead: 'Онлайн-конференция Fintech Design Conf банка Raiffeisen. Сроки сжатые, бюджет ограниченный, а планка — высокая.
+
+
+  Я сделал оформление целиком: открывающий ролик, таймер до начала, перебивки, карточки спикеров. Простые материалы и минималистичные формы, но с ярким эффектом — как и сам банк.'
+facts:
+- онлайн-конференция
+- '#оформление'
+- '#3d'
+blocks:
+- type: film
+  video: /assets/media/raif/opener.mp4
+  poster: /assets/media/raif/opener.jpg
+  button: Смотреть
+  caption: Таймер до начала конференции · со звуком
+- type: text
+  label: стиль
+  text: Raiffeisen ценит простоту, функциональность и стиль. Отсюда белое и жёлтое, мягкий свет и тактильные 3D-объекты, которые хочется потрогать.
+  quiet: false
+- type: pair
+  left: /assets/media/raif/3d-1.jpg
+  left_alt: 3D-буква Р и логотипы банков
+  right: /assets/media/raif/3d-2.jpg
+  right_alt: 3D-объекты на тёмном фоне
+  split: equal
+- type: media
+  file: /assets/media/raif/loop.mp4
+  poster: /assets/media/raif/loop.jpg
+  alt: Перебивка конференции Fintech Design Conf
+  caption: Перебивка
+  size: full
+credits:
+- name: Сергей Кондык
+  role: стилистика, 3D, анимация

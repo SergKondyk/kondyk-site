@@ -31,6 +31,7 @@ filters:
   - { key: ui, label: интерфейсы и стенды }
   - { key: 3d, label: 3D }
   - { key: illustration, label: иллюстрация }
+  - { key: identity, label: айдентика и оформление }
 
 about_video: ''
 about_placeholder: 'Здесь будет короткое видео: рабочее место, море, процесс'

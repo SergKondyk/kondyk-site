@@ -1,4 +1,3 @@
-# Страница кейса пока выключена (has_page: false) — карточка на главной без ссылки
 slug: mostrans
 title: Московский транспорт
 published: true
@@ -16,16 +15,99 @@ cover_type: video
 cover_image: /assets/media/card-mostrans.jpg
 cover_video: /assets/media/card-mostrans.mp4
 cover_slides: []
-cover_alt: Московский транспорт — интерактивные стенды
-has_page: false
-seo_title: ''
-seo_description: ''
-og_image: ''
-hero_image: ''
-hero_alt: ''
-meta: []
-h1: ''
-lead: ''
-facts: []
-blocks: []
-credits: []
+cover_alt: Московский транспорт — интерактивные стенды для форума
+has_page: true
+seo_title: Интерактивные стенды для Московского транспорта — кейс · Сергей Кондык
+seo_description: 'Семь интерактивных стендов для Московского транспорта на Московском урбанистическом форуме: концепция, интерфейсы, 230 иллюстраций, 3D и анимация за два месяца.'
+hero_image: /assets/media/mostrans/hero.jpg
+hero_alt: 'Развитие московского транспорта: меню интерактивного стенда'
+meta:
+- label: Тип
+  value: интерактивные стенды
+- label: Клиент
+  value: Московский транспорт
+- label: Сделано
+  value: концепция, арт-дирекшен, интерфейсы, анимация, управление командой
+h1: 'Московский транспорт: стенды, которые хочется трогать'
+lead: 'Семь интерактивных стендов для Московского урбанистического форума: электробусы, зарядные станции, велодорожки, социология пассажиров. На входе — сухие технические задания.
+
+
+  Моя задача была переосмыслить их и сделать каждый стенд живым. Два месяца я вёл команду дизайнеров, иллюстраторов, 3D-моделлеров и программистов.'
+facts:
+- 7 стендов
+- 2 месяца
+- 230 иллюстраций
+- '#интерфейсы'
+- '#интерактив'
+blocks:
+- type: film
+  video: /assets/media/mostrans/troika.mp4
+  preview: /assets/media/mostrans/overview.mp4
+  poster: /assets/media/mostrans/overview.jpg
+  button: Смотреть
+  caption: Стенд «Единая билетная система» · со звуком
+- type: text
+  label: задача
+  text: 'Интерактивные экраны давно стали привычными. Чтобы человек остановился, нужен характер: эмоция, юмор, удобный интерфейс и персонажи, которых хочется рассмотреть.'
+  quiet: false
+- type: carousel
+  label: экраны
+  height: large
+  items:
+  - file: /assets/media/mostrans/screen-1.jpg
+    alt: Экран интерактивного стенда 1
+  - file: /assets/media/mostrans/screen-2.jpg
+    alt: Экран интерактивного стенда 2
+  - file: /assets/media/mostrans/screen-3.jpg
+    alt: Экран интерактивного стенда 3
+  - file: /assets/media/mostrans/screen-4.jpg
+    alt: Экран интерактивного стенда 4
+  - file: /assets/media/mostrans/screen-5.jpg
+    alt: Экран интерактивного стенда 5
+  - file: /assets/media/mostrans/screen-6.jpg
+    alt: Экран интерактивного стенда 6
+  - file: /assets/media/mostrans/screen-7.jpg
+    alt: Экран интерактивного стенда 7
+  - file: /assets/media/mostrans/screen-8.jpg
+    alt: Экран интерактивного стенда 8
+- type: media
+  file: /assets/media/mostrans/electrobus.mp4
+  poster: /assets/media/mostrans/electrobus.jpg
+  alt: Электробус в 3D
+  caption: 'Электробус: 3D и анимация'
+  size: full
+- type: pair
+  left: /assets/media/mostrans/cat.jpg
+  left_alt: 'Иллюстрация: кот с монетой'
+  right: /assets/media/mostrans/metro.jpg
+  right_alt: 'Иллюстрация: поезд метро'
+  split: equal
+- type: pair
+  left: /assets/media/mostrans/trams.jpg
+  left_alt: 'Иллюстрация: трамваи'
+  right: /assets/media/mostrans/sleepy.jpg
+  right_alt: 'Иллюстрация: машина спит'
+  split: wide-left
+- type: photo_text
+  image: /assets/media/mostrans/visitor.mp4
+  poster: /assets/media/mostrans/visitor.jpg
+  alt: Посетитель форума у стенда
+  caption: На форуме
+  text: 'В итоге стенды не просто рассказывают, а вовлекают: посетитель сам выбирает маршрут, проходит тест и узнаёт, какой он пассажир.'
+- type: media
+  file: /assets/media/mostrans/velo.mp4
+  poster: /assets/media/mostrans/velo.jpg
+  alt: Стенд «Пора на вело» в парке
+  caption: Стенд «Пора на вело»
+  size: right
+credits:
+- name: Сергей Кондык
+  role: арт-дирекшен, концепция, управление проектом, анимация
+- name: Максим Слюсарев
+  role: продюсер
+- name: Антон Луговской
+  role: дизайн
+- name: Даша Солнечная, Екатерина Воронина, Алина Ус
+  role: иллюстрации
+- name: Максим Пашко, Леонид Котов
+  role: 3D-моделирование

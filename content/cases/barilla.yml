@@ -1,0 +1,77 @@
+slug: barilla
+title: Barilla × РБК
+published: true
+order: 7
+filters:
+- ui
+- illustration
+card_desc: 'Спецпроект о соусе песто: иллюстрации и анимированный интерфейс'
+card_tags: '#интерфейсы #иллюстрация'
+card_layout: small-right
+card_ratio: 3/2
+cover_type: video
+cover_image: /assets/media/barilla/card.jpg
+cover_video: /assets/media/barilla/card.mp4
+cover_slides: []
+cover_alt: Barilla — руки режут базилик, иллюстрация
+has_page: true
+seo_title: 'Barilla × РБК: спецпроект о песто — кейс · Сергей Кондык'
+seo_description: 'Спецпроект Barilla Masters of Pasta для РБК: история соуса песто в иллюстрациях и анимированном веб-интерфейсе. Эскизы, аниматик, UI-дизайн и анимация.'
+hero_image: /assets/media/barilla/phone.jpg
+hero_alt: Спецпроект Barilla на экране телефона
+meta:
+- label: Тип
+  value: спецпроект, веб-интерфейс
+- label: Клиент
+  value: Barilla × РБК
+- label: Сделано
+  value: эскизы, аниматик, UI-дизайн, анимация
+h1: 'Barilla Masters of Pasta: всё о соусе песто'
+lead: 'Свежий базилик, чеснок, кедровые орешки — песто рассказывает о традициях, которые ценят итальянцы. В спецпроекте для Barilla и РБК мы погрузились в историю соуса, его происхождение и подачу.
+
+
+  Работа началась с эскизов, выбора иллюстратора и аниматика. Затем — все элементы интерфейса, сборка и анимация. Получился аппетитный интерфейс с хорошей вовлечённостью и просмотрами.'
+facts:
+- спецпроект
+- '#интерфейсы'
+- '#иллюстрация'
+blocks:
+- type: film
+  vimeo: https://player.vimeo.com/video/905910873?h=54bd0996bc
+  preview: /assets/media/barilla/chopping.mp4
+  poster: /assets/media/barilla/chopping.jpg
+  button: Смотреть
+  caption: Интерфейс в движении
+- type: carousel
+  label: иллюстрации
+  height: medium
+  items:
+  - file: /assets/media/barilla/process.jpg
+    alt: 'Как готовят песто: схема'
+  - file: /assets/media/barilla/ingredients.jpg
+    alt: Ингредиенты песто
+  - file: /assets/media/barilla/basil.jpg
+    alt: Руки с базиликом
+  - file: /assets/media/barilla/table.jpg
+    alt: Паста, пицца и песто на столе
+  - file: /assets/media/barilla/oil.jpg
+    alt: Масло, сыр, специи
+- type: text
+  label: скетчи
+  text: С этого всё началось — с карандашных набросков, по которым потом рисовались иллюстрации и собирался интерфейс.
+  quiet: true
+- type: carousel
+  label: скетчи
+  height: small
+  items:
+  - file: /assets/media/barilla/sketch-1.jpg
+    alt: Скетч 1
+  - file: /assets/media/barilla/sketch-2.jpg
+    alt: Скетч 2
+  - file: /assets/media/barilla/sketch-3.jpg
+    alt: Скетч 3
+credits:
+- name: Сергей Кондык
+  role: UI-дизайн, анимация
+- name: '[уточнить]'
+  role: иллюстрации

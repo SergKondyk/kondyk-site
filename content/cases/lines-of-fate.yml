@@ -1,0 +1,55 @@
+slug: lines-of-fate
+title: The Lines of Fate
+published: true
+order: 12
+filters:
+- video
+- illustration
+card_desc: 'Бронза Red Apple: жизнь человека одной линией'
+card_tags: '#фестиваль #графика'
+card_layout: small-right
+card_ratio: 1/1
+cover_type: slides
+cover_image: /assets/media/lines/card.jpg
+cover_slides:
+- /assets/media/lines/closeness.jpg
+- /assets/media/lines/bronze.jpg
+cover_video: ''
+cover_alt: The Lines of Fate — линия на листе бумаги
+has_page: true
+seo_title: 'The Lines of Fate: бронза Red Apple — кейс · Сергей Кондык'
+seo_description: The Lines of Fate — минималистичная история жизни человека одной линией. Бронза фестиваля Red Apple. Анимация — Сергей Кондык, звук — студия Daruma.
+hero_image: /assets/media/lines/closeness.jpg
+hero_alt: Closeness Lines Over Time — рисунок линией
+meta:
+- label: Тип
+  value: авторский фильм
+- label: Награда
+  value: бронза Red Apple
+- label: Сделано
+  value: идея, анимация
+h1: 'The Lines of Fate: жизнь одной линией'
+lead: 'Минималистичная история жизни человека, где всё выстраивается в одну линию. Простая, но глубокая идея: каждый может найти в ней свою.
+
+
+  Вдохновился работами художницы Оливии Деркет и увидел в её линиях не графику, а что-то живое, с движением. Проект получил бронзу на фестивале Red Apple.'
+facts:
+- бронза Red Apple
+- '#графика'
+- '#звук'
+blocks:
+- type: film
+  vimeo: https://player.vimeo.com/video/318386359?h=fb0a12c738
+  poster: /assets/media/lines/closeness.jpg
+  button: Смотреть
+  caption: Фильм · со звуком
+- type: photo_text
+  image: /assets/media/lines/bronze.jpg
+  alt: Диплом бронзы Red Apple
+  caption: Red Apple, бронза
+  text: 'Звук сделала студия Daruma — на высшем уровне. Минимум цвета, максимум воздействия: видео, которое заставляет чувствовать.'
+credits:
+- name: Сергей Кондык
+  role: идея, анимация
+- name: Daruma
+  role: звуковой дизайн

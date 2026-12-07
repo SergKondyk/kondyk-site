@@ -1,33 +1,72 @@
-# Страница кейса пока выключена (has_page: false) — карточка на главной без ссылки
 slug: gancia
 title: Gancia
 published: true
-order: 4
+order: 6
 filters:
 - video
 - illustration
 card_desc: 150 лет истории в одном ролике — по QR на юбилейной бутылке
 card_tags: '#архив #коллаж'
-card_layout: medium-right
+card_layout: big-left
 card_ratio: 16/9
 cover_type: slides
 cover_image: /assets/media/gancia-01.jpg
-cover_video: ''
 cover_slides:
 - /assets/media/gancia-02.jpg
 - /assets/media/gancia-05.jpg
 - /assets/media/gancia-04.jpg
 - /assets/media/gancia-03.jpg
-cover_alt: Gancia — 150 лет истории в одном ролике
-has_page: false
-seo_title: ''
-seo_description: ''
-og_image: ''
-hero_image: ''
-hero_alt: ''
-meta: []
-h1: ''
-lead: ''
-facts: []
-blocks: []
-credits: []
+cover_video: ''
+cover_alt: Gancia — Карло Ганча, коллаж из архива
+has_page: true
+seo_title: 'Gancia: ролик к 150-летию винодельни — кейс · Сергей Кондык'
+seo_description: Имиджевая анимация к 150-летию винодельни Gancia из архивных снимков. Ролик открывается по QR-коду на юбилейной бутылке. Концепция, арт-дирекшен, анимация.
+hero_image: /assets/media/gancia/carlo.jpg
+hero_alt: Карло Ганча, основатель винодельни, коллаж
+meta:
+- label: Тип
+  value: имиджевая анимация
+- label: Клиент
+  value: Gancia · Русский Стандарт
+- label: Сделано
+  value: концепция, арт-дирекшен, анимация
+h1: 'Gancia: 150 лет истории в одном ролике'
+lead: 'Винодельне Gancia исполнилось полтора века. Для юбилея мы сделали имиджевую анимацию из архивных снимков — о времени, людях и традициях.
+
+
+  Это не реклама, а история семьи и места. Ролик открывается по QR-коду на юбилейной бутылке игристого.'
+facts:
+- 150 лет
+- QR на бутылке
+- '#архив'
+- '#коллаж'
+- 18+
+blocks:
+- type: film
+  vimeo: https://vimeo.com/1055952371
+  poster: /assets/media/gancia/carlo.jpg
+  button: Смотреть
+  caption: Ролик целиком · со звуком
+- type: text
+  label: коллаж
+  text: Архивные фотографии, гравюры и пятна цвета. Вместе с иллюстратором из Мексики мы собрали коллаж, который движется так, будто кто-то листает старый семейный альбом.
+  quiet: false
+- type: carousel
+  label: кадры
+  height: medium
+  items:
+  - file: /assets/media/gancia/gate.jpg
+    alt: Ворота винодельни Gancia
+  - file: /assets/media/gancia/king.jpg
+    alt: Король Виктор Эммануил II
+  - file: /assets/media/gancia/2020.jpg
+    alt: Gancia в 2020 году
+  - file: /assets/media/gancia/cellar.jpg
+    alt: Винный погреб Gancia
+credits:
+- name: Сергей Кондык
+  role: концепция, арт-дирекшен, анимация
+- name: Eduardo Ramon (Мексика)
+  role: иллюстрации
+- name: Денис Блинов
+  role: саунд-дизайн

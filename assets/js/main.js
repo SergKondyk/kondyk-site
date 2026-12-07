@@ -221,8 +221,20 @@
     clearTimeout(idleT);
     idleT = setTimeout(() => { if (rv && !rv.paused) reel.classList.add('is-idle'); }, 3000);
   };
+  // Vimeo: ролик открывается во встроенном плеере Vimeo поверх страницы
+  const vimeoId = u => (String(u).match(/vimeo\.com\/(?:video\/)?(\d+)/) || [])[1];
   function openReel(src, poster) {
     if (!reel || !src) return;
+    const vid = vimeoId(src);
+    reel.classList.toggle('is-vimeo', !!vid);
+    $$('.reel__frame', reel).forEach(f => f.remove());
+    if (vid) {
+      const h = (String(src).match(/[?&]h=([\w]+)/) || [])[1];
+      reel.insertAdjacentHTML('beforeend', `<iframe class="reel__frame" src="https://player.vimeo.com/video/${vid}?autoplay=1&title=0&byline=0&portrait=0&dnt=1${h ? '&h=' + h : ''}" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>`);
+      reel.classList.add('is-open'); reel.setAttribute('aria-hidden', 'false');
+      document.documentElement.style.overflow = 'hidden'; lenis && lenis.stop();
+      return;
+    }
     if (rv.getAttribute('src') !== src) { rv.src = src; rv.poster = poster || ''; }
     reel.classList.add('is-open'); reel.setAttribute('aria-hidden', 'false');
     document.documentElement.style.overflow = 'hidden'; lenis && lenis.stop();
@@ -236,6 +248,7 @@
     reel.classList.remove('is-open', 'is-idle'); reel.setAttribute('aria-hidden', 'true');
     document.documentElement.style.overflow = ''; lenis && lenis.start();
     rv.pause(); clearTimeout(idleT);
+    $$('.reel__frame', reel).forEach(f => f.remove());
     if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
   }
   if (reel) {

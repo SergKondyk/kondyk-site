@@ -1,29 +1,78 @@
-# Страница кейса пока выключена (has_page: false) — карточка на главной без ссылки
 slug: careerist
 title: careerist.com
 published: true
-order: 3
+order: 4
 filters:
 - video
 - 3d
 card_desc: Видеопрезентация онлайн-школы для американского рынка
 card_tags: '#3d #звук'
-card_layout: medium-left
+card_layout: medium-right
 card_ratio: 16/9
 cover_type: video
 cover_image: /assets/media/card-careerist.jpg
 cover_video: /assets/media/card-careerist.mp4
 cover_slides: []
-cover_alt: careerist.com — видеопрезентация онлайн-школы
-has_page: false
-seo_title: ''
-seo_description: ''
-og_image: ''
-hero_image: ''
-hero_alt: ''
-meta: []
-h1: ''
-lead: ''
-facts: []
-blocks: []
-credits: []
+cover_alt: careerist.com — 3D-монеты, кадр из ролика
+has_page: true
+seo_title: 'Careerist: видеопрезентация онлайн-школы — кейс · Сергей Кондык'
+seo_description: 'Видеопрезентация онлайн-школы Careerist для американского рынка: концепция, арт-дирекшен, 3D и анимация, саунд-дизайн под ритм ролика.'
+hero_image: /assets/media/careerist/coins.jpg
+hero_alt: 'Careerist: 3D-монеты и студент за ноутбуком'
+meta:
+- label: Тип
+  value: видеопрезентация
+- label: Клиент
+  value: Careerist (США)
+- label: Сделано
+  value: концепция, арт-дирекшен, 3D, анимация
+h1: 'Careerist: проводник в новую карьеру'
+lead: 'Онлайн-школа, которая учит людей сменить профессию и найти работу в IT в США. Нужен был ролик, который говорит с американской аудиторией на её языке: смело, прямо, без канцелярита.
+
+
+  Мы сделали дерзкую графику, 3D и звук, который работает наравне с картинкой: каждый удар и переход добавляет уверенности.'
+facts:
+- США
+- 3D
+- '#3d'
+- '#звук'
+blocks:
+- type: film
+  vimeo: https://vimeo.com/1055939941
+  preview: /assets/media/careerist/intro.mp4
+  poster: /assets/media/careerist/intro.jpg
+  button: Смотреть
+  caption: Видеопрезентация · со звуком
+- type: text
+  label: стиль
+  text: Оранжевый, крупная типографика, живые люди в сетке и 3D-монеты — школа выглядит уверенно и современно, но не забывает, что учёба — это серьёзно.
+  quiet: false
+- type: carousel
+  label: кадры
+  height: medium
+  items:
+  - file: /assets/media/careerist/dream-job.jpg
+    alt: Ready to discover your dream tech job?
+  - file: /assets/media/careerist/parrot.jpg
+    alt: Or teach a parrot to say hello
+  - file: /assets/media/careerist/world.jpg
+    alt: Walk across the world
+  - file: /assets/media/careerist/coins.jpg
+    alt: 3D-монеты и студент
+- type: media
+  file: /assets/media/careerist/ribbon.mp4
+  poster: /assets/media/careerist/ribbon.jpg
+  alt: 3D-лента с кадрами, рендер в Redshift
+  caption: '3D: Houdini + Redshift'
+  size: full
+- type: text
+  label: звук
+  text: Звук делали так же тщательно, как картинку. Ролик держится на ритме — смотрите со звуком.
+  quiet: true
+credits:
+- name: Сергей Кондык
+  role: концепция, арт-дирекшен, анимация
+- name: Тали [уточнить фамилию]
+  role: иллюстрации
+- name: Артём Казаков, Анна Мороз
+  role: Careerist, со стороны клиента

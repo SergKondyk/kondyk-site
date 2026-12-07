@@ -275,15 +275,18 @@ function block(ctx, b) {
     <figure class="m ${wide ? 'm-r5' : 'm-r'} rv"${wide ? ' style="align-self:end"' : ''}>${mediaEl(ctx, b.right, b.right_poster, b.right_alt)}${cap(b.right_caption)}</figure>
   </section>`;
     }
-    case 'film':
+    case 'film': {
+      const src = b.vimeo || asset(b.video);
+      const prev = b.preview || (b.video && !b.vimeo ? b.video : '');
       return `
   <section class="grid">
     <figure class="m m-full rv">
-      <div class="case-film watch" data-watch data-label="${esc(b.button || 'Смотреть')}" data-video="${asset(b.video)}" data-poster="${asset(b.poster)}" tabindex="0" role="button" aria-label="Смотреть ролик">
-        <video src="${asset(b.preview || b.video)}" poster="${asset(b.poster)}" muted loop playsinline preload="none" data-inview></video>
+      <div class="case-film watch" data-watch data-label="${esc(b.button || 'Смотреть')}" data-video="${esc(src)}" data-poster="${asset(b.poster)}" tabindex="0" role="button" aria-label="Смотреть ролик">
+        ${prev ? `<video src="${asset(prev)}" poster="${asset(b.poster)}" muted loop playsinline preload="none" data-inview></video>` : `<img src="${asset(b.poster)}" alt="${esc(b.caption || 'Кадр из ролика')}" loading="lazy">`}
       </div>${cap(b.caption)}
     </figure>
   </section>`;
+    }
     case 'photo_text':
       return `
   <section class="grid pair" style="padding-top:clamp(40px,6vw,96px);padding-bottom:clamp(40px,6vw,96px)">

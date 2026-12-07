@@ -1,4 +1,3 @@
-# Страница кейса пока выключена (has_page: false) — карточка на главной без ссылки
 slug: loewe
 title: LOEWE
 published: true
@@ -8,23 +7,97 @@ filters:
 - illustration
 - 3d
 card_desc: Фильм-история к 100-летию бренда
-card_tags: '#фильм #архив'
+card_tags: '#фильм #архив #3d'
 card_layout: small-right
 card_ratio: 1/1
 cover_type: video
 cover_image: /assets/media/card-loewe.jpg
 cover_video: /assets/media/card-loewe.mp4
 cover_slides: []
-cover_alt: LOEWE — фильм к 100-летию бренда
-has_page: false
-seo_title: ''
-seo_description: ''
-og_image: ''
-hero_image: ''
-hero_alt: ''
-meta: []
-h1: ''
-lead: ''
-facts: []
-blocks: []
-credits: []
+cover_alt: LOEWE — фильм к 100-летию бренда, телевизор в 3D
+has_page: true
+seo_title: 'LOEWE: фильм к 100-летию бренда — кейс · Сергей Кондык'
+seo_description: 'Имиджевый фильм к 100-летию LOEWE: сценарий, работа с архивом, ручные иллюстрации, 3D-реконструкция техники и адаптация на несколько языков.'
+hero_image: /assets/media/loewe/tv.jpg
+hero_alt: Телевизор LOEWE, воссозданный в 3D
+meta:
+- label: Тип
+  value: имиджевый фильм к юбилею
+- label: Клиент
+  value: LOEWE
+- label: Сделано
+  value: сценарий, стилистика, иллюстрации, 3D, анимация, языковые версии
+h1: 'История LOEWE: сто лет инженерной мысли'
+lead: 'Фильм к 100-летию немецкого производителя телевизоров и аудиотехники — от первого телевизионного фургона 1934 года до современных OLED.
+
+
+  Мы разобрали архив за целый век, написали сценарий, нарисовали иллюстрации вручную и пересобрали в 3D технику разных лет. Потом сделали отдельный монтаж и анимацию для каждой языковой версии.'
+facts:
+- 100 лет истории
+- 'языковые версии [уточнить: 6 или 8]'
+- '#фильм'
+- '#3d'
+blocks:
+- type: film
+  vimeo: https://vimeo.com/1056010866
+  poster: /assets/media/loewe/1934.jpg
+  button: Смотреть
+  caption: Фильм целиком · со звуком
+- type: text
+  label: архив
+  text: Сначала — архив. Сотни фотографий и видео за сто лет нужно было разобрать, привести к одному виду и выстроить в историю, которую интересно смотреть, а не листать.
+  quiet: false
+- type: pair
+  left: /assets/media/loewe/1951.jpg
+  left_alt: '1951: первый массовый телевизор LOEWE'
+  right: /assets/media/loewe/1997.jpg
+  right_alt: '1997: LOEWE xelos@Media, первый телевизор с интернетом'
+  split: equal
+- type: media
+  file: /assets/media/loewe/2016.jpg
+  alt: '2016: LOEWE первым сертифицирует OLED-телевизоры Dolby Vision'
+  caption: Каждая эпоха — отдельная сцена со своим материалом и светом
+  size: full
+- type: text
+  label: 3D
+  text: 'Технику разных лет мы пересобрали в 3D. Так видно, насколько продуманной она была: ручки, шкалы, решётки динамиков, материалы корпуса.'
+  quiet: false
+- type: media
+  file: /assets/media/loewe/3d-materials.mp4
+  poster: /assets/media/loewe/3d-materials.jpg
+  alt: 'Дизайн-система фильма: шрифт, цвета, 3D-материалы'
+  caption: 'Дизайн-система фильма: шрифт, цвета, материалы'
+  size: full
+- type: photo_text
+  image: /assets/media/loewe/speaker.jpg
+  alt: Колонка LOEWE klang mr
+  caption: LOEWE klang mr
+  text: Иллюстрации, иконки и фоны рисовали вручную — чтобы у столетней истории был тёплый, человеческий голос, а не стоковый.
+- type: carousel
+  label: иллюстрации
+  height: medium
+  items:
+  - file: /assets/media/loewe/icons-dark.jpg
+    alt: Иллюстрации для фильма LOEWE на тёмном фоне
+  - file: /assets/media/loewe/icons-light.jpg
+    alt: Набор ручных иллюстраций для фильма LOEWE
+  - file: /assets/media/loewe/press.jpg
+    alt: Журнальные развороты о LOEWE
+    caption: Пресса и архив
+  - file: /assets/media/loewe/infographic.jpg
+    alt: 'Инфографика LOEWE: партнёры и рост'
+    caption: Инфографика
+- type: media
+  file: /assets/media/loewe/storyboard.jpg
+  alt: Раскадровка фильма LOEWE
+  caption: Весь фильм на одной доске
+  size: right
+- type: text
+  label: языки
+  text: 'Каждую языковую версию собирали отдельно: свой диктор, свои титры, свой монтаж под длину фраз. [уточнить: сколько языков — 6 или 8]'
+  quiet: true
+credits:
+- name: Сергей Кондык
+  role: сценарий, стилистика, арт-дирекшен, анимация
+- name: '[уточнить имена]'
+  role: дикторы, графический дизайнер, 3D-моделлеры

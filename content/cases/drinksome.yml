@@ -1,0 +1,71 @@
+slug: drinksome
+title: Drinksome
+published: true
+order: 11
+filters:
+- identity
+card_desc: Упаковка для безалкогольных дистиллятов — продюсирование
+card_tags: '#айдентика #упаковка'
+card_layout: big-left
+card_ratio: 16/9
+cover_type: slides
+cover_image: /assets/media/drinksome/labels.jpg
+cover_slides:
+- /assets/media/drinksome/bottle-black.jpg
+- /assets/media/drinksome/cocktails.jpg
+- /assets/media/drinksome/dachshund.jpg
+cover_video: ''
+cover_alt: Drinksome — этикетки безалкогольных дистиллятов
+has_page: true
+seo_title: 'Drinksome: упаковка безалкогольного алкоголя — кейс · Сергей Кондык'
+seo_description: Дизайн упаковки Drinksome, первого российского бренда безалкогольного алкоголя. Идея «Вечеринка каждый день». Продюсер — Сергей Кондык, дизайн — Алёна Толстоброва.
+hero_image: /assets/media/drinksome/labels.jpg
+hero_alt: Три этикетки Drinksome
+meta:
+- label: Тип
+  value: айдентика и упаковка
+- label: Клиент
+  value: Drinksome
+- label: Сделано
+  value: продюсирование
+h1: 'Drinksome: пей, не пьянея'
+lead: 'Drinksome — первый в России бренд безалкогольного алкоголя: дистилляты, коктейльные базы и готовые напитки, близкие по вкусу к оригиналам.
+
+
+  Нужна была упаковка уровня премиальных брендов, которая говорит на языке современной барной культуры и при этом про осознанный выбор.'
+facts:
+- упаковка
+- '#айдентика'
+- '#продюсирование'
+blocks:
+- type: text
+  label: идея
+  text: «Вечеринка каждый день». Свобода наслаждаться вкусом и атмосферой праздника — без алкоголя и без последствий. Танцующие фигуры на этикетках — та самая бесконечная вечеринка.
+  quiet: false
+- type: pair
+  left: /assets/media/drinksome/bottle-red.jpg
+  left_alt: Бутылка Drinksome с красной крышкой
+  right: /assets/media/drinksome/bottle-black.jpg
+  right_alt: Бутылка Drinksome с чёрной крышкой
+  split: equal
+- type: media
+  file: /assets/media/drinksome/grid.jpg
+  alt: 'Сетка: бутылки, коктейли, фигуры'
+  size: full
+- type: carousel
+  label: съёмка
+  height: medium
+  items:
+  - file: /assets/media/drinksome/cocktails.jpg
+    alt: Коктейли и спички Drinksome
+  - file: /assets/media/drinksome/red-suit.jpg
+    alt: Девушка с бокалом
+  - file: /assets/media/drinksome/dachshund.jpg
+    alt: Такса и бокалы
+  - file: /assets/media/drinksome/strip.jpg
+    alt: 'Drinksome: drink bold, think clear'
+credits:
+- name: Сергей Кондык
+  role: продюсер
+- name: Алёна Толстоброва
+  role: дизайн упаковки, иллюстрации
