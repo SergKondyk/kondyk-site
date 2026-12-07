@@ -267,7 +267,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .band{background:#fff;margin:clamp(40px,6vw,96px) 0 0}
 .band img{max-width:1774px;margin:0 auto;background:#fff}
 .band__cap{padding-top:10px;font-size:12px;margin-bottom:clamp(40px,6vw,96px)}
-.m-bleed{padding:0;display:block;margin-bottom:var(--g)}
+.m-bleed{padding:0 var(--m);display:block;margin-bottom:var(--g)}
 .m-l{grid-column:1/7}.m-r{grid-column:7/13}
 .m-l7{grid-column:1/8}.m-r5{grid-column:8/13}
 .m-narrow{grid-column:4/10;padding:clamp(40px,7vw,120px) 0}
