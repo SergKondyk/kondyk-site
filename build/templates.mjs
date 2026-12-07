@@ -49,7 +49,7 @@ function nav(ctx, current, onHome) {
   const { site, asset } = ctx;
   const ava = site.avatar_video
     ? `<video src="${asset(site.avatar_video)}" poster="${asset(site.avatar)}" muted loop playsinline autoplay></video>`
-    : `<img src="${asset(site.avatar)}" alt="">`;
+    : `<img src="${asset(site.avatar)}" alt="${esc(site.name)}, ${esc(site.role)}">`;
   return `
 <header class="nav" data-nav>
   <a href="index.html" class="logo">${esc(site.name)}</a>
@@ -149,7 +149,7 @@ function caseCard(ctx, c) {
   if (c.cover_type === 'slides') {
     const slides = [c.cover_image, ...(c.cover_slides || [])].filter(Boolean);
     media = `<div class="card__media card__slides" style="${style}">
-          ${slides.map((s, i) => `<img src="${asset(s)}" alt="${i ? '' : esc(c.cover_alt || c.title)}"${i ? '' : ' class="is-on"'} loading="lazy">`).join('\n          ')}
+          ${slides.map((s, i) => `<img src="${asset(s)}" alt="${i ? `${esc(c.title)} — кадр ${i + 1}` : esc(c.cover_alt || c.title)}"${i ? '' : ' class="is-on"'} loading="lazy">`).join('\n          ')}
         </div>`;
   } else {
     media = `<div class="card__media" style="${style}">
@@ -193,7 +193,7 @@ export function home(ctx) {
   + nav(ctx, '', true) + `
 <main>
   <section class="hero watch" aria-label="Тизер шоурила — смотреть" data-watch data-label="${esc(h.label || 'Шоурил')}" data-video="${asset(h.reel || h.video)}" data-poster="${asset(h.image)}" tabindex="0" role="button">
-    <img src="${asset(h.image)}" alt="">
+    <img src="${asset(h.image)}" alt="Шоурил: ${esc(site.name)}, ${esc(site.role)}">
     <video src="${asset(h.video)}" poster="${asset(h.image)}"${h.mobile_video ? ` data-src-m="${asset(h.mobile_video)}" data-poster-m="${asset(h.mobile_image)}"` : ''} muted loop playsinline autoplay preload="auto"></video>
   </section>
 
@@ -371,7 +371,7 @@ ${next ? `
     <div class="grid">
       <span class="label">следующий кейс</span>
       <span class="next__title">${esc(next.title)} →</span>
-      <span class="next__img"><img src="${asset(next.cover_image)}" alt="" loading="lazy"></span>
+      <span class="next__img"><img src="${asset(next.cover_image)}" alt="${esc(next.cover_alt || next.title)}" loading="lazy"></span>
     </div>
   </a>` : ''}
 </main>
