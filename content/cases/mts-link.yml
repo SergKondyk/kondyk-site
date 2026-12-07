@@ -51,7 +51,7 @@ blocks:
       как устроен сервис и зачем ему обновление.
     quiet: false
     type: text
-  - file: /assets/media/mts/icons.jpg
+  - file: /assets/media/Frame 5.png
     size: band
     alt: Иконки разделов МТС Линк
     type: media
