@@ -38,11 +38,12 @@ facts:
 - '#интерфейсы'
 - '#3d'
 blocks:
-- type: media
-  file: /assets/media/mts/logo.jpg
-  alt: Логотип МТС Линк в 3D
-  caption: 'Ролик целиком — [уточнить: пришлите mp4]'
-  size: full
+- type: film
+  video: /assets/media/mts/film.mp4
+  preview: /assets/media/mts/preview.mp4
+  poster: /assets/media/mts/film.jpg
+  button: Смотреть
+  caption: Ролик · 1 минута · со звуком
 - type: text
   label: задача
   text: 'Не перечислить функции, а выстроить ритм: чтобы зритель за минуту понял, как устроен сервис и зачем ему обновление.'
@@ -73,10 +74,14 @@ blocks:
     alt: Единая дизайн-система
   - file: /assets/media/mts/screens.jpg
     alt: Экраны МТС Линк
+- type: media
+  file: /assets/media/mts/logo.jpg
+  alt: Логотип МТС Линк в 3D
+  size: full
 credits:
 - name: Сергей Кондык
   role: сценарий, арт-дирекшен, анимация
 - name: Александр Ус
   role: моделирование
-- name: Егор Пенчуков, Иван Глухих, Алексей [уточнить фамилию]
+- name: Егор Пенчуков, Иван Глухих, Алексей
   role: МТС Линк, со стороны клиента
