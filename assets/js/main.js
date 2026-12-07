@@ -204,21 +204,37 @@
   $$('video[data-inview]').forEach(v => vio.observe(v));
 
   /* ---------- Обложки: часть играет сразу, остальные — по наведению ---------- */
+  // размытое превью: чёткая обложка проявляется, когда загрузилась
+  $$('.card__media > img:first-child').forEach(img => {
+    const ok = () => img.classList.add('is-ready');
+    img.complete && img.naturalWidth ? ok() : img.addEventListener('load', ok, { once: true });
+  });
   $$('.card').forEach(card => {
     const v = $('video', card);
     const slides = $$('.card__slides img', card);
-    let timer = null, idx = 0;
+    let timer = null, idx = 0, loadT = null;
+    if (v) {
+      const bar = document.createElement('span'); bar.className = 'card__load'; $('.card__media', card).appendChild(bar);
+      v.addEventListener('playing', () => { clearTimeout(loadT); card.classList.remove('is-loading'); card.classList.add('is-playing'); });
+      v.addEventListener('waiting', () => { clearTimeout(loadT); loadT = setTimeout(() => card.classList.add('is-loading'), 200); });
+    }
+    // слайды Ганчи: подгружаем заранее, чтобы не было паузы на первом переключении
+    if (slides.length) slides.forEach(s => (s.loading = 'eager'));
+    const next = () => { slides[idx].classList.remove('is-on'); idx = (idx + 1) % slides.length; slides[idx].classList.add('is-on'); };
     const start = () => {
       if (v) {
         if (!v.src) v.src = v.dataset.src;
-        v.play().then(() => card.classList.add('is-playing')).catch(() => {});
+        clearTimeout(loadT); loadT = setTimeout(() => { if (v.paused || v.readyState < 3) card.classList.add('is-loading'); }, 200);
+        v.play().catch(() => {});
       }
       if (slides.length) {
-        clearInterval(timer);
-        timer = setInterval(() => { slides[idx].classList.remove('is-on'); idx = (idx + 1) % slides.length; slides[idx].classList.add('is-on'); }, 700);
+        clearInterval(timer); clearTimeout(loadT);
+        loadT = setTimeout(next, 120);            // первый кадр меняется сразу
+        timer = setInterval(next, 750);
       }
     };
     const stop = () => {
+      clearTimeout(loadT); card.classList.remove('is-loading');
       if (v) { v.pause(); if (!card.hasAttribute('data-autoplay')) { card.classList.remove('is-playing'); v.currentTime = 0; } }
       if (slides.length) { clearInterval(timer); slides.forEach(s => s.classList.remove('is-on')); slides[0].classList.add('is-on'); idx = 0; }
     };

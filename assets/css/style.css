@@ -186,8 +186,6 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .card__media img,.card__media video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .card__media video{opacity:0;transition:opacity .45s var(--ease)}
 .card.is-playing .card__media video{opacity:1}
-.card__media img{transition:transform 1.2s var(--ease)}
-.card:hover .card__media img{transform:scale(1.015)}
 .card__slides img{opacity:0;transition:opacity .6s var(--ease)}
 .card__slides img.is-on{opacity:1}
 .card__cap{display:grid;grid-template-columns:1fr auto;gap:2px 16px;padding-top:12px}
@@ -410,3 +408,13 @@ figcaption{padding-top:10px;color:var(--muted);font:400 12px/1.5 var(--mono)}
   .m-bleed{padding:0 var(--m)}
   .band{margin-left:var(--m);margin-right:var(--m)}
 }
+/* Обложки: размытое превью → чёткая картинка; полоска загрузки видео */
+.card__media::before{content:"";position:absolute;inset:-20px;background:var(--lq) center/cover;filter:blur(18px);z-index:0}
+.card__media img,.card__media video{z-index:1}
+.card__media>img:first-child:not(.is-ready){opacity:0}
+.card__media>img:first-child{transition:opacity .5s var(--ease)}
+.card__slides img:first-child:not(.is-ready){opacity:0}
+.card__load{position:absolute;left:0;bottom:0;height:2px;width:100%;z-index:2;background:currentColor;color:var(--ink);
+  transform:scaleX(0);transform-origin:left;opacity:0;transition:opacity .25s}
+.card.is-loading .card__load{opacity:.55;animation:cardLoad 1.4s cubic-bezier(.4,0,.2,1) infinite}
+@keyframes cardLoad{0%{transform:scaleX(0);transform-origin:left}49%{transform:scaleX(1);transform-origin:left}50%{transform:scaleX(1);transform-origin:right}100%{transform:scaleX(0);transform-origin:right}}
