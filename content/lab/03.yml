@@ -1,0 +1,18 @@
+# Заглушка. Замените тексты и добавьте видео/фото.
+slug: '03'
+title: Эксперимент 03
+published: true
+order: 3
+tag: код
+placeholder: stone
+cover_image: ''
+cover_video: ''
+has_page: false
+seo_description: 'Лаборатория Сергея Кондыка: эксперимент — как придумано, из чего собрано, как работает.'
+meta: []
+description: ''
+video: ''
+video_full: ''
+instagram: ''
+steps: []
+blocks: []

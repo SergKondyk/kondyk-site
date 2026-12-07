@@ -1,0 +1,29 @@
+# Страница кейса пока выключена (has_page: false) — карточка на главной без ссылки
+slug: careerist
+title: careerist.com
+published: true
+order: 3
+filters:
+- video
+- 3d
+card_desc: Видеопрезентация онлайн-школы для американского рынка
+card_tags: '#3d #звук'
+card_layout: medium-left
+card_ratio: 16/9
+cover_type: video
+cover_image: /assets/media/card-careerist.jpg
+cover_video: /assets/media/card-careerist.mp4
+cover_slides: []
+cover_alt: careerist.com — видеопрезентация онлайн-школы
+has_page: false
+seo_title: ''
+seo_description: ''
+og_image: ''
+hero_image: ''
+hero_alt: ''
+meta: []
+h1: ''
+lead: ''
+facts: []
+blocks: []
+credits: []

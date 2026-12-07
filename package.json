@@ -1,0 +1,13 @@
+{
+  "name": "kondyk-site",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build/build.mjs",
+    "dev": "node build/build.mjs && cd _site && python3 -m http.server 8080"
+  },
+  "dependencies": {
+    "js-yaml": "^4.1.0",
+    "sharp": "^0.33.5"
+  }
+}

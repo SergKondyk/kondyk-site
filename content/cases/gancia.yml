@@ -1,0 +1,33 @@
+# Страница кейса пока выключена (has_page: false) — карточка на главной без ссылки
+slug: gancia
+title: Gancia
+published: true
+order: 4
+filters:
+- video
+- illustration
+card_desc: 150 лет истории в одном ролике — по QR на юбилейной бутылке
+card_tags: '#архив #коллаж'
+card_layout: medium-right
+card_ratio: 16/9
+cover_type: slides
+cover_image: /assets/media/gancia-01.jpg
+cover_video: ''
+cover_slides:
+- /assets/media/gancia-02.jpg
+- /assets/media/gancia-05.jpg
+- /assets/media/gancia-04.jpg
+- /assets/media/gancia-03.jpg
+cover_alt: Gancia — 150 лет истории в одном ролике
+has_page: false
+seo_title: ''
+seo_description: ''
+og_image: ''
+hero_image: ''
+hero_alt: ''
+meta: []
+h1: ''
+lead: ''
+facts: []
+blocks: []
+credits: []

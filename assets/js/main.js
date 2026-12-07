@@ -161,6 +161,58 @@
     box.addEventListener('pointerleave', () => cancelAnimationFrame(raf));
   });
 
+  /* ---------- Карусель: тянуть мышкой, листать тачпадом, свайп на телефоне ---------- */
+  $$('[data-carousel]').forEach(sec => {
+    const track = $('[data-track]', sec), items = $$('.carousel__item', track), count = $('[data-count]', sec);
+    if (!items.length) return;
+    const pad = n => String(n).padStart(2, '0');
+    const nearest = x => items.reduce((best, it, i) => Math.abs(it.offsetLeft - track.offsetLeft - x - pad0()) < Math.abs(items[best].offsetLeft - track.offsetLeft - x - pad0()) ? i : best, 0);
+    const pad0 = () => parseFloat(getComputedStyle(track).paddingLeft) || 0;
+    const upd = () => { if (count) count.textContent = `${pad(nearest(track.scrollLeft) + 1)} / ${pad(items.length)}`; };
+    track.addEventListener('scroll', () => requestAnimationFrame(upd), { passive: true });
+    // горизонтальный жест тачпада — карусели, вертикальный — странице
+    track.addEventListener('wheel', e => { if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) e.stopPropagation(); }, { passive: true });
+    track.addEventListener('keydown', e => {
+      if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+      e.preventDefault(); const i = Math.max(0, Math.min(items.length - 1, nearest(track.scrollLeft) + (e.key === 'ArrowRight' ? 1 : -1)));
+      track.scrollTo({ left: items[i].offsetLeft - track.offsetLeft - pad0(), behavior: 'smooth' });
+    });
+    if (touch) return;
+    // курсор-плашка «тянуть», как «Смотреть»
+    sec.classList.add('dragzone');
+    sec.insertAdjacentHTML('beforeend', '<div class="hc hc--bg" aria-hidden="true"></div><div class="hc hc--fg" aria-hidden="true">‹ тянуть ›</div>');
+    const bg = $('.hc--bg', sec), fg = $('.hc--fg', sec);
+    let px = 0, py = 0, tx = 0, ty = 0, raf = 0;
+    const aim = e => { const r = sec.getBoundingClientRect(); tx = e.clientX - r.left - fg.offsetWidth / 2; ty = e.clientY - r.top - 22; };
+    const loop = () => { px += (tx - px) * .22; py += (ty - py) * .22; const t = `${px.toFixed(1)}px ${py.toFixed(1)}px`; bg.style.translate = t; fg.style.translate = t; raf = requestAnimationFrame(loop); };
+    track.addEventListener('pointerenter', e => { bg.style.setProperty('--w', fg.offsetWidth + 'px'); aim(e); px = tx; py = ty; cancelAnimationFrame(raf); loop(); sec.classList.add('is-hover'); });
+    track.addEventListener('pointerleave', () => { cancelAnimationFrame(raf); sec.classList.remove('is-hover'); });
+    // перетаскивание с инерцией и доводкой до ближайшего кадра
+    let down = false, sx = 0, sl = 0, lx = 0, lt = 0, vel = 0, moved = 0;
+    track.addEventListener('pointerdown', e => {
+      if (e.pointerType !== 'mouse' || e.button !== 0) return;
+      down = true; moved = 0; sx = lx = e.clientX; sl = track.scrollLeft; lt = performance.now(); vel = 0;
+      track.setPointerCapture(e.pointerId);
+    });
+    track.addEventListener('pointermove', e => {
+      aim(e);
+      if (!down) return;
+      const dx = e.clientX - sx; moved = Math.max(moved, Math.abs(dx));
+      if (moved > 4) track.classList.add('is-drag');
+      track.scrollLeft = sl - dx;
+      const now = performance.now(); vel = (e.clientX - lx) / Math.max(1, now - lt); lx = e.clientX; lt = now;
+    });
+    const end = () => {
+      if (!down) return; down = false;
+      const target = track.scrollLeft - vel * 260;
+      track.classList.remove('is-drag');
+      const i = nearest(target);
+      track.scrollTo({ left: items[i].offsetLeft - track.offsetLeft - pad0(), behavior: 'smooth' });
+    };
+    track.addEventListener('pointerup', end); track.addEventListener('pointercancel', end);
+    track.addEventListener('click', e => { if (moved > 4) { e.preventDefault(); e.stopPropagation(); } }, true);
+  });
+
   /* полноэкранный плеер: звук включён, громкость 50%, интерфейс гаснет через 3 с */
   let idleT = null;
   const wake = () => {
@@ -208,12 +260,12 @@
     const ok = () => img.classList.add('is-ready');
     img.complete && img.naturalWidth ? ok() : img.addEventListener('load', ok, { once: true });
   });
-  $$('.card').forEach(card => {
+  $$('.card, .lab-card').forEach(card => {
     const v = $('video', card);
     const slides = $$('.card__slides img', card);
     let timer = null, idx = 0, loadT = null;
     if (v) {
-      const bar = document.createElement('span'); bar.className = 'card__load'; $('.card__media', card).appendChild(bar);
+      const bar = document.createElement('span'); bar.className = 'card__load'; $('.card__media, .lab-card__media', card).appendChild(bar);
       v.addEventListener('playing', () => { clearTimeout(loadT); card.classList.remove('is-loading'); card.classList.add('is-playing'); });
       v.addEventListener('waiting', () => { clearTimeout(loadT); loadT = setTimeout(() => card.classList.add('is-loading'), 200); });
     }

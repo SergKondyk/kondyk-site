@@ -1,0 +1,30 @@
+# Страница кейса пока выключена (has_page: false) — карточка на главной без ссылки
+slug: loewe
+title: LOEWE
+published: true
+order: 2
+filters:
+- video
+- illustration
+- 3d
+card_desc: Фильм-история к 100-летию бренда
+card_tags: '#фильм #архив'
+card_layout: small-right
+card_ratio: 1/1
+cover_type: video
+cover_image: /assets/media/card-loewe.jpg
+cover_video: /assets/media/card-loewe.mp4
+cover_slides: []
+cover_alt: LOEWE — фильм к 100-летию бренда
+has_page: false
+seo_title: ''
+seo_description: ''
+og_image: ''
+hero_image: ''
+hero_alt: ''
+meta: []
+h1: ''
+lead: ''
+facts: []
+blocks: []
+credits: []

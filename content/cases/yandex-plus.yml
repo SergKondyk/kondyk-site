@@ -1,0 +1,98 @@
+slug: yandex-plus
+title: Яндекс Плюс
+published: true
+order: 1
+filters: [video, onboarding, 3d]
+
+# --- Карточка на главной
+card_desc: 'Летняя кампания: онбординг, медиаэкраны, три формата'
+card_tags: '#онбординг #3d'
+card_layout: big-left
+card_ratio: '2/1'
+cover_type: video
+cover_image: /assets/media/card-yandex.jpg
+cover_video: /assets/media/card-yandex.mp4
+cover_slides: []
+cover_alt: Яндекс Плюс — летняя кампания, кадр из ролика
+
+# --- Страница кейса
+has_page: true
+seo_title: 'Яндекс Плюс: пора на море — кейс · Сергей Кондык'
+seo_description: 'Анимационная кампания для Яндекс Плюса «Пора на море с опцией Путешественникам»: онбординг, 3D-атрибуты, три формата, медиаэкраны. Сценарий, 3D, дизайн, анимация — Сергей Кондык.'
+og_image: /assets/og/og-yandex.jpg
+hero_image: /assets/media/yandex/column.jpg
+hero_alt: Монеты Плюса — кадр из кампании
+meta:
+  - { label: Тип, value: анимационная кампания }
+  - { label: Клиент, value: Яндекс Плюс }
+  - { label: Сделано, value: 'сценарий, 3D, дизайн, анимация, адаптации' }
+h1: Пора на море с опцией «Путешественникам»
+lead: |-
+  Большой летний проект для Плюса — инструкция для тех, кто любит путешествовать и получать бонусы.
+
+  Месяц плотной работы: стилистика и атрибуты кампании, три формата в полных и коротких версиях, оформление медиаэкранов и других цифровых носителей.
+facts: [1 месяц, 3 формата, полные + короткие версии, '#онбординг', '#3d']
+
+blocks:
+  - type: film
+    video: /assets/media/yandex/film.mp4
+    poster: /assets/media/yandex/film.jpg
+    button: Смотреть
+    caption: Онбординг · 30 сек · со звуком
+  - type: media
+    file: /assets/media/yandex/strip.jpg
+    alt: '3D-атрибуты кампании: кроссовки, кресло, мяч, флакон, маска'
+    caption: Атрибуты кампании
+    size: band
+  - type: pair
+    left: /assets/media/yandex/still-207.jpg
+    left_alt: 'Кадр: мили S7 за поездки на такси'
+    right: /assets/media/yandex/still-398.jpg
+    right_alt: 'Кадр: оплата у партнёров по кнопке'
+    split: equal
+  - type: text
+    label: стилистика
+    text: 'Каждый бонус — предмет, который хочется взять в руки: кресло самолёта, пляжный мяч, кроссовки. Мягкий свет, фиолетовый Плюса и много воздуха вокруг.'
+    quiet: false
+  - type: media
+    file: /assets/media/yandex/column.mp4
+    poster: /assets/media/yandex/column.jpg
+    size: full
+  - type: photo_text
+    image: /assets/media/yandex/photo.jpg
+    alt: Рабочий созвон по проекту
+    caption: Рабочий созвон
+    text: Месяц — это много созвонов, правок и версий. Хорошо, когда на той стороне люди, с которыми приятно делать красиво.
+  - type: media
+    file: /assets/media/yandex/dark.jpg
+    alt: Широкий формат для медиаэкранов
+    caption: Широкий формат · 3840 × 1166
+    size: full
+  - type: text
+    label: процесс
+    text: 'Звук и картинка собирались вместе: ритм ролика держится на музыке, а не наоборот.'
+    quiet: true
+  - type: media
+    file: /assets/media/yandex/sound.mp4
+    poster: /assets/media/yandex/sound.jpg
+    caption: Из рабочего процесса
+    size: right
+  - type: pair
+    left: /assets/media/yandex/still-792.jpg
+    left_alt: 'Кадр: шезлонг и мяч на пляже'
+    right: /assets/media/yandex/still-670.jpg
+    right_alt: 'Кадр: выбор мест на рейсах S7'
+    split: wide-left
+  - type: text
+    label: в жизни
+    text: Медиаэкраны в офисе Яндекса. Достаточно слов — смотрите, как красиво получилось.
+    quiet: false
+  - type: media
+    file: /assets/media/yandex/office.mp4
+    poster: /assets/media/yandex/office.jpg
+    size: full
+
+credits:
+  - { name: Сергей Кондык, role: 'сценарий, моделирование, дизайн, анимация, адаптация' }
+  - { name: 'Яна Матвеева, Саша Ус', role: моделирование }
+  - { name: 'Маргарита Акимова, Анна Михопарова, Кристина Богомазова', role: 'Яндекс Плюс, со стороны клиента' }

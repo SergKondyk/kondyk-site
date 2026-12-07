@@ -1,0 +1,31 @@
+# Страница кейса пока выключена (has_page: false) — карточка на главной без ссылки
+slug: mostrans
+title: Московский транспорт
+published: true
+order: 5
+filters:
+- ui
+- video
+- illustration
+- 3d
+card_desc: 'Интерактивные стенды для урбанистического форума: семь направлений, два месяца'
+card_tags: '#интерфейсы #интерактив'
+card_layout: wide-right
+card_ratio: 16/9
+cover_type: video
+cover_image: /assets/media/card-mostrans.jpg
+cover_video: /assets/media/card-mostrans.mp4
+cover_slides: []
+cover_alt: Московский транспорт — интерактивные стенды
+has_page: false
+seo_title: ''
+seo_description: ''
+og_image: ''
+hero_image: ''
+hero_alt: ''
+meta: []
+h1: ''
+lead: ''
+facts: []
+blocks: []
+credits: []

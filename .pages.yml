@@ -1,0 +1,316 @@
+# Админка сайта kondyk.com — Pages CMS (app.pagescms.org)
+# Все тексты и файлы лежат в content/, картинки и видео — в assets/media/.
+# После сохранения сайт пересобирается сам (GitHub Actions) за 1–2 минуты.
+
+media:
+  input: assets/media
+  output: /assets/media
+
+components:
+  # --- блоки страницы кейса / эксперимента ---
+  pageBlocks:
+    label: Блоки страницы (сверху вниз)
+    description: 'Нажмите «+», выберите тип блока. Блоки можно перетаскивать, чтобы поменять порядок.'
+    type: block
+    list: true
+    blockKey: type
+    blocks:
+      - name: text
+        label: Текст
+        fields:
+          - { name: label, label: 'Подпись слева, например «стилистика»', type: string }
+          - { name: text, label: Текст (пустая строка — новый абзац), type: text, required: true }
+          - { name: quiet, label: Тише и мельче, type: boolean, default: false }
+
+      - name: media
+        label: Картинка или видео
+        fields:
+          - { name: file, label: 'Файл (jpg, png, webp или mp4)', type: file, required: true, options: { extensions: [jpg, jpeg, png, webp, gif, mp4, webm] } }
+          - { name: poster, label: 'Кадр-превью для видео (первый кадр)', type: image }
+          - name: size
+            label: Размер
+            type: select
+            options:
+              values:
+                - { value: full, label: На всю ширину }
+                - { value: right, label: 'Справа, уже' }
+                - { value: left, label: 'Слева, крупно' }
+                - { value: portrait, label: 'Вертикальный, слева' }
+                - { value: band, label: Белая лента от края до края }
+          - { name: caption, label: Подпись, type: string }
+          - { name: alt, label: 'Описание для поиска (что на картинке)', type: string }
+
+      - name: pair
+        label: Два кадра рядом
+        fields:
+          - { name: left, label: Левый файл, type: file, required: true, options: { extensions: [jpg, jpeg, png, webp, gif, mp4, webm] } }
+          - { name: left_poster, label: Превью левого видео, type: image }
+          - { name: left_caption, label: Подпись слева, type: string }
+          - { name: left_alt, label: Описание левого кадра, type: string }
+          - { name: right, label: Правый файл, type: file, required: true, options: { extensions: [jpg, jpeg, png, webp, gif, mp4, webm] } }
+          - { name: right_poster, label: Превью правого видео, type: image }
+          - { name: right_caption, label: Подпись справа, type: string }
+          - { name: right_alt, label: Описание правого кадра, type: string }
+          - name: split
+            label: Пропорция
+            type: select
+            options:
+              values:
+                - { value: equal, label: Поровну }
+                - { value: wide-left, label: 'Левый шире, правый ниже' }
+
+      - name: film
+        label: Ролик с кнопкой «Смотреть» (на весь экран со звуком)
+        fields:
+          - { name: video, label: Полный ролик со звуком (mp4), type: file, required: true, options: { extensions: [mp4] } }
+          - { name: preview, label: 'Короткая петля без звука (необязательно)', type: file, options: { extensions: [mp4] } }
+          - { name: poster, label: Кадр-превью, type: image, required: true }
+          - { name: button, label: Текст кнопки, type: string, default: Смотреть }
+          - { name: caption, label: 'Подпись, например «Онбординг · 30 сек · со звуком»', type: string }
+
+      - name: photo_text
+        label: Вертикальное фото + текст рядом
+        fields:
+          - { name: image, label: Фото или видео, type: file, required: true, options: { extensions: [jpg, jpeg, png, webp, mp4] } }
+          - { name: poster, label: Превью видео, type: image }
+          - { name: caption, label: Подпись под фото, type: string }
+          - { name: alt, label: Описание для поиска, type: string }
+          - { name: text, label: Текст справа, type: text, required: true }
+
+      - name: carousel
+        label: Карусель
+        fields:
+          - { name: label, label: 'Подпись слева, например «кадры»', type: string, default: кадры }
+          - name: height
+            label: Высота
+            type: select
+            options:
+              values:
+                - { value: small, label: Низкая }
+                - { value: medium, label: Средняя }
+                - { value: large, label: Высокая }
+          - name: items
+            label: Кадры
+            type: object
+            list: true
+            fields:
+              - { name: file, label: 'Файл (картинка или mp4)', type: file, required: true, options: { extensions: [jpg, jpeg, png, webp, gif, mp4, webm] } }
+              - { name: poster, label: Превью видео, type: image }
+              - { name: caption, label: Подпись, type: string }
+              - { name: alt, label: Описание для поиска, type: string }
+
+      - name: model
+        label: 3D-модель (крутится мышкой)
+        fields:
+          - { name: file, label: Модель .glb, type: file, required: true, options: { extensions: [glb, gltf] } }
+          - { name: poster, label: 'Картинка, пока модель грузится', type: image }
+          - name: size
+            label: Размер
+            type: select
+            options:
+              values:
+                - { value: full, label: На всю ширину }
+                - { value: right, label: 'Справа, квадрат' }
+                - { value: portrait, label: 'Слева, квадрат' }
+          - { name: background, label: 'Цвет фона, например #E9E7E3', type: string, default: '#E9E7E3' }
+          - { name: autorotate, label: Медленно вращается сама, type: boolean, default: true }
+          - { name: ar, label: 'Кнопка «посмотреть у себя» (AR) на телефоне', type: boolean, default: false }
+          - { name: exposure, label: 'Яркость (1 — обычная)', type: number, default: 1 }
+          - { name: caption, label: Подпись, type: string, default: крутите мышкой }
+          - { name: alt, label: Описание для поиска, type: string }
+
+content:
+  - name: cases
+    label: Кейсы
+    type: collection
+    path: content/cases
+    filename:
+      template: '{slug}.yml'
+      field: create
+    view:
+      fields: [title, order, published, has_page]
+      primary: title
+      sort: [order, title]
+      default: { sort: order, order: asc }
+    fields:
+      - { name: title, label: Название, type: string, required: true }
+      - { name: slug, label: 'Адрес страницы латиницей (yandex-plus → kondyk.com/yandex-plus.html)', type: string, required: true, pattern: '^[a-z0-9-]+$' }
+      - { name: published, label: Показывать на сайте, type: boolean, default: true }
+      - { name: order, label: 'Порядок на главной (1 — первый)', type: number, default: 10 }
+      - name: filters
+        label: Фильтры на главной
+        type: select
+        options:
+          multiple: true
+          values:
+            - { value: video, label: видеопрезентации }
+            - { value: onboarding, label: онбординги }
+            - { value: ui, label: интерфейсы и стенды }
+            - { value: 3d, label: 3D }
+            - { value: illustration, label: иллюстрация }
+
+      # --- карточка на главной
+      - { name: card_desc, label: 'Карточка: одна строка описания', type: string, required: true }
+      - { name: card_tags, label: 'Карточка: хэштеги, например «#онбординг #3d»', type: string }
+      - name: card_layout
+        label: 'Карточка: место и размер'
+        type: select
+        options:
+          values:
+            - { value: big-left, label: 'Большая слева' }
+            - { value: small-right, label: 'Маленькая справа, ниже' }
+            - { value: medium-left, label: 'Средняя слева' }
+            - { value: medium-right, label: 'Средняя справа, ниже' }
+            - { value: wide-right, label: 'Широкая справа' }
+            - { value: small-left, label: 'Маленькая слева' }
+            - { value: full, label: 'На всю ширину' }
+      - name: card_ratio
+        label: 'Карточка: пропорция обложки'
+        type: select
+        options:
+          values:
+            - { value: '16/9', label: '16:9' }
+            - { value: '2/1', label: '2:1, широкая' }
+            - { value: '1/1', label: '1:1, квадрат' }
+            - { value: '4/5', label: '4:5, вертикальная' }
+            - { value: '3/2', label: '3:2' }
+      - name: cover_type
+        label: 'Карточка: тип обложки'
+        type: select
+        options:
+          values:
+            - { value: video, label: 'Видео по наведению' }
+            - { value: slides, label: 'Листалка картинок' }
+      - { name: cover_image, label: 'Обложка (= первый кадр видео)', type: image, required: true }
+      - { name: cover_video, label: 'Видео-петля для обложки, 4–8 сек, без звука', type: file, options: { extensions: [mp4] } }
+      - { name: cover_slides, label: 'Картинки для листалки (после обложки)', type: image, options: { multiple: { max: 8 } } }
+      - { name: cover_alt, label: 'Описание обложки для поиска', type: string }
+
+      # --- страница кейса
+      - { name: has_page, label: 'Есть страница кейса (иначе карточка без ссылки)', type: boolean, default: false }
+      - { name: hero_image, label: 'Страница: картинка сверху', type: image }
+      - { name: hero_alt, label: 'Страница: описание верхней картинки', type: string }
+      - name: meta
+        label: 'Страница: строка «Тип / Клиент / Сделано»'
+        type: object
+        list: true
+        fields:
+          - { name: label, label: Название, type: string }
+          - { name: value, label: Значение, type: string }
+      - { name: h1, label: 'Страница: заголовок', type: string }
+      - { name: lead, label: 'Страница: вводный текст справа (пустая строка — новый абзац)', type: text }
+      - { name: facts, label: 'Страница: плашки-факты («1 месяц», «3 формата»)', type: string, list: true }
+      - name: blocks
+        component: pageBlocks
+      - name: credits
+        label: 'Страница: кредиты'
+        type: object
+        list: true
+        fields:
+          - { name: name, label: Кто, type: string }
+          - { name: role, label: Что делал, type: string }
+
+      # --- поиск и превью ссылок
+      - { name: seo_title, label: 'Поиск: заголовок вкладки (до 60 знаков)', type: string }
+      - { name: seo_description, label: 'Поиск: описание (до 160 знаков)', type: text }
+      - { name: og_image, label: 'Превью в Telegram: картинка 1200×630', type: image }
+
+  - name: lab
+    label: Лаборатория
+    type: collection
+    path: content/lab
+    filename:
+      template: '{slug}.yml'
+      field: create
+    view:
+      fields: [title, order, published, has_page]
+      primary: title
+      sort: [order, title]
+      default: { sort: order, order: asc }
+    fields:
+      - { name: title, label: Название, type: string, required: true }
+      - { name: slug, label: 'Номер или адрес латиницей (01 → kondyk.com/lab-01.html)', type: string, required: true, pattern: '^[a-z0-9-]+$' }
+      - { name: published, label: Показывать на сайте, type: boolean, default: true }
+      - { name: order, label: 'Порядок (1 — первый)', type: number, default: 10 }
+      - { name: tag, label: 'Тема без #, например «звук»', type: string }
+      - { name: cover_image, label: 'Обложка 9:16 (= первый кадр видео)', type: image }
+      - { name: cover_video, label: 'Видео-петля 9:16 для карточки, без звука', type: file, options: { extensions: [mp4] } }
+      - name: placeholder
+        label: Цвет заглушки, пока нет обложки
+        type: select
+        options:
+          values: [sand, sage, stone, mist, clay]
+      - { name: has_page, label: Есть своя страница, type: boolean, default: false }
+      - name: meta
+        label: 'Страница: «Тема / Из чего / Время / Статус»'
+        type: object
+        list: true
+        fields:
+          - { name: label, label: Название, type: string }
+          - { name: value, label: Значение, type: string }
+      - { name: description, label: 'Страница: описание (пустая строка — новый абзац)', type: text }
+      - { name: video, label: 'Страница: вертикальное видео без звука', type: file, options: { extensions: [mp4] } }
+      - { name: video_full, label: 'Страница: полное видео со звуком (по клику)', type: file, options: { extensions: [mp4] } }
+      - { name: instagram, label: 'Ссылка на пост в Instagram', type: string }
+      - name: steps
+        label: 'Как делал: шаги'
+        type: object
+        list: true
+        fields:
+          - { name: image, label: Фото или видео, type: file, options: { extensions: [jpg, jpeg, png, webp, mp4] } }
+          - { name: poster, label: Превью видео, type: image }
+          - { name: title, label: Заголовок шага, type: string }
+          - { name: text, label: Пара строк, type: text }
+      - name: blocks
+        component: pageBlocks
+      - { name: seo_description, label: 'Поиск: описание (до 160 знаков)', type: text }
+
+  - name: site
+    label: Главная и контакты
+    type: file
+    path: content/site.yml
+    fields:
+      - { name: name, label: Имя, type: string }
+      - { name: role, label: Должность, type: string }
+      - { name: domain, label: 'Адрес сайта', type: string }
+      - { name: intro, label: 'Главная: текст под шоурилом (чёрным)', type: text }
+      - { name: intro_muted, label: 'Главная: продолжение (серым)', type: text }
+      - { name: clients, label: 'Клиенты (везде)', type: string, list: true }
+      - { name: clients_desktop_only, label: 'Клиенты (только на компьютере)', type: string, list: true }
+      - name: hero
+        label: Шоурил наверху главной
+        type: object
+        fields:
+          - { name: label, label: Текст кнопки, type: string }
+          - { name: image, label: 'Картинка (широкая, 2560×600)', type: image }
+          - { name: video, label: 'Тизер-петля без звука', type: file, options: { extensions: [mp4] } }
+          - { name: reel, label: 'Полный шоурил со звуком (по клику)', type: file, options: { extensions: [mp4] } }
+          - { name: mobile_image, label: 'Телефон: картинка 4:5', type: image }
+          - { name: mobile_video, label: 'Телефон: петля 4:5', type: file, options: { extensions: [mp4] } }
+      - name: filters
+        label: Фильтры работ
+        type: object
+        list: true
+        fields:
+          - { name: key, label: 'Код (латиницей, не менять у существующих)', type: string }
+          - { name: label, label: Название, type: string }
+      - { name: about, label: 'Обо мне (пустая строка — новый абзац)', type: text }
+      - { name: about_video, label: 'Обо мне: видео', type: file, options: { extensions: [mp4] } }
+      - { name: about_placeholder, label: 'Обо мне: текст-заглушка вместо видео', type: string }
+      - { name: about_llm, label: 'Для ИИ-поисковиков: кто твои заказчики (одна фраза)', type: string }
+      - { name: lab_note, label: 'Лаборатория: подпись справа', type: string }
+      - { name: lab_intro, label: 'Лаборатория: вводный текст', type: text }
+      - { name: menu_who, label: 'Меню: строка под именем', type: text }
+      - { name: avatar, label: 'Меню: аватарка (квадрат)', type: image }
+      - { name: avatar_video, label: 'Меню: круглое видео-аватарка (квадрат, петля)', type: file, options: { extensions: [mp4] } }
+      - { name: city, label: Город, type: string }
+      - { name: email, label: Почта, type: string }
+      - { name: phone, label: Телефон, type: string }
+      - { name: telegram, label: 'Telegram без @', type: string }
+      - { name: instagram, label: 'Instagram без @', type: string }
+      - { name: footer_ask, label: 'Футер: большая фраза', type: string }
+      - { name: seo_title, label: 'Поиск: заголовок главной', type: string }
+      - { name: seo_description, label: 'Поиск: описание главной', type: text }
+      - { name: og_title, label: 'Превью в Telegram: заголовок', type: string }
+      - { name: og_description, label: 'Превью в Telegram: описание', type: string }
+      - { name: og_image, label: 'Превью в Telegram: картинка 1200×630', type: image }
