@@ -259,6 +259,22 @@
     };
     const open = i => { show(i); lb.classList.add('is-open'); lb.setAttribute('aria-hidden', 'false'); lenis && lenis.stop(); lb._tiles = { show: d => show(cur + d) }; };
     tiles.forEach((t, i) => { t.addEventListener('click', () => open(i)); t.addEventListener('keydown', e => { if (e.key === 'Enter') open(i); }); });
+    // курсор-плашка «Увеличить», как «Смотреть»
+    if (!touch) {
+      const grid = $('.mosaic__grid', sec);
+      sec.classList.add('dragzone');
+      sec.insertAdjacentHTML('beforeend', '<div class="hc hc--bg" aria-hidden="true"></div><div class="hc hc--fg" aria-hidden="true">Увеличить</div>');
+      const bg = $('.hc--bg', sec), fg = $('.hc--fg', sec);
+      let px = 0, py = 0, cx = 0, cy = 0, raf = 0;
+      const aim = e => { const r = sec.getBoundingClientRect(); cx = e.clientX - r.left - fg.offsetWidth / 2; cy = e.clientY - r.top - 22; };
+      const loop = () => { px += (cx - px) * .22; py += (cy - py) * .22; const t = `${px.toFixed(1)}px ${py.toFixed(1)}px`; bg.style.translate = t; fg.style.translate = t; raf = requestAnimationFrame(loop); };
+      tiles.forEach(t => {
+        t.addEventListener('pointerenter', e => { bg.style.setProperty('--w', fg.offsetWidth + 'px'); aim(e); if (!sec.classList.contains('is-hover')) { px = cx; py = cy; cancelAnimationFrame(raf); loop(); } sec.classList.add('is-hover'); });
+      });
+      grid.addEventListener('pointermove', aim);
+      grid.addEventListener('pointerleave', () => { cancelAnimationFrame(raf); sec.classList.remove('is-hover'); });
+      grid.addEventListener('pointerover', e => { if (!e.target.closest('.mosaic__tile')) sec.classList.remove('is-hover'); });
+    }
     if (!lb._bound) {
       lb._bound = true;
       const close = () => { lb.classList.remove('is-open'); lb.setAttribute('aria-hidden', 'true'); $('.lightbox__media', lb).innerHTML = ''; lenis && lenis.start(); };
