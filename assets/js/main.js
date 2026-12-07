@@ -257,6 +257,13 @@
     setTimeout(() => (d.textContent = d.dataset.orig), 2200);
   }));
 
+  // заглушки лаборатории: клик никуда не ведёт
+  $$('.lab-card[aria-disabled="true"]').forEach(c => c.addEventListener('click', e => {
+    e.preventDefault();
+    const t = $('.lab-card__tag', c); if (!t.dataset.orig) t.dataset.orig = t.textContent;
+    t.textContent = 'скоро'; setTimeout(() => (t.textContent = t.dataset.orig), 1600);
+  }));
+
   /* ---------- Фильтр по тегам ---------- */
   const filters = $$('.filters button');
   filters.forEach(b => b.addEventListener('click', () => {

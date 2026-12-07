@@ -11,7 +11,7 @@
 <meta property="og:type" content="website">
 <link rel="preload" href="assets/fonts/suisse-book.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/suisse-regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/style.css?v=5">
+<link rel="stylesheet" href="assets/css/style.css?v=7">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Person","name":"Сергей Кондык","alternateName":"Sergey Kondyk","jobTitle":"Дизайнер-продюсер","url":"https://kondyk.com","email":"mailto:sergeikondyk@gmail.com","telephone":"+79645575745","address":{"@type":"PostalAddress","addressLocality":"Геленджик","addressCountry":"RU"},"knowsAbout":["видеопрезентации","онбординг","моушн-дизайн","интерфейсы","интерактивные стенды","3D-анимация"],"sameAs":["https://www.instagram.com/sergey_kondyk/","https://t.me/sergeykondyk"]}
 </script>
@@ -166,10 +166,39 @@
     </div>
   </section>
 
-  <!-- Лаборатория -->
+  <!-- Лаборатория: вертикальные карточки 9:16, как Reels.
+       Чтобы поставить видео: замените <div class="lab-card__media ph ..."> на
+       <div class="lab-card__media"><img src="assets/media/lab/01.jpg" alt=""><video data-src="assets/media/lab/01.mp4" muted loop playsinline preload="none"></video></div> -->
   <section class="lab grid" id="lab">
-    <div class="lab__head"><span class="label">лаборатория</span><span class="mono muted">скоро</span></div>
+    <div class="lab__head"><span class="label">лаборатория</span><span class="mono muted">для себя, но потом пригождается</span></div>
     <p class="lab__text rv">Эксперименты с электроникой, звуком и кодом — то, что делаю для себя и что потом оказывается в работе для клиентов.</p>
+    <div class="lab__row" data-lab-row>
+      <a class="lab-card rv" href="lab-01.html" style="--d:0">
+        <div class="lab-card__media ph ph--sand"><span class="ph__note mono">видео 9:16<br>заглушка</span></div>
+        <p class="lab-card__title">Эксперимент 01</p>
+        <p class="lab-card__tag mono">#электроника</p>
+      </a>
+      <a class="lab-card rv" href="#" aria-disabled="true" style="--d:1">
+        <div class="lab-card__media ph ph--sage"><span class="ph__note mono">видео 9:16<br>заглушка</span></div>
+        <p class="lab-card__title">Эксперимент 02</p>
+        <p class="lab-card__tag mono">#звук</p>
+      </a>
+      <a class="lab-card rv" href="#" aria-disabled="true" style="--d:2">
+        <div class="lab-card__media ph ph--stone"><span class="ph__note mono">видео 9:16<br>заглушка</span></div>
+        <p class="lab-card__title">Эксперимент 03</p>
+        <p class="lab-card__tag mono">#код</p>
+      </a>
+      <a class="lab-card rv" href="#" aria-disabled="true" style="--d:3">
+        <div class="lab-card__media ph ph--mist"><span class="ph__note mono">видео 9:16<br>заглушка</span></div>
+        <p class="lab-card__title">Эксперимент 04</p>
+        <p class="lab-card__tag mono">#свет</p>
+      </a>
+      <a class="lab-card rv" href="#" aria-disabled="true" style="--d:4">
+        <div class="lab-card__media ph ph--clay"><span class="ph__note mono">видео 9:16<br>заглушка</span></div>
+        <p class="lab-card__title">Эксперимент 05</p>
+        <p class="lab-card__tag mono">#электроника</p>
+      </a>
+    </div>
   </section>
 </main>
 
@@ -209,6 +238,6 @@
 </footer>
 
 <script src="assets/js/lenis.min.js"></script>
-<script src="assets/js/main.js?v=6"></script>
+<script src="assets/js/main.js?v=7"></script>
 </body>
 </html>

@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Эксперимент 01 — лаборатория Сергея Кондыка</title>
+<meta name="description" content="Лаборатория Сергея Кондыка: эксперимент с электроникой — как придумано, из чего собрано, как работает.">
+<meta property="og:title" content="Эксперимент 01 — лаборатория Сергея Кондыка">
+<link rel="preload" href="assets/fonts/suisse-regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/style.css?v=7">
+</head>
+<body class="is-lab">
+
+<header class="nav" data-nav>
+  <a href="index.html" class="logo">Сергей Кондык</a>
+  <div class="nav__right">
+    <nav class="nav__links" aria-label="Основное меню">
+      <a href="index.html#work">Работы</a>
+      <a href="index.html#lab" aria-current="page">Лаборатория</a>
+      <a href="index.html#about">Обо мне</a>
+      <a href="#contact">Контакты</a>
+    </nav>
+    <button class="burger" aria-label="Открыть меню" aria-expanded="false" aria-controls="menu"></button>
+  </div>
+</header>
+
+<div class="menu" id="menu" aria-hidden="true">
+  <div class="menu__in">
+    <div class="menu__about stagger" style="--d:0">
+      <!-- Видео-кружок: когда будет файл, замените img на
+           <video src="assets/media/avatar.mp4" poster="assets/media/avatar.jpg" muted loop playsinline autoplay></video> -->
+      <div class="ava" aria-hidden="true"><img src="assets/media/avatar.jpg" alt=""></div>
+      <div class="menu__who">
+        <p>Сергей Кондык — дизайнер-продюсер.</p>
+        <p>Видеопрезентации, онбординги, интерфейсы и интерактивные стенды<br class="br-d"> для агентств и брендов.</p>
+      </div>
+    </div>
+    <nav class="menu__nav" aria-label="Меню">
+      <a class="stagger" style="--d:1" href="index.html">Главная</a>
+      <a class="stagger" style="--d:2" href="index.html#work">Работы</a>
+      <a class="stagger" style="--d:3" href="index.html#lab">Лаборатория</a>
+      <a class="stagger" style="--d:4" href="index.html#about">Обо мне</a>
+      <a class="stagger" style="--d:5" href="#contact">Контакты</a>
+    </nav>
+    <div class="menu__touch stagger" style="--d:3">
+      <h3>Связаться</h3>
+      <ul>
+        <li class="g-tg"><a href="https://t.me/sergeykondyk"><span class="t-label">Telegram</span><span class="t-text">Быстрее всего</span><span class="ic" aria-hidden="true"></span></a></li>
+        <li class="g-mail"><a href="mailto:sergeikondyk@gmail.com"><span class="t-label">Почта</span><span class="t-text">sergeikondyk@gmail.com</span><span class="ic" aria-hidden="true"></span></a></li>
+        <li class="g-tel"><a href="tel:+79645575745"><span class="t-label">Телефон</span><span class="t-text">+7 964 557-57-45</span><span class="ic" aria-hidden="true"></span></a></li>
+        <li class="g-ig"><a href="https://www.instagram.com/sergey_kondyk/"><span class="t-label">Instagram</span><span class="t-text">@sergey_kondyk</span><span class="ic" aria-hidden="true"></span></a></li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<main class="labp">
+  <!-- Лабораторный журнал. Отличие от кейса: нет широкой картинки сверху,
+       слева — заголовок и описание (на десктопе прилипают при прокрутке),
+       справа — вертикальное видео 9:16. Ниже — журнал процесса по шагам. -->
+  <section class="labp__top grid">
+    <div class="labp__text">
+      <a href="index.html#lab" class="back mono">← лаборатория</a>
+      <p class="labp__no mono">эксперимент № 01</p>
+      <h1 class="labp__title">Эксперимент 01</h1>
+      <dl class="labp__meta mono">
+        <div><dt>Тема</dt><dd>#электроника</dd></div>
+        <div><dt>Из чего</dt><dd>плата, динамик, старый корпус</dd></div>
+        <div><dt>Время</dt><dd>два вечера</dd></div>
+        <div><dt>Статус</dt><dd>работает</dd></div>
+      </dl>
+      <div class="labp__desc">
+        <p>Здесь будет короткое описание: что это за штука, зачем появилась и что умеет. Два-три абзаца простым языком.</p>
+        <p>Можно рассказать, где это потом пригодилось — в работе для клиента или в другом эксперименте.</p>
+      </div>
+    </div>
+    <!-- Видео: замените заглушку на
+         <video src="assets/media/lab/01-full.mp4" poster="assets/media/lab/01.jpg" muted loop playsinline data-inview></video>
+         и добавьте контейнеру data-watch data-label="Смотреть" data-video="assets/media/lab/01-full.mp4" -->
+    <div class="labp__video rv">
+      <div class="ph ph--sand"><span class="ph__note mono">видео 9:16<br>заглушка</span></div>
+      <a class="labp__insta mono" href="https://instagram.com/sergey_kondyk" target="_blank" rel="noopener">смотреть в Instagram ↗</a>
+    </div>
+  </section>
+
+  <section class="log grid">
+    <div class="log__head"><span class="label">как делал</span></div>
+      <figure class="log__item log__item--l rv">
+        <div class="ph ph--sand" style="aspect-ratio:4/3"><span class="ph__note mono">фото процесса<br>заглушка</span></div>
+        <figcaption><span class="log__n mono">01</span><span class="log__t">Идея</span><span class="log__d">Откуда взялась мысль и что хотелось проверить. Пара предложений — без теории.</span></figcaption>
+      </figure>
+      <figure class="log__item log__item--r rv">
+        <div class="ph ph--stone" style="aspect-ratio:1/1"><span class="ph__note mono">фото процесса<br>заглушка</span></div>
+        <figcaption><span class="log__n mono">02</span><span class="log__t">Схема и детали</span><span class="log__d">Набросок, плата, провода. Что пошло в дело и что пришлось переделать.</span></figcaption>
+      </figure>
+      <figure class="log__item log__item--l rv">
+        <div class="ph ph--sage" style="aspect-ratio:3/4"><span class="ph__note mono">фото процесса<br>заглушка</span></div>
+        <figcaption><span class="log__n mono">03</span><span class="log__t">Сборка</span><span class="log__d">Самый грязный этап: паяльник, клей, первый запуск.</span></figcaption>
+      </figure>
+      <figure class="log__item log__item--r rv">
+        <div class="ph ph--mist" style="aspect-ratio:4/3"><span class="ph__note mono">фото процесса<br>заглушка</span></div>
+        <figcaption><span class="log__n mono">04</span><span class="log__t">Первый звук</span><span class="log__d">Что получилось с первого раза — и что потом поправил.</span></figcaption>
+      </figure>
+  </section>
+
+  <section class="labp__more grid">
+    <div class="lab__head"><span class="label">ещё в лаборатории</span><a class="mono muted" href="index.html#lab">все →</a></div>
+    <div class="lab__row">
+      <a class="lab-card" href="#" aria-disabled="true"><div class="lab-card__media ph ph--sage"><span class="ph__note mono">видео 9:16</span></div><p class="lab-card__title">Эксперимент 02</p><p class="lab-card__tag mono">#звук</p></a>
+      <a class="lab-card" href="#" aria-disabled="true"><div class="lab-card__media ph ph--stone"><span class="ph__note mono">видео 9:16</span></div><p class="lab-card__title">Эксперимент 03</p><p class="lab-card__tag mono">#код</p></a>
+      <a class="lab-card" href="#" aria-disabled="true"><div class="lab-card__media ph ph--mist"><span class="ph__note mono">видео 9:16</span></div><p class="lab-card__title">Эксперимент 04</p><p class="lab-card__tag mono">#свет</p></a>
+    </div>
+  </section>
+</main>
+
+<div class="reel" id="reel" aria-hidden="true" role="dialog" aria-label="Видео">
+  <button class="reel__close" aria-label="Закрыть"></button>
+  <div class="player" data-player data-modal>
+    <video playsinline preload="none"></video>
+  </div>
+</div>
+
+<footer class="footer grid" id="contact">
+  <p class="footer__ask"><a href="https://t.me/sergeykondyk?text=%D0%9F%D1%80%D0%B8%D0%B2%D0%B5%D1%82!%20%D0%95%D1%81%D1%82%D1%8C%20%D0%B7%D0%B0%D0%B4%D0%B0%D1%87%D0%B0%3A%20">Есть задача?<br>Напишите →</a></p>
+  <div class="footer__col footer__col--mail">
+    <span class="label">почта</span>
+    <a href="mailto:sergeikondyk@gmail.com">sergeikondyk@gmail.com</a>
+    <button class="copy" data-copy="sergeikondyk@gmail.com">копировать</button>
+  </div>
+  <div class="footer__col"><span class="label">телефон</span><a href="tel:+79645575745">+7 964 557-57-45</a></div>
+  <div class="footer__col"><span class="label">telegram</span><a href="https://t.me/sergeykondyk">@sergeykondyk</a></div>
+  <div class="footer__col"><span class="label">instagram</span><a href="https://www.instagram.com/sergey_kondyk/">@sergey_kondyk</a></div>
+  <div class="status mono">
+    <span class="status__place" data-place>Геленджик · 12:00 · море +11°</span>
+    <span class="status__now" data-now>Идёт рендер. Можно писать — отвечу между кадрами.</span>
+    <span class="status__copy">© <span data-year>2026</span> Сергей Кондык</span>
+  </div>
+</footer>
+
+<script src="assets/js/lenis.min.js"></script>
+<script src="assets/js/main.js?v=7"></script>
+</body>
+</html>
