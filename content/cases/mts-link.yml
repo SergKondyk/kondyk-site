@@ -1,87 +1,94 @@
-slug: mts-link
 title: МТС Линк
+slug: mts-link
 published: true
 order: 3
 filters:
-- video
-- ui
-- 3d
+  - video
+  - ui
+  - 3d
 card_desc: Минутный ролик о новом интерфейсе — за две недели
-card_tags: '#интерфейсы #3d'
+card_tags: "#интерфейсы #3d"
 card_layout: medium-left
 card_ratio: 4/3
 cover_type: video
 cover_image: /assets/media/mts/card.jpg
 cover_video: /assets/media/mts/card.mp4
-cover_slides: []
 cover_alt: МТС Линк — 3D-карточки интерфейса
 has_page: true
-seo_title: 'МТС Линк: ролик о новом интерфейсе — кейс · Сергей Кондык'
-seo_description: 'Минутный продуктовый ролик для МТС Линк: обновлённый интерфейс и новые функции. Сценарий, арт-дирекшен и анимация за две недели.'
 hero_image: /assets/media/mts/alone.jpg
-hero_alt: 'МТС Линк: интерфейсы сервиса в 3D'
+hero_alt: "МТС Линк: интерфейсы сервиса в 3D"
 meta:
-- label: Тип
-  value: продуктовый ролик
-- label: Клиент
-  value: МТС Линк
-- label: Сделано
-  value: сценарий, арт-дирекшен, анимация
-h1: 'МТС Линк: обновлённый интерфейс за одну минуту'
-lead: 'Нужно было показать новый интерфейс МТС Линк и его возможности — коротко, понятно и живо. На всё было две недели, а привычных вводных почти не было.
+  - label: Тип
+    value: продуктовый ролик
+  - label: Клиент
+    value: МТС Линк
+  - label: Сделано
+    value: сценарий, арт-дирекшен, анимация
+h1: "МТС Линк: обновлённый интерфейс за одну минуту"
+lead: >-
+  Нужно было показать новый интерфейс МТС Линк и его возможности — коротко,
+  понятно и живо. На всё было две недели, а привычных вводных почти не было.
 
 
-  Поэтому сначала мы быстро разобрались в логике сервиса и сценариях пользователей, а уже потом собрали минутный ролик, в котором продукт выглядит простым и современным.'
+  Поэтому сначала мы быстро разобрались в логике сервиса и сценариях
+  пользователей, а уже потом собрали минутный ролик, в котором продукт выглядит
+  простым и современным.
 facts:
-- 2 недели
-- 1 минута
-- '#интерфейсы'
-- '#3d'
+  - 2 недели
+  - 1 минута
+  - "#интерфейсы"
+  - "#3d"
 blocks:
-- type: film
-  video: /assets/media/mts/film.mp4
-  preview: /assets/media/mts/preview.mp4
-  poster: /assets/media/mts/film.jpg
-  button: Смотреть
-  caption: Ролик · 1 минута · со звуком
-- type: text
-  label: задача
-  text: 'Не перечислить функции, а выстроить ритм: чтобы зритель за минуту понял, как устроен сервис и зачем ему обновление.'
-  quiet: false
-- type: media
-  file: /assets/media/mts/icons.jpg
-  alt: Иконки разделов МТС Линк
-  size: band
-- type: pair
-  left: /assets/media/mts/meetings.jpg
-  left_alt: Комната встреч МТС Линк
-  right: /assets/media/mts/chat.jpg
-  right_alt: Чаты МТС Линк в тёмной теме
-  split: equal
-- type: media
-  file: /assets/media/mts/cards.mp4
-  poster: /assets/media/mts/cards.jpg
-  alt: 3D-стопка карточек интерфейса
-  caption: Разделы сервиса — как стопка карточек
-  size: right
-- type: carousel
-  label: кадры
-  height: medium
-  items:
-  - file: /assets/media/mts/alone.jpg
-    alt: Разрозненные инструменты
-  - file: /assets/media/mts/design-system.jpg
-    alt: Единая дизайн-система
-  - file: /assets/media/mts/screens.jpg
-    alt: Экраны МТС Линк
-- type: media
-  file: /assets/media/mts/logo.jpg
-  alt: Логотип МТС Линк в 3D
-  size: full
+  - video: /assets/media/mts/film.mp4
+    preview: /assets/media/mts/preview.mp4
+    poster: /assets/media/mts/film.jpg
+    button: Смотреть
+    caption: Ролик · 1 минута · со звуком
+    type: film
+  - label: задача
+    text: >-
+      Не перечислить функции, а выстроить ритм: чтобы зритель за минуту понял,
+      как устроен сервис и зачем ему обновление.
+    quiet: false
+    type: text
+  - file: /assets/media/mts/icons.jpg
+    size: band
+    alt: Иконки разделов МТС Линк
+    type: media
+  - left: /assets/media/mts/meetings.jpg
+    left_alt: Комната встреч МТС Линк
+    right: /assets/media/mts/chat.jpg
+    right_alt: Чаты МТС Линк в тёмной теме
+    split: equal
+    type: pair
+  - file: /assets/media/mts/cards.mp4
+    poster: /assets/media/mts/cards.jpg
+    size: right
+    caption: Разделы сервиса — как стопка карточек
+    alt: 3D-стопка карточек интерфейса
+    type: media
+  - label: кадры
+    height: medium
+    items:
+      - file: /assets/media/mts/screens.jpg
+        alt: Экраны МТС Линк
+      - file: /assets/media/mts/alone.jpg
+        alt: Разрозненные инструменты
+      - file: /assets/media/mts/design-system.jpg
+        alt: Единая дизайн-система
+    type: carousel
+  - file: /assets/media/mts/logo.jpg
+    size: full
+    alt: Логотип МТС Линк в 3D
+    type: media
 credits:
-- name: Сергей Кондык
-  role: сценарий, арт-дирекшен, анимация
-- name: Александр Ус
-  role: моделирование
-- name: Егор Пенчуков, Иван Глухих, Алексей
-  role: МТС Линк, со стороны клиента
+  - name: Сергей Кондык
+    role: сценарий, арт-дирекшен, анимация
+  - name: Александр Ус
+    role: моделирование
+  - name: Егор Пенчуков, Иван Глухих, Алексей
+    role: МТС Линк, со стороны клиента
+seo_title: "МТС Линк: ролик о новом интерфейсе — кейс · Сергей Кондык"
+seo_description: >-
+  Минутный продуктовый ролик для МТС Линк: обновлённый интерфейс и новые
+  функции. Сценарий, арт-дирекшен и анимация за две недели.
