@@ -236,9 +236,9 @@
     const stop = () => {
       clearTimeout(loadT); card.classList.remove('is-loading');
       if (v) v.pause();                   // замирает на текущем кадре; при наведении — продолжает с того же места
-      if (slides.length) { clearInterval(timer); slides.forEach(s => s.classList.remove('is-on')); slides[0].classList.add('is-on'); idx = 0; }
+      if (slides.length) clearInterval(timer); // листалка тоже замирает на текущем кадре
     };
-    if (touch || card.hasAttribute('data-autoplay')) {
+    if (touch) {                              // на телефоне — играет, пока карточка на экране
       new IntersectionObserver(es => es.forEach(e => (e.isIntersecting ? start() : stop())), { threshold: touch ? 0.6 : 0.25 }).observe(card);
     } else {
       card.addEventListener('mouseenter', start);
