@@ -219,9 +219,11 @@ export function home(ctx) {
 
   <section class="about grid" id="about">
     <div class="about__head"><span class="label">обо мне</span></div>
-    <div class="about__film rv">${site.about_video
-      ? `<video src="${asset(site.about_video)}" muted loop playsinline preload="none" data-inview></video>`
-      : `<span class="mono muted">${esc(site.about_placeholder)}</span>`}</div>
+    <div class="about__film rv${site.about_video || site.about_image ? ' about__film--media' : ''}">${site.about_video
+      ? `<video src="${asset(site.about_video)}"${site.about_image ? ` poster="${asset(site.about_image)}"` : ''} muted loop playsinline preload="none" data-inview></video>`
+      : site.about_image
+        ? `<img src="${asset(site.about_image)}" alt="${esc(site.name)}" loading="lazy">`
+        : `<span class="mono muted">${esc(site.about_placeholder)}</span>`}</div>
     <div class="about__text rv">
       ${paras(site.about).map(p => `<p>${typo(p)}</p>`).join('\n      ')}
     </div>

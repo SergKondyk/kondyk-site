@@ -9,7 +9,7 @@ og_description: Видеопрезентации, онбординги, инте
 og_image: /assets/og/og-home.jpg
 
 menu_who: Видеопрезентации, онбординги, интерфейсы и интерактивные стенды для агентств и брендов.
-avatar: /assets/media/avatar.jpg
+avatar: /assets/media/avatar-2.jpg
 avatar_video: ''
 
 hero:
@@ -35,6 +35,7 @@ filters:
   - { key: shooting, label: видеосъёмка }
 
 about_video: ''
+about_image: /assets/media/about.jpg
 about_placeholder: 'Здесь будет короткое видео: рабочее место, море, процесс'
 about: |-
   15 лет делаю графику и видеопрезентации — от стартапов до международных кампаний. Работы показывали на OFFF и Behance Portfolio Review.

@@ -333,6 +333,7 @@ content:
           - { name: label, label: Название, type: string }
       - { name: about, label: 'Обо мне (пустая строка — новый абзац)', type: text }
       - { name: about_video, label: 'Обо мне: видео', type: file, options: { extensions: [mp4] } }
+      - { name: about_image, label: 'Обо мне: фото (показывается, пока нет видео; у видео — первый кадр)', type: image }
       - { name: about_placeholder, label: 'Обо мне: текст-заглушка вместо видео', type: string }
       - { name: about_llm, label: 'Для ИИ-поисковиков: кто твои заказчики (одна фраза)', type: string }
       - { name: lab_note, label: 'Лаборатория: подпись справа', type: string }
