@@ -238,6 +238,7 @@ content:
         fields:
           - { name: name, label: Кто, type: string }
           - { name: role, label: Что делал, type: string }
+          - { name: url, label: 'Ссылка на сайт (необязательно)', type: string }
       - name: client_credits
         label: 'Страница: кредиты — со стороны клиента (стоят рядом с командой, на телефоне — первыми)'
         type: object

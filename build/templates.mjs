@@ -385,7 +385,7 @@ ${(c.credits || []).length || (c.client_credits || []).length ? `
       ${(c.credits || []).length ? `<div class="credits__col">
         <p class="credits__h mono">команда</p>
         <ul class="rv">
-          ${c.credits.map(k => `<li><span>${esc(k.name)}</span><span>${esc(k.role)}</span></li>`).join('\n          ')}
+          ${c.credits.map(k => `<li><span>${k.url ? `<a href="${esc(k.url)}" target="_blank" rel="noopener">${esc(k.name)} ↗</a>` : esc(k.name)}</span><span>${esc(k.role)}</span></li>`).join('\n          ')}
         </ul>
       </div>` : ''}
       ${(c.client_credits || []).length ? `<div class="credits__col credits__col--client">

@@ -285,6 +285,8 @@ figcaption{padding-top:10px;color:var(--muted);font:400 12px/1.5 var(--mono)}
 .credits ul{list-style:none;border-top:1px solid var(--line)}
 .credits li{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:var(--g);padding:12px 0;border-bottom:1px solid var(--line);font-size:16px}
 .credits li span:last-child{color:var(--muted)}
+.credits li a{border-bottom:1px solid var(--line);transition:border-color .2s}
+.credits li a:hover{border-color:currentColor}
 
 .next{display:block;padding:clamp(48px,7vw,110px) var(--m) clamp(56px,8vw,120px);border-top:1px solid var(--line)}
 .next .grid{padding:0}
