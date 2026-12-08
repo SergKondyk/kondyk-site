@@ -1,14 +1,14 @@
 slug: moscow-urban-forum
 title: Московский урбанистический форум
 published: true
-order: 9
+order: 10
 filters:
 - identity
 - 3d
 - video
 card_desc: Генеративная видеоайдентика форума в Houdini
 card_tags: '#оформление #houdini'
-card_layout: medium-right
+card_layout: wide-right
 card_ratio: 16/9
 cover_type: video
 cover_image: /assets/media/muf/card.jpg

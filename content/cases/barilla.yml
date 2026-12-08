@@ -1,13 +1,13 @@
 slug: barilla
 title: Barilla × РБК
 published: true
-order: 7
+order: 4
 filters:
 - ui
 - illustration
 card_desc: 'Спецпроект о соусе песто: иллюстрации и анимированный интерфейс'
 card_tags: '#интерфейсы #иллюстрация'
-card_layout: small-right
+card_layout: medium-right
 card_ratio: 3/2
 cover_type: video
 cover_image: /assets/media/barilla/card.jpg

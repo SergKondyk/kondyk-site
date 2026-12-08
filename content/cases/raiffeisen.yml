@@ -1,14 +1,14 @@
 slug: raiffeisen
 title: Raiffeisen
 published: true
-order: 8
+order: 9
 filters:
 - identity
 - 3d
 - video
 card_desc: Видеооформление онлайн-конференции банка
 card_tags: '#оформление #3d'
-card_layout: small-left
+card_layout: medium-right
 card_ratio: 1/1
 cover_type: video
 cover_image: /assets/media/raif/card.jpg

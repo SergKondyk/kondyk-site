@@ -1,7 +1,7 @@
 slug: mostrans
 title: Московский транспорт
 published: true
-order: 5
+order: 8
 filters:
 - ui
 - video
@@ -9,7 +9,7 @@ filters:
 - 3d
 card_desc: 'Интерактивные стенды для урбанистического форума: семь направлений, два месяца'
 card_tags: '#интерфейсы #интерактив'
-card_layout: wide-right
+card_layout: small-left
 card_ratio: 16/9
 cover_type: video
 cover_image: /assets/media/card-mostrans.jpg

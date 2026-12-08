@@ -1,13 +1,13 @@
 slug: gancia
 title: Gancia
 published: true
-order: 6
+order: 3
 filters:
 - video
 - illustration
 card_desc: 150 лет истории в одном ролике — по QR на юбилейной бутылке
 card_tags: '#архив #коллаж'
-card_layout: big-left
+card_layout: medium-left
 card_ratio: 16/9
 cover_type: slides
 cover_image: /assets/media/gancia-01.jpg

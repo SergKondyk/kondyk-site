@@ -1,14 +1,14 @@
 title: МТС Линк
 slug: mts-link
 published: true
-order: 3
+order: 6
 filters:
 - video
 - ui
 - 3d
 card_desc: Минутный ролик о новом интерфейсе — за две недели
 card_tags: '#интерфейсы #3d'
-card_layout: medium-left
+card_layout: big-left
 card_ratio: 4/3
 cover_type: video
 cover_image: /assets/media/mts/card.jpg
