@@ -297,6 +297,8 @@ content:
             - { value: '9/16', label: 'Вертикальное 9:16' }
             - { value: '4/5', label: '4:5' }
             - { value: '1/1', label: 'Квадрат 1:1' }
+      - { name: link, label: 'Ссылка на сам проект (сайт, сервис)', type: string }
+      - { name: link_label, label: 'Текст ссылки, например «открыть сайт ↗»', type: string }
       - { name: instagram, label: 'Ссылка на пост в Instagram', type: string }
       - name: steps
         label: 'Как делал: шаги'

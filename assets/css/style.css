@@ -454,6 +454,7 @@ body.is-lab{background-color:var(--bg);
 .labp__video .ph,.labp__video video{aspect-ratio:var(--r,9/16);width:100%}
 .labp__insta{display:inline-block;margin-top:10px;font-size:12px;color:var(--muted);text-decoration:none}
 .labp__insta:hover{color:var(--ink)}
+.labp__insta+.labp__insta{margin-left:20px}
 
 .log{row-gap:clamp(48px,7vw,110px);padding-bottom:clamp(64px,9vw,140px)}
 .log__head{grid-column:1/13;border-top:1px solid var(--line);padding-top:16px}

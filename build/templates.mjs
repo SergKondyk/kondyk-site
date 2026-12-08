@@ -439,6 +439,7 @@ export function labPage(ctx, l) {
     </div>
     <div class="labp__video rv"${l.video_ratio && l.video_ratio !== '9/16' ? ` style="--r:${esc(l.video_ratio)}"` : ''}>
       ${video}
+      ${l.link ? `<a class="labp__insta mono" href="${esc(l.link)}" target="_blank" rel="noopener">${esc(l.link_label || 'открыть ↗')}</a>` : ''}
       ${l.instagram ? `<a class="labp__insta mono" href="${esc(l.instagram)}" target="_blank" rel="noopener">смотреть в Instagram ↗</a>` : ''}
     </div>
   </section>
