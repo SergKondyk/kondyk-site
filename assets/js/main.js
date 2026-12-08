@@ -21,7 +21,7 @@
   /* ---------- Плавный скролл ---------- */
   let lenis = null;
   if (!reduce && window.Lenis) {
-    lenis = new Lenis({ lerp: 0.16, wheelMultiplier: 1 });  // выше lerp — резче скролл (0.1 плавно, 0.2 почти нативно)
+    lenis = new Lenis({ lerp: 0.3, wheelMultiplier: 1 });  // выше lerp — резче скролл (0.1 плавно, 0.3 почти без задержки, 1 — как в браузере)
     const raf = t => { lenis.raf(t); requestAnimationFrame(raf); };
     requestAnimationFrame(raf);
   }
