@@ -27,6 +27,9 @@ link: https://berezka26.netlify.app/
 link_label: открыть сайт ↗
 instagram: ''
 steps:
+- image: /assets/media/lab/bereza/bark.jpg
+  title: Референс
+  text: Настоящая берёзовая кора. Её рисунок и повторяют строки стихов.
 - image: /assets/media/lab/bereza/esenin.png
   title: Есенин, «Черёмуха»
   text: Строки стихотворения складываются в берёзовую кору.
