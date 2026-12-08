@@ -1,0 +1,27 @@
+# Переадресация со старых адресов сайта на Cargo на новые страницы.
+# from — адрес без слэша и домена (как был на Cargo), to — новая страница.
+- from: work
+  to: index.html#work
+- from: showreel-2026
+  to: index.html
+- from: яндекс-плюс-анимационная-кампания
+  to: yandex-plus.html
+- from: loewe-видеопрезентация-к-100-летию-бренда
+  to: loewe.html
+- from: careerist-com
+  to: careerist.html
+- from: barilla-masters-of-pasta-веб-интерфейс
+  to: barilla.html
+- from: drinksome-айдентика
+  to: drinksome.html
+- from: mentorama-айдентика
+  to: mentorama.html
+- from: gancia-видеопрезентация-к-150-летию
+  to: gancia.html
+- from: мостранспорт-интерактивные-интерфейсы
+  to: mostrans.html
+- from: московский-урбанистический-форум-видеооформление
+  to: moscow-urban-forum.html
+- from: the-lines-of-fate-red-apple-win
+  to: lines-of-fate.html
+# /mts-link совпадает с новым адресом mts-link.html — переадресация не нужна
