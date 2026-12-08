@@ -107,7 +107,9 @@ write('robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${ctx.B}/sitemap.xml\n`
 
 // статичные файлы
 fs.cpSync(path.join(ROOT, 'assets'), path.join(OUT, 'assets'), { recursive: true });
-for (const f of ['favicon.ico', 'CNAME', '.nojekyll']) {
+// файлы подтверждения прав (Яндекс Вебмастер, Google) лежат в корне репозитория
+const verifyFiles = fs.readdirSync(ROOT).filter(f => /^(yandex_|google)[\w-]*\.html$/.test(f));
+for (const f of ['favicon.ico', 'CNAME', '.nojekyll', ...verifyFiles]) {
   if (fs.existsSync(path.join(ROOT, f))) fs.copyFileSync(path.join(ROOT, f), path.join(OUT, f));
 }
 fs.writeFileSync(path.join(OUT, '.nojekyll'), '');
