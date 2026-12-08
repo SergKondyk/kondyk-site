@@ -86,6 +86,21 @@ cases.forEach((c, i) => {
 });
 lab.filter(l => l.has_page).forEach(l => write(`lab-${l.slug}.html`, T.labPage(ctx, l)));
 write('404.html', T.notFound(ctx));
+
+// переадресация со старых адресов Cargo: /старый-адрес → старый-адрес.html с мгновенным переходом
+const redirectsFile = path.join(ROOT, 'content', 'redirects.yml');
+if (fs.existsSync(redirectsFile)) {
+  for (const r of yaml.load(fs.readFileSync(redirectsFile, 'utf8')) || []) {
+    if (!r?.from || !r?.to) continue;
+    const from = String(r.from).replace(/^\/+|\/+$/g, '');
+    if (fs.existsSync(path.join(OUT, `${from}.html`))) continue;   // не затираем настоящие страницы
+    const to = String(r.to);
+    write(`${from}.html`, `<!doctype html><html lang="ru"><head><meta charset="utf-8"><title>Переезд…</title>
+<link rel="canonical" href="${ctx.B}/${to.replace(/#.*$/, '').replace(/^index\.html$/, '')}"><meta name="robots" content="noindex">
+<meta http-equiv="refresh" content="0; url=${to}"><script>location.replace(${JSON.stringify(to)})</script></head>
+<body><a href="${to}">Страница переехала →</a></body></html>\n`);
+  }
+}
 write('sitemap.xml', T.sitemap(ctx));
 write('llms.txt', T.llms(ctx));
 write('robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${ctx.B}/sitemap.xml\n`);
