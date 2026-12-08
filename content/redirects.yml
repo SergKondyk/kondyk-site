@@ -25,3 +25,7 @@
 - from: the-lines-of-fate-red-apple-win
   to: lines-of-fate.html
 # /mts-link совпадает с новым адресом mts-link.html — переадресация не нужна
+- from: about
+  to: index.html#about
+- from: contact-form
+  to: index.html#contact

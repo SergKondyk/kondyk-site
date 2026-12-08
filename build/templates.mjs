@@ -11,6 +11,21 @@ const isVideo = p => /\.(mp4|webm|mov|m4v)(\?|$)/i.test(p || '');
 const isGlb = p => /\.(glb|gltf)(\?|$)/i.test(p || '');
 
 /* ===================== общие части ===================== */
+// Счётчики Яндекс Метрики и Google Analytics — только на основном домене, чтобы превью не портило статистику
+function counters(ctx) {
+  const { yandex_metrika: ym, google_analytics: ga } = ctx.site;
+  if (!ym && !ga) return '';
+  const host = (ctx.B || '').replace(/^https?:\/\//, '');
+  return `<script>
+(function(){if(location.hostname.replace(/^www\\./,'')!=='${host}')return;
+${ga ? `var g=document.createElement('script');g.async=1;g.src='https://www.googletagmanager.com/gtag/js?id=${ga}';document.head.appendChild(g);
+window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag('js',new Date());gtag('config','${ga}');` : ''}
+${ym ? `(function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};m[i].l=1*new Date();k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})(window,document,'script','https://mc.yandex.ru/metrika/tag.js','ym');
+ym(${ym},'init',{clickmap:true,trackLinks:true,accurateTrackBounce:true,webvisor:true});` : ''}
+})();
+</script>${ym ? `\n<noscript><div><img src="https://mc.yandex.ru/watch/${ym}" style="position:absolute;left:-9999px" alt=""></div></noscript>` : ''}`;
+}
+
 function head(ctx, o) {
   const { B, asset } = ctx;
   const url = `${B}/${o.path || ''}`;
@@ -42,6 +57,7 @@ ${img ? `<meta property="og:image" content="${img}">
 <link rel="stylesheet" href="${asset('/assets/css/style.css')}">
 ${o.ld ? `<script type="application/ld+json">\n${JSON.stringify(o.ld)}\n</script>` : ''}
 ${o.models ? `<script type="module" src="${asset('/assets/js/model-viewer.min.js')}"></script>` : ''}
+${counters(ctx)}
 </head>
 <body${o.bodyClass ? ` class="${o.bodyClass}"` : ''}>
 `.replace(/\n{2,}/g, '\n');
