@@ -20,7 +20,8 @@
 
   /* ---------- Плавный скролл ---------- */
   let lenis = null;
-  if (!reduce && window.Lenis) {
+  // на телефоне — родная прокрутка: Lenis там не нужен и мешает горизонтальным лентам
+  if (!reduce && !touch && window.Lenis) {
     lenis = new Lenis({ lerp: 0.3, wheelMultiplier: 1 });  // выше lerp — резче скролл (0.1 плавно, 0.3 почти без задержки, 1 — как в браузере)
     const raf = t => { lenis.raf(t); requestAnimationFrame(raf); };
     requestAnimationFrame(raf);
@@ -35,8 +36,12 @@
   /* ---------- Шапка: прячется при скролле вниз, появляется при скролле вверх ---------- */
   const nav = $('[data-nav]');
   let lastY = window.scrollY, menuOpen = false;
+  // после первого экрана (тизер) у шапки появляется подложка — на телефоне имя не налезает на текст
+  const heroEl = $('.hero, .case-hero');
+  const solidAt = () => (heroEl ? heroEl.offsetHeight - nav.offsetHeight : 40);
   const onScroll = () => {
     const y = window.scrollY, dy = y - lastY;
+    nav.classList.toggle('is-solid', y > solidAt());
     if (!menuOpen) {
       if (y < 80) nav.classList.remove('is-hidden');
       else if (dy > 4) nav.classList.add('is-hidden');
@@ -45,6 +50,7 @@
     lastY = y;
   };
   lenis ? lenis.on('scroll', onScroll) : addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
 
   /* ---------- Бургер и полноэкранное меню ---------- */
   const burger = $('.burger'), menu = $('#menu');
@@ -236,7 +242,7 @@
 
     // курсор-плашка «тянуть», как «Смотреть»
     sec.classList.add('dragzone');
-    sec.insertAdjacentHTML('beforeend', '<div class="hc hc--bg" aria-hidden="true"></div><div class="hc hc--fg" aria-hidden="true">‹ тянуть ›</div>');
+    sec.insertAdjacentHTML('beforeend', '<div class="hc hc--bg" aria-hidden="true"></div><div class="hc hc--fg" aria-hidden="true">Листать</div>');
     const bg = $('.hc--bg', sec), fg = $('.hc--fg', sec);
     let px = 0, py = 0, cx = 0, cy = 0, craf = 0;
     function aim(e) { const r = sec.getBoundingClientRect(); cx = e.clientX - r.left - fg.offsetWidth / 2; cy = e.clientY - r.top - 22; }
@@ -414,7 +420,7 @@
   $$('.lab-card[aria-disabled="true"]').forEach(c => c.addEventListener('click', e => {
     e.preventDefault();
     const t = $('.lab-card__tag', c); if (!t.dataset.orig) t.dataset.orig = t.textContent;
-    t.textContent = 'скоро'; setTimeout(() => (t.textContent = t.dataset.orig), 1600);
+    t.textContent = 'Скоро'; setTimeout(() => (t.textContent = t.dataset.orig), 1600);
   }));
 
   /* ---------- Фильтр по тегам ---------- */
@@ -428,7 +434,7 @@
   /* ---------- Копировать почту ---------- */
   $$('[data-copy]').forEach(b => b.addEventListener('click', async () => {
     try { await navigator.clipboard.writeText(b.dataset.copy); } catch (e) {}
-    const t = b.textContent; b.textContent = 'скопировано ✓';
+    const t = b.textContent; b.textContent = 'Скопировано ✓';
     setTimeout(() => (b.textContent = t), 1600);
   }));
 

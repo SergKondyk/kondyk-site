@@ -2,6 +2,10 @@
 const esc = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 // неразрывный пробел после коротких предлогов и союзов — чтобы не висели в конце строки
 const typo = s => esc(s).replace(/(^|[\s(«])(в|во|и|а|с|со|к|ко|о|об|у|по|на|за|из|от|до|не|но|для|без|под|над|при|про|что|как|или|ни)\s/gi, '$1$2 ');
+// с большой буквы: «лаборатория» → «Лаборатория», «houdini» → «Houdini»; «iPhone» не трогаем
+const up = s => { s = String(s ?? ''); return /^[a-zа-яё][^A-ZА-ЯЁ]/.test(s) || /^[a-zа-яё]$/.test(s) ? s[0].toUpperCase() + s.slice(1) : s; };
+// теги карточек: «#3d #звук» → «3D · Звук» — без решёток, каждый с большой буквы
+const tags = s => String(s ?? '').split(/\s*#/).map(t => t.trim()).filter(Boolean).map(t => /^3d$/i.test(t) ? '3D' : up(t)).join(' · ');
 const paras = s => String(s ?? '').split(/\n\s*\n/).map(p => p.trim()).filter(Boolean);
 const isVideo = p => /\.(mp4|webm|mov|m4v)(\?|$)/i.test(p || '');
 const isGlb = p => /\.(glb|gltf)(\?|$)/i.test(p || '');
@@ -110,20 +114,20 @@ function foot(ctx) {
 <footer class="footer grid" id="contact">
   <p class="footer__ask"><a href="https://t.me/${site.telegram}?text=${ask}">${esc(a)}${b ? `<br>${esc(b)}` : ''}</a></p>
   <div class="footer__col footer__col--mail">
-    <span class="label">почта</span>
+    <span class="label">Почта</span>
     <a href="mailto:${site.email}">${esc(site.email)}</a>
-    <button class="copy" data-copy="${esc(site.email)}">копировать</button>
+    <button class="copy" data-copy="${esc(site.email)}">Копировать</button>
   </div>
   <div class="footer__col">
-    <span class="label">телефон</span>
+    <span class="label">Телефон</span>
     <a href="tel:${tel(site.phone)}">${esc(site.phone)}</a>
   </div>
   <div class="footer__col">
-    <span class="label">telegram</span>
+    <span class="label">Telegram</span>
     <a href="https://t.me/${site.telegram}">@${esc(site.telegram)}</a>
   </div>
   <div class="footer__col">
-    <span class="label">instagram</span>
+    <span class="label">Instagram</span>
     <a href="https://www.instagram.com/${site.instagram}/">@${esc(site.instagram)}</a>
   </div>
   <div class="status mono">
@@ -163,7 +167,7 @@ function caseCard(ctx, c) {
         <div class="card__cap">
           <h3 class="card__title">${esc(c.title)}${c.url ? ' <span class="arrow">→</span>' : ''}</h3>
           <p class="card__desc">${typo(c.card_desc)}</p>
-          <p class="card__tags mono">${esc(c.card_tags)}${c.age ? ` <span class="card__age">${esc(c.age)}</span>` : ''}</p>
+          <p class="card__tags mono">${esc(tags(c.card_tags))}${c.age ? ` <span class="card__age">${esc(c.age)}</span>` : ''}</p>
         </div>
       </a>`;
 }
@@ -173,12 +177,12 @@ function labCard(ctx, l, i, reveal = true) {
   const link = l.url ? `href="${l.url}"` : `href="#" aria-disabled="true"`;
   const media = l.cover_image
     ? `<div class="lab-card__media"><img src="${asset(l.cover_image)}" alt="${esc(l.title)}" loading="lazy">${l.cover_video ? `<video data-src="${asset(l.cover_video)}" muted loop playsinline preload="none"></video>` : ''}</div>`
-    : `<div class="lab-card__media ph ph--${l.placeholder || 'sand'}"><span class="ph__note mono">видео 9:16<br>заглушка</span></div>`;
+    : `<div class="lab-card__media ph ph--${l.placeholder || 'sand'}"><span class="ph__note mono">Видео 9:16<br>заглушка</span></div>`;
   return `
       <a class="lab-card${reveal ? ' rv' : ''}" ${link} style="--d:${i}">
         ${media}
         <p class="lab-card__title">${esc(l.title)}</p>
-        <p class="lab-card__tag mono">#${esc(l.tag)}</p>
+        <p class="lab-card__tag mono">${esc(up(l.tag))}</p>
       </a>`;
 }
 
@@ -198,7 +202,7 @@ export function home(ctx) {
   </section>
 
   <section class="intro grid">
-    <span class="label">о себе</span>
+    <span class="label">О себе</span>
     <h1 class="intro__lead rv">${typo(site.intro)}${site.intro_muted ? ` <em>${typo(site.intro_muted)}</em>` : ''}</h1>
     <div class="intro__meta mono muted rv">
       <span>${clients}</span>
@@ -207,10 +211,10 @@ export function home(ctx) {
 
   <section class="work grid" id="work">
     <div class="work__head">
-      <h2>Работы <span class="mono muted">[${String(cases.length).padStart(2, '0')}]</span></h2>
+      <h2>Работы <span class="muted">${cases.length}</span></h2>
       <div class="filters" role="group" aria-label="Фильтр работ">
-        <button data-f="all" aria-pressed="true">все</button>
-        ${(site.filters || []).filter(f => cases.some(c => (c.filters || []).includes(f.key))).map(f => `<button data-f="${f.key}" aria-pressed="false">${esc(f.label)}</button>`).join('\n        ')}
+        <button data-f="all" aria-pressed="true">Все</button>
+        ${(site.filters || []).filter(f => cases.some(c => (c.filters || []).includes(f.key))).map(f => `<button data-f="${f.key}" aria-pressed="false">${esc(up(f.label))}</button>`).join('\n        ')}
       </div>
     </div>
     <div class="cards">${cases.map(c => caseCard(ctx, c)).join('\n')}
@@ -218,7 +222,7 @@ export function home(ctx) {
   </section>
 
   <section class="about grid" id="about">
-    <div class="about__head"><span class="label">обо мне</span></div>
+    <div class="about__head"><span class="label">Обо мне</span></div>
     <div class="about__film rv${site.about_video || site.about_image ? ' about__film--media' : ''}">${site.about_video
       ? `<video src="${asset(site.about_video)}"${site.about_image ? ` poster="${asset(site.about_image)}"` : ''} muted loop playsinline preload="none" data-inview></video>`
       : site.about_image
@@ -230,9 +234,9 @@ export function home(ctx) {
   </section>
 
   <section class="lab grid" id="lab">
-    <div class="lab__head"><span class="label">лаборатория</span><span class="mono muted">${esc(site.lab_note)}</span></div>
+    <div class="lab__head"><span class="label">Лаборатория</span><span class="mono muted">${esc(up(site.lab_note))}</span></div>
     <p class="lab__text rv">${typo(site.lab_intro)}</p>
-    <div class="lab__row" data-lab-row>${lab.map((l, i) => labCard(ctx, l, i)).join('')}
+    <div class="lab__row rv" data-lab-row>${lab.map((l, i) => labCard(ctx, l, i, false)).join('')}
     </div>
   </section>
 </main>
@@ -245,7 +249,7 @@ function mediaEl(ctx, file, poster, alt, opts = {}) {
   if (isVideo(file)) return `<video src="${asset(file)}"${poster ? ` poster="${asset(poster)}"` : ''} muted loop playsinline preload="none" data-inview${opts.attrs || ''}></video>`;
   return `<img src="${asset(file)}" alt="${esc(alt)}" loading="lazy"${opts.attrs || ''}>`;
 }
-const cap = c => c ? `\n      <figcaption>${typo(c)}</figcaption>` : '';
+const cap = c => c ? `\n      <figcaption>${typo(up(c))}</figcaption>` : '';
 
 const SIZE = { full: 'm-full', right: 'm-off', left: 'm-l7', portrait: 'm-portrait' };
 
@@ -255,7 +259,7 @@ function block(ctx, b) {
     case 'text':
       return `
   <section class="insert${b.quiet ? ' insert--quiet' : ''} grid">
-    ${b.label ? `<span class="label">${esc(b.label)}</span>` : ''}
+    ${b.label ? `<span class="label">${esc(up(b.label))}</span>` : ''}
     ${paras(b.text).map(p => `<p class="rv">${typo(p)}</p>`).join('\n    ')}
   </section>`;
     case 'media':
@@ -302,12 +306,12 @@ function block(ctx, b) {
       return `
   <section class="carousel carousel--${b.height || 'medium'}" data-carousel>
     <div class="carousel__head grid">
-      <span class="label">${esc(b.label || 'кадры')}</span>
+      <span class="label">${esc(up(b.label || 'кадры'))}</span>
       <span class="carousel__count mono" data-count>01 / ${String(items.length).padStart(2, '0')}</span>
     </div>
     <div class="carousel__track" data-track tabindex="0" aria-label="Карусель: листайте вбок">
       <div class="carousel__rail" data-rail>
-      ${items.map(i => `<figure class="carousel__item">${mediaEl(ctx, i.file, i.poster, i.alt || i.caption, { attrs: ' draggable="false"' })}${i.caption ? `<figcaption>${typo(i.caption)}</figcaption>` : ''}</figure>`).join('\n      ')}
+      ${items.map(i => `<figure class="carousel__item">${mediaEl(ctx, i.file, i.poster, i.alt || i.caption, { attrs: ' draggable="false"' })}${i.caption ? `<figcaption>${typo(up(i.caption))}</figcaption>` : ''}</figure>`).join('\n      ')}
       </div>
     </div>
   </section>`;
@@ -318,9 +322,9 @@ function block(ctx, b) {
       return `
   <section class="mosaic" data-mosaic>
     <div class="mosaic__head grid">
-      <span class="label">${esc(b.label || 'архив')}</span>
+      <span class="label">${esc(up(b.label || 'архив'))}</span>
       ${b.text ? `<p class="mosaic__note rv">${typo(b.text)}</p>` : ''}
-      ${b.note ? `<span class="mosaic__count mono">${esc(b.note)}</span>` : ''}
+      ${b.note ? `<span class="mosaic__count mono">${esc(up(b.note))}</span>` : ''}
     </div>
     <div class="mosaic__grid">
       ${items.map((i, k) => `<figure class="mosaic__tile t-${shape(i)}${isVideo(i.file) ? ' is-video' : ''} rv" style="--d:${k % 8};--r:${(i.w && i.h ? i.w / i.h : (isVideo(i.file) ? 1.22 : 1.33)).toFixed(3)};--k:${shape(i) === 'big' ? 2 : 1}" data-full="${asset(isVideo(i.file) ? i.file : i.file)}" data-cap="${esc(i.caption || '')}" tabindex="0">
@@ -338,7 +342,7 @@ function block(ctx, b) {
         camera-controls disable-zoom${b.autorotate !== false ? ' auto-rotate auto-rotate-delay="0" rotation-per-second="18deg"' : ''}
         interaction-prompt="none" touch-action="pan-y" loading="lazy" reveal="auto" shadow-intensity="0.7" exposure="${b.exposure || 1}"${b.ar ? ' ar ar-modes="webxr scene-viewer quick-look"' : ''}>
         <span class="model__hint mono" slot="progress-bar"></span>
-      </model-viewer>${cap(b.caption || 'крутите мышкой')}
+      </model-viewer>${cap(b.caption || 'Крутите мышкой')}
     </figure>
   </section>`;
     default:
@@ -365,9 +369,9 @@ export function casePage(ctx, c, next) {
 
   <section class="case-top grid">
     <div class="case-meta mono">
-      <a href="index.html#work" class="back">← все работы</a>
+      <a href="index.html#work" class="back">← Все работы</a>
       <dl>
-        ${(c.meta || []).map(m => `<div><dt>${esc(m.label)}:</dt><dd>${esc(m.value)}</dd></div>`).join('\n        ')}
+        ${(c.meta || []).map(m => `<div><dt>${esc(up(m.label))}:</dt><dd>${esc(m.value)}</dd></div>`).join('\n        ')}
       </dl>
     </div>
   </section>
@@ -382,16 +386,16 @@ export function casePage(ctx, c, next) {
 ${(c.blocks || []).map(b => block(ctx, b)).join('\n')}
 ${(c.credits || []).length || (c.client_credits || []).length ? `
   <section class="credits grid">
-    <span class="label">кредиты</span>
+    <span class="label">Кредиты</span>
     <div class="credits__cols${(c.client_credits || []).length ? ' has-client' : ''}">
       ${(c.credits || []).length ? `<div class="credits__col">
-        <p class="credits__h mono">команда</p>
+        <p class="credits__h mono">Команда</p>
         <ul class="rv">
           ${c.credits.map(k => `<li><span>${k.url ? `<a href="${esc(k.url)}" target="_blank" rel="noopener">${esc(k.name)} ↗</a>` : esc(k.name)}</span><span>${esc(k.role)}</span></li>`).join('\n          ')}
         </ul>
       </div>` : ''}
       ${(c.client_credits || []).length ? `<div class="credits__col credits__col--client">
-        <p class="credits__h mono">со стороны клиента</p>
+        <p class="credits__h mono">Со стороны клиента</p>
         <ul class="rv">
           ${c.client_credits.map(k => `<li><span>${esc(k.name)}</span><span>${esc(k.role)}</span></li>`).join('\n          ')}
         </ul>
@@ -401,7 +405,7 @@ ${(c.credits || []).length || (c.client_credits || []).length ? `
 ${next ? `
   <a class="next" href="${next.url || 'index.html#work'}">
     <div class="grid">
-      <span class="label">следующий кейс</span>
+      <span class="label">Следующий кейс</span>
       <span class="next__title">${esc(next.title)} →</span>
       <span class="next__img"><img src="${asset(next.cover_image)}" alt="${esc(next.cover_alt || next.title)}" loading="lazy"></span>
     </div>
@@ -417,7 +421,7 @@ export function labPage(ctx, l) {
   const video = l.video
     ? `<div class="labp__media${l.video_full ? ' watch' : ''}"${l.video_full ? ` data-watch data-label="Смотреть" data-video="${asset(l.video_full)}" data-poster="${asset(l.cover_image)}" tabindex="0" role="button"` : ''}>${mediaEl(ctx, l.video, l.cover_image, l.title)}</div>`
     : l.cover_image ? `<img src="${asset(l.cover_image)}" alt="${esc(l.title)}">`
-    : `<div class="ph ph--${l.placeholder || 'sand'}"><span class="ph__note mono">видео 9:16<br>заглушка</span></div>`;
+    : `<div class="ph ph--${l.placeholder || 'sand'}"><span class="ph__note mono">Видео 9:16<br>заглушка</span></div>`;
   const tones = ['sand', 'stone', 'sage', 'mist', 'clay'];
   const ratios = ['4/3', '1/1', '3/4', '4/3'];
   return head(ctx, { title: `${l.title} — лаборатория · ${ctx.site.name}`, description: l.seo_description || l.description?.split('\n')[0],
@@ -427,11 +431,11 @@ export function labPage(ctx, l) {
 <main class="labp">
   <section class="labp__top grid">
     <div class="labp__text">
-      <a href="index.html#lab" class="back mono">← лаборатория</a>
-      <p class="labp__no mono">эксперимент № ${esc(l.slug)}</p>
+      <a href="index.html#lab" class="back mono">← Лаборатория</a>
+      <p class="labp__no mono">Эксперимент № ${esc(l.slug)}</p>
       <h1 class="labp__title">${typo(l.title)}</h1>
       ${(l.meta || []).length ? `<dl class="labp__meta mono">
-        ${l.meta.map(m => `<div><dt>${esc(m.label)}</dt><dd>${esc(m.value)}</dd></div>`).join('\n        ')}
+        ${l.meta.map(m => `<div><dt>${esc(up(m.label))}</dt><dd>${esc(m.value)}</dd></div>`).join('\n        ')}
       </dl>` : ''}
       <div class="labp__desc">
         ${paras(l.description).map(p => `<p>${typo(p)}</p>`).join('\n        ')}
@@ -439,22 +443,22 @@ export function labPage(ctx, l) {
     </div>
     <div class="labp__video rv"${l.video_ratio && l.video_ratio !== '9/16' ? ` style="--r:${esc(l.video_ratio)}"` : ''}>
       ${video}
-      ${l.link ? `<a class="labp__insta mono" href="${esc(l.link)}" target="_blank" rel="noopener">${esc(l.link_label || 'открыть ↗')}</a>` : ''}
-      ${l.instagram ? `<a class="labp__insta mono" href="${esc(l.instagram)}" target="_blank" rel="noopener">смотреть в Instagram ↗</a>` : ''}
+      ${l.link ? `<a class="labp__insta mono" href="${esc(l.link)}" target="_blank" rel="noopener">${esc(up(l.link_label || 'открыть ↗'))}</a>` : ''}
+      ${l.instagram ? `<a class="labp__insta mono" href="${esc(l.instagram)}" target="_blank" rel="noopener">Смотреть в Instagram ↗</a>` : ''}
     </div>
   </section>
 ${(l.steps || []).length ? `
   <section class="log grid">
-    <div class="log__head"><span class="label">как делал</span></div>
+    <div class="log__head"><span class="label">Как делал</span></div>
     ${l.steps.map((s, i) => `<figure class="log__item log__item--${i % 2 ? 'r' : 'l'} rv">
-      ${s.image ? `<div class="log__media">${mediaEl(ctx, s.image, s.poster, s.title)}</div>` : `<div class="ph ph--${tones[i % 5]}" style="aspect-ratio:${ratios[i % 4]}"><span class="ph__note mono">фото процесса<br>заглушка</span></div>`}
+      ${s.image ? `<div class="log__media">${mediaEl(ctx, s.image, s.poster, s.title)}</div>` : `<div class="ph ph--${tones[i % 5]}" style="aspect-ratio:${ratios[i % 4]}"><span class="ph__note mono">Фото процесса<br>заглушка</span></div>`}
       <figcaption><span class="log__n mono">${String(i + 1).padStart(2, '0')}</span><span class="log__t">${esc(s.title)}</span><span class="log__d">${typo(s.text)}</span></figcaption>
     </figure>`).join('\n    ')}
   </section>` : ''}
 ${(l.blocks || []).map(b => block(ctx, b)).join('\n')}
 ${others.length ? `
   <section class="labp__more grid">
-    <div class="lab__head"><span class="label">ещё в лаборатории</span><a class="mono muted" href="index.html#lab">все →</a></div>
+    <div class="lab__head"><span class="label">Ещё в лаборатории</span><a class="mono muted" href="index.html#lab">Все →</a></div>
     <div class="lab__row">${others.map((o, i) => labCard(ctx, o, i, false)).join('')}
     </div>
   </section>` : ''}
