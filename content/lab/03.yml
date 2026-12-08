@@ -1,18 +1,27 @@
-# Заглушка. Замените тексты и добавьте видео/фото.
 slug: '03'
-title: Эксперимент 03
+title: Вдох
 published: true
 order: 3
-tag: код
-placeholder: stone
-cover_image: ''
-cover_video: ''
-has_page: false
-seo_description: 'Лаборатория Сергея Кондыка: эксперимент — как придумано, из чего собрано, как работает.'
-meta: []
-description: ''
-video: ''
-video_full: ''
+tag: видео
+placeholder: mist
+cover_image: /assets/media/lab/vdoh/cover.jpg
+cover_video: /assets/media/lab/vdoh/loop.mp4
+has_page: true
+seo_description: 'Короткий ролик о переменах и выборе: прощание, доверие, вера, вместе, настоящее. Год на новом месте у моря.'
+meta:
+- label: Тема
+  value: '#видео #монтаж'
+- label: Про что
+  value: переезд и новое место
+- label: Формат
+  value: ролик 1:1, 40 секунд
+description: 'Любые перемены в жизни связаны с ощущениями, которые можно описать одним словом. Перемены — это выбор.
+
+
+  Буквально год назад мы начали называть новое место своим местом. Эта история про наш выбор: прощание, иллюзия, доверие, вера, вместе, настоящее.'
+video: /assets/media/lab/vdoh/loop.mp4
+video_full: /assets/media/lab/vdoh/full.mp4
+video_ratio: '1/1'
 instagram: ''
 steps: []
 blocks: []

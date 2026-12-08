@@ -1,18 +1,37 @@
-# Заглушка. Замените тексты и добавьте видео/фото.
 slug: '02'
-title: Эксперимент 02
+title: 2193 кубика
 published: true
 order: 2
-tag: звук
+tag: houdini
 placeholder: sage
-cover_image: ''
-cover_video: ''
-has_page: false
-seo_description: 'Лаборатория Сергея Кондыка: эксперимент — как придумано, из чего собрано, как работает.'
-meta: []
-description: ''
-video: ''
-video_full: ''
+cover_image: /assets/media/lab/2193/cover.jpg
+cover_video: /assets/media/lab/2193/loop.mp4
+has_page: true
+seo_description: 'Цифровое панно из 2193 кубиков в Houdini: каждый кубик — один день с дочкой. Подарок к её шестому дню рождения.'
+meta:
+- label: Тема
+  value: '#houdini #generativeart'
+- label: Из чего
+  value: 2193 кубика и любимая фотография
+- label: Повод
+  value: дочке исполнилось 6 лет
+- label: Формат
+  value: рилс 9:16, 53 секунды
+description: 'Сегодня тебе исполнилось 6 лет. 2193 дня назад ты сделала меня другим.
+
+
+  Это цифровое панно я собрал из 2193 кубиков, и каждый кубик — один наш день вместе. Референс — моя самая любимая фотография с дочкой.
+
+
+  Я очень хорошо помню день, когда она родилась. Дорога в роддом заняла почти три часа, и всё это время я думал, что скажу ей первым. Каждый из этих 2193 кубиков — напоминание о том, как сильно я её люблю.'
+video: /assets/media/lab/2193/loop.mp4
+video_full: /assets/media/lab/2193/full.mp4
 instagram: ''
-steps: []
+steps:
+- image: /assets/media/lab/2193/reference.jpg
+  title: Референс
+  text: Самая любимая фотография с дочкой. Из неё панно и собирается.
+- image: /assets/media/lab/2193/primitives.jpg
+  title: 2193 кубика
+  text: Один кубик — один день. Houdini показывает ровно 2 193 примитива.
 blocks: []

@@ -288,6 +288,15 @@ content:
       - { name: description, label: 'Страница: описание (пустая строка — новый абзац)', type: text }
       - { name: video, label: 'Страница: вертикальное видео без звука', type: file, options: { extensions: [mp4] } }
       - { name: video_full, label: 'Страница: полное видео со звуком (по клику)', type: file, options: { extensions: [mp4] } }
+      - name: video_ratio
+        label: 'Страница: пропорция видео'
+        type: select
+        default: '9/16'
+        options:
+          values:
+            - { value: '9/16', label: 'Вертикальное 9:16' }
+            - { value: '4/5', label: '4:5' }
+            - { value: '1/1', label: 'Квадрат 1:1' }
       - { name: instagram, label: 'Ссылка на пост в Instagram', type: string }
       - name: steps
         label: 'Как делал: шаги'

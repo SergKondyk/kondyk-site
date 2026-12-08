@@ -1,18 +1,28 @@
-# Заглушка. Замените тексты и добавьте видео/фото.
 slug: '04'
-title: Эксперимент 04
+title: Цифровая берёза
 published: true
 order: 4
-tag: свет
-placeholder: mist
-cover_image: ''
-cover_video: ''
-has_page: false
-seo_description: 'Лаборатория Сергея Кондыка: эксперимент — как придумано, из чего собрано, как работает.'
-meta: []
-description: ''
-video: ''
-video_full: ''
+tag: код
+placeholder: clay
+cover_image: /assets/media/lab/bereza/cover.jpg
+cover_video: /assets/media/lab/bereza/loop.mp4
+has_page: true
+seo_description: 'Цифровая берёза: маленький веб-сервис «Берёзовая кора в стихах». Способ почувствовать что-то тёплое, когда добраться до дома невозможно.'
+meta:
+- label: Тема
+  value: '#код #типографика'
+- label: Что это
+  value: веб-сервис «Берёзовая кора в стихах»
+- label: Формат
+  value: рилс 9:16, 1 минута
+- label: Итог
+  value: 3 700 просмотров
+description: 'Цифровая берёза. Это способ почувствовать что-то тёплое, когда добраться до дома невозможно.
+
+
+  Маленький веб-сервис «Берёзовая кора в стихах»: из строк стихов складывается берёзовая кора, и каждый раз получается по-новому. Результат можно скачать картинкой.'
+video: /assets/media/lab/bereza/loop.mp4
+video_full: /assets/media/lab/bereza/full.mp4
 instagram: ''
 steps: []
 blocks: []

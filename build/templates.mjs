@@ -437,7 +437,7 @@ export function labPage(ctx, l) {
         ${paras(l.description).map(p => `<p>${typo(p)}</p>`).join('\n        ')}
       </div>
     </div>
-    <div class="labp__video rv">
+    <div class="labp__video rv"${l.video_ratio && l.video_ratio !== '9/16' ? ` style="--r:${esc(l.video_ratio)}"` : ''}>
       ${video}
       ${l.instagram ? `<a class="labp__insta mono" href="${esc(l.instagram)}" target="_blank" rel="noopener">смотреть в Instagram ↗</a>` : ''}
     </div>
