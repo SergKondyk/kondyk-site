@@ -16,7 +16,7 @@ hero:
   label: Шоурил
   image: /assets/media/hero-reel.jpg
   video: /assets/media/hero-reel.mp4
-  reel: /assets/media/hero-reel.mp4
+  reel: /assets/media/showreel.mp4
   mobile_image: /assets/media/hero-mobile.jpg
   mobile_video: /assets/media/hero-mobile.mp4
 
