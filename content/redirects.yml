@@ -24,6 +24,15 @@
   to: moscow-urban-forum.html
 - from: the-lines-of-fate-red-apple-win
   to: lines-of-fate.html
+# Точные адреса Cargo со скобками — их Google держит в индексе (Search Console, дек. 2026)
+- from: drinksome-[айдентика]
+  to: drinksome.html
+- from: barilla-masters-of-pasta-[web,-ui,-интерфейс]
+  to: barilla.html
+- from: mentorama-com-[айдентика]
+  to: mentorama.html
+- from: история-gancha-150-лет-[видеопрезентация,-коммуникации]
+  to: gancia.html
 # /mts-link совпадает с новым адресом mts-link.html — переадресация не нужна
 - from: about
   to: index.html#about
