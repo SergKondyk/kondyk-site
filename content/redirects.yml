@@ -1,40 +1,40 @@
 # Переадресация со старых адресов сайта на Cargo на новые страницы.
-# from — адрес без слэша и домена (как был на Cargo), to — новая страница.
+# from — адрес без слэша и домена (как был на Cargo), to — новая страница (русская версия, /ru/).
 - from: work
-  to: index.html#work
+  to: ru/index.html#work
 - from: showreel-2026
-  to: index.html
+  to: ru/index.html
 - from: яндекс-плюс-анимационная-кампания
-  to: yandex-plus.html
+  to: ru/yandex-plus.html
 - from: loewe-видеопрезентация-к-100-летию-бренда
-  to: loewe.html
+  to: ru/loewe.html
 - from: careerist-com
-  to: careerist.html
+  to: ru/careerist.html
 - from: barilla-masters-of-pasta-веб-интерфейс
-  to: barilla.html
+  to: ru/barilla.html
 - from: drinksome-айдентика
-  to: drinksome.html
+  to: ru/drinksome.html
 - from: mentorama-айдентика
-  to: mentorama.html
+  to: ru/mentorama.html
 - from: gancia-видеопрезентация-к-150-летию
-  to: gancia.html
+  to: ru/gancia.html
 - from: мостранспорт-интерактивные-интерфейсы
-  to: mostrans.html
+  to: ru/mostrans.html
 - from: московский-урбанистический-форум-видеооформление
-  to: moscow-urban-forum.html
+  to: ru/moscow-urban-forum.html
 - from: the-lines-of-fate-red-apple-win
-  to: lines-of-fate.html
+  to: ru/lines-of-fate.html
 # Точные адреса Cargo со скобками — их Google держит в индексе (Search Console, дек. 2026)
 - from: drinksome-[айдентика]
-  to: drinksome.html
+  to: ru/drinksome.html
 - from: barilla-masters-of-pasta-[web,-ui,-интерфейс]
-  to: barilla.html
+  to: ru/barilla.html
 - from: mentorama-com-[айдентика]
-  to: mentorama.html
+  to: ru/mentorama.html
 - from: история-gancha-150-лет-[видеопрезентация,-коммуникации]
-  to: gancia.html
-# /mts-link совпадает с новым адресом mts-link.html — переадресация не нужна
+  to: ru/gancia.html
+# /mts-link уходит в /ru/ сам: у русских страниц без английской пары переадресация из корня создаётся при сборке
 - from: about
-  to: index.html#about
+  to: ru/index.html#about
 - from: contact-form
-  to: index.html#contact
+  to: ru/index.html#contact

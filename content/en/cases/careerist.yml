@@ -1,0 +1,79 @@
+slug: careerist
+title: careerist.com
+published: true
+order: 4
+filters:
+- video
+- 3d
+card_desc: 'A film for a US online school that helps people move into tech'
+card_tags: '#3d #sound'
+card_layout: small-left
+card_ratio: 16/9
+cover_type: video
+cover_image: /assets/media/card-careerist.jpg
+cover_video: /assets/media/card-careerist.mp4
+cover_slides: []
+cover_alt: 'careerist.com: 3D coins, a frame from the film'
+has_page: true
+seo_title: 'Careerist: a promo film for an online school · Sergey Kondyk'
+seo_description: 'A promo film for the online school Careerist for the US market: concept, art direction, 3D and animation, sound design that follows the rhythm of the film.'
+hero_image: /assets/media/careerist/coins.jpg
+hero_alt: 'Careerist: 3D coins and a student with a laptop'
+hero_focus: 72% 11%
+meta:
+- label: Type
+  value: promo film
+- label: Client
+  value: Careerist (USA)
+- label: Scope
+  value: concept, art direction, 3D, animation
+h1: 'Careerist: a guide to a new career'
+lead: 'An online school that helps people change careers and find tech jobs in the US. It needed a film that talks to Americans the way they talk: bold, direct, no jargon.
+
+
+  We made bold graphics, 3D and sound that carries as much weight as the picture. Every hit and every cut adds confidence.'
+facts:
+- USA
+- 3D
+- Sound
+blocks:
+- type: film
+  vimeo: https://vimeo.com/1055939941
+  preview: /assets/media/careerist/intro.mp4
+  poster: /assets/media/careerist/intro.jpg
+  button: Watch
+  caption: Promo film · with sound
+- type: text
+  label: style
+  text: 'Orange, large type, real people in a grid and 3D coins. The school looks confident and modern, but does not forget that studying is serious.'
+  quiet: false
+- type: carousel
+  label: frames
+  height: medium
+  items:
+  - file: /assets/media/careerist/dream-job.jpg
+    alt: Ready to discover your dream tech job?
+  - file: /assets/media/careerist/parrot.jpg
+    alt: Or teach a parrot to say hello
+  - file: /assets/media/careerist/world.jpg
+    alt: Walk across the world
+  - file: /assets/media/careerist/coins.jpg
+    alt: 3D coins and a student
+- type: media
+  file: /assets/media/careerist/ribbon.mp4
+  poster: /assets/media/careerist/ribbon.jpg
+  alt: 3D ribbon with frames, rendered in Redshift
+  caption: '3D: Houdini + Redshift'
+  size: full
+- type: text
+  label: sound
+  text: We worked on the sound as carefully as on the picture. The film rests on its rhythm, so watch it with sound.
+  quiet: true
+credits:
+- name: Sergey Kondyk
+  role: concept, art direction, animation
+- name: Tali
+  role: illustrations
+client_credits:
+- name: Artem Kazakov, Anna Moroz
+  role: Careerist

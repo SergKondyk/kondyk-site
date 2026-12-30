@@ -1,0 +1,106 @@
+slug: yandex-plus
+title: Yandex Plus
+published: true
+order: 5
+filters:
+- video
+- onboarding
+- 3d
+card_desc: 'A summer campaign for Yandex''s subscription service: onboarding, digital screens, three formats'
+card_tags: '#onboarding #3d'
+card_layout: medium-right
+card_ratio: 2/1
+cover_type: video
+cover_image: /assets/media/card-yandex.jpg
+cover_video: /assets/media/card-yandex.mp4
+cover_slides: []
+cover_alt: 'Yandex Plus, a summer campaign, a frame from the film'
+has_page: true
+seo_title: 'Yandex Plus: time for the sea · Sergey Kondyk'
+seo_description: 'An animated summer campaign for Yandex Plus: onboarding, 3D objects, three formats, digital screens. Script, 3D, design and animation by Sergey Kondyk.'
+hero_image: /assets/media/yandex/column.jpg
+hero_alt: Plus coins, a frame from the campaign
+meta:
+- label: Type
+  value: animated campaign
+- label: Client
+  value: Yandex Plus
+- label: Scope
+  value: script, 3D, design, animation, adaptations
+h1: 'Time for the sea: a summer campaign for Yandex Plus'
+lead: 'A big summer project for Yandex Plus, Yandex''s subscription service: a guide for people who love to travel and collect bonuses.
+
+
+  A month of intensive work: the style and campaign objects, three formats in full and short versions, design for digital screens and other digital media.'
+facts:
+- 1 month
+- 3 formats
+- Full + short versions
+- Onboarding
+- 3D
+blocks:
+- type: film
+  video: /assets/media/yandex/film.mp4
+  poster: /assets/media/yandex/film.jpg
+  button: Watch
+  caption: Onboarding · 30 sec · with sound
+- type: media
+  file: /assets/media/yandex/strip.jpg
+  alt: '3D campaign objects: sneakers, armchair, ball, bottle, mask'
+  caption: Campaign objects
+  size: band
+- type: pair
+  left: /assets/media/yandex/still-207.jpg
+  left_alt: 'Frame: S7 miles for taxi rides'
+  right: /assets/media/yandex/still-398.jpg
+  right_alt: 'Frame: one-button payment at partner shops'
+  split: equal
+- type: text
+  label: style
+  text: 'Each bonus is an object you want to pick up: an aircraft seat, a beach ball, sneakers. Soft light, the purple of Plus and a lot of air around.'
+  quiet: false
+- type: media
+  file: /assets/media/yandex/column.mp4
+  poster: /assets/media/yandex/column.jpg
+  size: full
+- type: photo_text
+  image: /assets/media/yandex/photo.jpg
+  alt: A working call on the project
+  caption: A working call
+  text: A month means a lot of calls, edits and versions. It helps when the people on the other side are a pleasure to work with.
+- type: media
+  file: /assets/media/yandex/dark.jpg
+  alt: Wide format for digital screens
+  caption: Wide format · 3840 × 1166
+  size: full
+- type: text
+  label: process
+  text: 'Sound and picture were put together at the same time: the rhythm of the film rests on the music, not the other way round.'
+  quiet: true
+- type: media
+  file: /assets/media/yandex/sound.mp4
+  poster: /assets/media/yandex/sound.jpg
+  caption: Work in progress
+  size: right
+- type: pair
+  left: /assets/media/yandex/still-792.jpg
+  left_alt: 'Frame: a deckchair and a ball on the beach'
+  right: /assets/media/yandex/still-670.jpg
+  right_alt: 'Frame: choosing seats on S7 flights'
+  split: wide-left
+- type: text
+  label: in real life
+  text: Digital screens in the Yandex office. Enough words, see how it turned out.
+  quiet: false
+- type: media
+  file: /assets/media/yandex/office.mp4
+  poster: /assets/media/yandex/office.jpg
+  size: full
+credits:
+- name: Sergey Kondyk
+  role: script, modelling, design, animation, adaptation
+- name: Yana Matveeva, Sasha Us
+  role: modelling
+client_credits:
+- name: Margarita Akimova, Anna Mikhoparova, Kristina Bogomazova
+  role: Yandex Plus

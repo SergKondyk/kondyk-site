@@ -5,6 +5,18 @@
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 
+  /* ---------- Надписи по языку страницы (<html lang>) ---------- */
+  const EN = document.documentElement.lang === 'en';
+  const L = EN ? {
+    menuOpen: 'Open menu', menuClose: 'Close menu', pause: 'Pause', watch: 'Watch', seek: 'Seek', sound: 'Sound', volume: 'Volume',
+    soundOn: 'Turn sound on', soundOff: 'Turn sound off', drag: 'Drag', zoom: 'Enlarge', close: 'Close',
+    caseSoon: 'This case is coming soon.', soon: 'Soon', copied: 'Copied ✓'
+  } : {
+    menuOpen: 'Открыть меню', menuClose: 'Закрыть меню', pause: 'Пауза', watch: 'Смотреть', seek: 'Перемотка', sound: 'Звук', volume: 'Громкость',
+    soundOn: 'Включить звук', soundOff: 'Выключить звук', drag: 'Листать', zoom: 'Увеличить', close: 'Закрыть',
+    caseSoon: 'Кейс переезжает на новый сайт — скоро здесь.', soon: 'Скоро', copied: 'Скопировано ✓'
+  };
+
   /* ---------- Мобильный тизер: вертикальная нарезка вместо широкой полосы ---------- */
   const mob = matchMedia('(max-width: 820px)');
   const heroSrc = () => $$('video[data-src-m]').forEach(v => {
@@ -42,6 +54,7 @@
   const onScroll = () => {
     const y = window.scrollY, dy = y - lastY;
     nav.classList.toggle('is-solid', y > solidAt());
+    if (heroEl) nav.classList.toggle('is-over', y <= solidAt());   // пока шапка над первым кадром
     if (!menuOpen) {
       if (y < 80) nav.classList.remove('is-hidden');
       else if (dy > 4) nav.classList.add('is-hidden');
@@ -57,7 +70,7 @@
   const setMenu = open => {
     menuOpen = open;
     burger.setAttribute('aria-expanded', open);
-    burger.setAttribute('aria-label', open ? 'Закрыть меню' : 'Открыть меню');
+    burger.setAttribute('aria-label', open ? L.menuClose : L.menuOpen);
     menu.classList.toggle('is-open', open);
     menu.setAttribute('aria-hidden', !open);
     nav.classList.toggle('is-open', open);
@@ -91,11 +104,11 @@
     p.insertAdjacentHTML('beforeend', `
       <div class="player__big" aria-hidden="true"><span></span></div>
       <div class="player__ui">
-        <button class="player__btn" data-pp aria-label="Пауза">${ICON.pause}</button>
+        <button class="player__btn" data-pp aria-label="${L.pause}">${ICON.pause}</button>
         <span class="player__time" data-time>0:00 / 0:00</span>
-        <div class="player__bar" data-bar role="slider" aria-label="Перемотка" tabindex="0"><span class="player__fill" data-fill></span></div>
-        <button class="player__btn" data-mute aria-label="Звук">${ICON.muted}</button>
-        <input class="player__vol" data-vol type="range" min="0" max="1" step="0.01" value="0.5" aria-label="Громкость">
+        <div class="player__bar" data-bar role="slider" aria-label="${L.seek}" tabindex="0"><span class="player__fill" data-fill></span></div>
+        <button class="player__btn" data-mute aria-label="${L.sound}">${ICON.muted}</button>
+        <input class="player__vol" data-vol type="range" min="0" max="1" step="0.01" value="0.5" aria-label="${L.volume}">
       </div>`);
     const vol = $('[data-vol]', p);
     const paintVol = () => vol.style.setProperty('--v', (v.muted ? 0 : v.volume) * 100 + '%');
@@ -107,9 +120,9 @@
     const sync = () => {
       p.classList.toggle('is-paused', v.paused);
       pp.innerHTML = v.paused ? ICON.play : ICON.pause;
-      pp.setAttribute('aria-label', v.paused ? 'Смотреть' : 'Пауза');
+      pp.setAttribute('aria-label', v.paused ? L.watch : L.pause);
       mute.innerHTML = v.muted ? ICON.muted : ICON.sound;
-      mute.setAttribute('aria-label', v.muted ? 'Включить звук' : 'Выключить звук');
+      mute.setAttribute('aria-label', v.muted ? L.soundOn : L.soundOff);
     };
     const toggle = () => (v.paused ? v.play().catch(() => {}) : v.pause());
     pp.addEventListener('click', e => { e.stopPropagation(); toggle(); });
@@ -138,7 +151,7 @@
 
   /* курсор-кнопка «Шоурил ▶» / «Смотреть ▶»: центр кнопки — на кончике курсора */
   $$('[data-watch]').forEach(box => {
-    const label = box.dataset.label || 'Смотреть';
+    const label = box.dataset.label || L.watch;
     box.insertAdjacentHTML('beforeend',
       `<div class="hc hc--bg" aria-hidden="true"></div><div class="hc hc--fg" aria-hidden="true">${label} ${TRI}</div>` +
       `<span class="watch__m" aria-hidden="true">${label} ${TRI}</span>`);
@@ -242,7 +255,7 @@
 
     // курсор-плашка «тянуть», как «Смотреть»
     sec.classList.add('dragzone');
-    sec.insertAdjacentHTML('beforeend', '<div class="hc hc--bg" aria-hidden="true"></div><div class="hc hc--fg" aria-hidden="true">Листать</div>');
+    sec.insertAdjacentHTML('beforeend', `<div class="hc hc--bg" aria-hidden="true"></div><div class="hc hc--fg" aria-hidden="true">${L.drag}</div>`);
     const bg = $('.hc--bg', sec), fg = $('.hc--fg', sec);
     let px = 0, py = 0, cx = 0, cy = 0, craf = 0;
     function aim(e) { const r = sec.getBoundingClientRect(); cx = e.clientX - r.left - fg.offsetWidth / 2; cy = e.clientY - r.top - 22; }
@@ -269,7 +282,7 @@
     if (!touch) {
       const grid = $('.mosaic__grid', sec);
       sec.classList.add('dragzone');
-      sec.insertAdjacentHTML('beforeend', '<div class="hc hc--bg" aria-hidden="true"></div><div class="hc hc--fg" aria-hidden="true">Увеличить</div>');
+      sec.insertAdjacentHTML('beforeend', `<div class="hc hc--bg" aria-hidden="true"></div><div class="hc hc--fg" aria-hidden="true">${L.zoom}</div>`);
       const bg = $('.hc--bg', sec), fg = $('.hc--fg', sec);
       let px = 0, py = 0, cx = 0, cy = 0, raf = 0;
       const aim = e => { const r = sec.getBoundingClientRect(); cx = e.clientX - r.left - fg.offsetWidth / 2; cy = e.clientY - r.top - 22; };
@@ -286,7 +299,7 @@
       const close = () => { lb.classList.remove('is-open', 'is-hover'); lb.setAttribute('aria-hidden', 'true'); $('.lightbox__media', lb).innerHTML = ''; lenis && lenis.start(); };
       // курсор-плашка «Закрыть» — в той же стилистике, что «Увеличить»
       if (!touch) {
-        lb.insertAdjacentHTML('beforeend', '<div class="hc hc--bg" aria-hidden="true"></div><div class="hc hc--fg hc--x" aria-hidden="true" title="Закрыть"><i></i></div>');
+        lb.insertAdjacentHTML('beforeend', `<div class="hc hc--bg" aria-hidden="true"></div><div class="hc hc--fg hc--x" aria-hidden="true" title="${L.close}"><i></i></div>`);
         const bg = $('.hc--bg', lb), fg = $('.hc--fg', lb);
         let px = 0, py = 0, cx = 0, cy = 0, raf = 0;
         const aim = e => { cx = e.clientX - fg.offsetWidth / 2; cy = e.clientY - 22; };
@@ -412,7 +425,7 @@
     e.preventDefault();
     const d = $('.card__desc', c);
     if (!d.dataset.orig) d.dataset.orig = d.textContent;
-    d.textContent = 'Кейс переезжает на новый сайт — скоро здесь.';
+    d.textContent = L.caseSoon;
     setTimeout(() => (d.textContent = d.dataset.orig), 2200);
   }));
 
@@ -420,7 +433,7 @@
   $$('.lab-card[aria-disabled="true"]').forEach(c => c.addEventListener('click', e => {
     e.preventDefault();
     const t = $('.lab-card__tag', c); if (!t.dataset.orig) t.dataset.orig = t.textContent;
-    t.textContent = 'Скоро'; setTimeout(() => (t.textContent = t.dataset.orig), 1600);
+    t.textContent = L.soon; setTimeout(() => (t.textContent = t.dataset.orig), 1600);
   }));
 
   /* ---------- Фильтр по тегам ---------- */
@@ -434,26 +447,30 @@
   /* ---------- Копировать почту ---------- */
   $$('[data-copy]').forEach(b => b.addEventListener('click', async () => {
     try { await navigator.clipboard.writeText(b.dataset.copy); } catch (e) {}
-    const t = b.textContent; b.textContent = 'Скопировано ✓';
+    const t = b.textContent; b.textContent = L.copied;
     setTimeout(() => (b.textContent = t), 1600);
   }));
 
-  /* ---------- Живой статус: время в Геленджике, день недели, «что сейчас» ---------- */
-  const TZ = 'Europe/Moscow';                 // Геленджик живёт по московскому времени
-  // Температура моря: живые данные Open-Meteo (бухта Геленджика), кэш 3 часа.
-  // Пока ответа нет — среднее по месяцу.
+  /* ---------- Живой статус: время в городе, день недели, «что сейчас» ---------- */
+  // русская версия — Геленджик (живёт по московскому времени), английская — Таллин
+  const PLACE = EN
+    ? { city: 'Tallinn, Estonia', tz: 'Europe/Tallinn', sea: 'sea', lat: 59.5, lon: 24.75, key: 'kondyk-sea-tallinn' }
+    : { city: 'Геленджик', tz: 'Europe/Moscow', sea: 'море', lat: 44.55, lon: 38.05, key: 'kondyk-sea' };
+  const TZ = PLACE.tz;
+  // Температура моря: живые данные Open-Meteo, кэш 3 часа.
+  // Пока ответа нет: Геленджик — среднее по месяцу, Таллин — без температуры.
   const SEA_AVG = [8, 8, 9, 12, 17, 22, 25, 26, 22, 18, 14, 11];
   const fmtSea = t => `${t > 0 ? '+' : ''}${Math.round(t)}°`;
-  let SEA = fmtSea(SEA_AVG[new Date().getMonth()]);
+  let SEA = EN ? '' : fmtSea(SEA_AVG[new Date().getMonth()]);
   (async () => {
     await null; // дождаться объявления updateStatus ниже
-    const KEY = 'kondyk-sea';
+    const KEY = PLACE.key;
     try {
       const c = JSON.parse(localStorage.getItem(KEY) || 'null');
       if (c && Date.now() - c.at < 3 * 3600e3) { SEA = fmtSea(c.t); return updateStatus(); }
     } catch (e) {}
     try {
-      const r = await fetch('https://marine-api.open-meteo.com/v1/marine?latitude=44.55&longitude=38.05&current=sea_surface_temperature&timezone=Europe%2FMoscow');
+      const r = await fetch(`https://marine-api.open-meteo.com/v1/marine?latitude=${PLACE.lat}&longitude=${PLACE.lon}&current=sea_surface_temperature&timezone=${encodeURIComponent(TZ)}`);
       const t = (await r.json())?.current?.sea_surface_temperature;
       if (typeof t === 'number') {
         SEA = fmtSea(t);
@@ -462,7 +479,19 @@
       }
     } catch (e) {}
   })();
-  const pool = {
+  const pool = EN ? {
+    morning: ['Morning, having tea and going through my mail.'],
+    day: ['Sketching a storyboard in pencil. Still available.', 'Modelling an assembly mechanism. Tricky, but it seems to be working out.',
+      'Looking at new cases on Behance.', 'Setting up materials in Houdini. Write or call.',
+      'Listening to Daft Punk and sketching a 3D illustration. Available.', 'Looking out of the window. The clouds are very good today.',
+      'Rendering. Something good seems to be coming out.', 'Doing the paperwork. I do not like it, but I do it.'],
+    lunch: ['Lunch. Not for long, still available.'],
+    afternoon: ['Preparing adaptations. Phone and email are on.', 'Rendering. Something good seems to be coming out.',
+      'Modelling an assembly mechanism. Tricky, but it seems to be working out.'],
+    evening: ['Evening, editing to music.', 'Thinking over an idea.'],
+    night: ["Night here. I'll reply in the morning."],
+    weekend: ['Day off. If it is urgent, email me.']
+  } : {
     morning: ['Утро, пью чай и смотрю почту.'],
     day: ['Рисую раскадровку карандашом. Но я на связи.', 'Моделирую сборочный механизм. Сложно, но вроде что-то получается.',
       'Сижу, вдохновляюсь новыми кейсами на Behance.', 'Настраиваю материалы в Houdini. Пишите, звоните.',
@@ -486,8 +515,8 @@
   const seasonal = () => {
     const d = new Date(new Date().toLocaleString('en-US', { timeZone: TZ }));
     const out = [];
-    if (d.getMonth() === 11) out.push('Работаю над новогодними кейвижуалами. Скоро покажу.');
-    if (d.getMonth() === 11 && d.getDate() >= 15) out.push('Подвожу итоги года.');
+    if (d.getMonth() === 11) out.push(EN ? 'Working on New Year key visuals. Will show them soon.' : 'Работаю над новогодними кейвижуалами. Скоро покажу.');
+    if (d.getMonth() === 11 && d.getDate() >= 15) out.push(EN ? 'Looking back at the year.' : 'Подвожу итоги года.');
     return out;
   };
   const pick = (arr, seed) => arr[Math.abs(Math.sin(seed) * 10000 | 0) % arr.length];
@@ -497,7 +526,7 @@
     const slot = weekend && hh >= 9 && hh < 21 ? 'weekend'
       : hh < 8 ? 'night' : hh < 10 ? 'morning' : hh < 13 ? 'day' : hh < 14 ? 'lunch' : hh < 18 ? 'afternoon' : hh < 22 ? 'evening' : 'night';
     const d = new Date(); const seed = d.getUTCFullYear() * 1e5 + (d.getUTCMonth() + 1) * 1e3 + d.getUTCDate() * 30 + hh;
-    $$('[data-place]').forEach(el => (el.textContent = `Геленджик · ${time} · море ${SEA}`));
+    $$('[data-place]').forEach(el => (el.textContent = `${PLACE.city} · ${time}${SEA ? ` · ${PLACE.sea} ${SEA}` : ''}`));
     const list = (slot === 'day' || slot === 'afternoon') ? [...pool[slot], ...seasonal()] : pool[slot];
     const off = slot === 'night' || slot === 'weekend';         // ночь и выходные — лампочка фиолетовая
     $$('[data-now]').forEach(el => { el.textContent = pick(list, seed); el.classList.toggle('is-off', off); });

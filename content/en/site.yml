@@ -1,0 +1,41 @@
+# Английская версия (корень сайта): главная, контакты, тексты.
+# Пустые картинки, видео, счётчики и контакты берутся из content/site.yml — дублировать их не нужно.
+name: Sergey Kondyk
+role: Art director for complex projects
+seo_title: 'Sergey Kondyk, art director: films, interactive exhibits, launches'
+seo_description: 'Art director for complex projects: films, interactive exhibits, launches. I shape the idea, build the team and see it through. LOEWE, Gancia, Barilla, Raiffeisen Bank, Yandex.'
+og_title: Sergey Kondyk, art director for complex projects
+og_description: Films, interactive exhibits, launches. I shape the idea, build the team and see it through.
+og_image: /assets/og/og-home-en.jpg
+
+menu_who: Films, interactive exhibits, launches.
+
+hero:
+  label: Showreel
+
+intro: 'Sergey Kondyk is an art director for complex projects: films, interactive exhibits, launches.'
+intro_muted: I shape the idea, build the team and see it through.
+clients: [LOEWE, Gancia, Barilla, Raiffeisen Bank, Yandex]
+
+filters:
+  - { key: video, label: films }
+  - { key: onboarding, label: onboarding }
+  - { key: ui, label: interfaces and exhibits }
+  - { key: 3d, label: 3D }
+  - { key: illustration, label: illustration }
+  - { key: identity, label: identity }
+  - { key: shooting, label: video shooting }
+
+about: |-
+  For 15 years I have been making motion graphics and films, from start-ups to international campaigns. My work has been shown at OFFF and Behance Portfolio Review.
+
+  I start with one question: what do you want people to understand? Then I make it myself or bring in a team, and take responsibility for the result.
+about_llm: ''
+
+lab_note: ''
+lab_intro: ''
+
+city: Tallinn, Estonia
+# Ссылка целиком, например https://www.linkedin.com/in/... Пока пусто — LinkedIn на сайте не показывается.
+linkedin: ''
+footer_ask: Have a project? Write to me →

@@ -1,0 +1,135 @@
+slug: gancia
+title: Gancia
+published: true
+order: 3
+filters:
+- video
+- illustration
+card_desc: '150 years of an Italian winery in one film, opened by a QR code on the anniversary bottle'
+card_tags: '#archive #collage'
+card_layout: wide-right
+card_ratio: 16/9
+cover_type: slides
+cover_image: /assets/media/gancia-01.jpg
+cover_video: ''
+cover_slides:
+- /assets/media/gancia-02.jpg
+- /assets/media/gancia-05.jpg
+- /assets/media/gancia-04.jpg
+- /assets/media/gancia-03.jpg
+cover_alt: 'Gancia: Carlo Gancia, a collage from the archive'
+has_page: true
+seo_title: 'Gancia: 150 years of history in one film · Sergey Kondyk'
+seo_description: 'An animated film made from archive photos for the 150th anniversary of the Gancia winery. It opens by QR code on the anniversary bottle. Concept, art direction, animation.'
+hero_image: /assets/media/gancia/archive-tasting.jpg
+hero_alt: 'Gancia archive photo: people pouring sparkling wine and raising a toast'
+hero_focus: 50% 14%
+meta:
+- label: Type
+  value: animated brand film
+- label: Client
+  value: Gancia · Russian Standard
+- label: Scope
+  value: concept, art direction, animation
+h1: 'Gancia: 150 years of history in one film'
+lead: 'The Gancia winery turned 150. For the anniversary we made an animated film from archive photos, about time, people and traditions.
+
+
+  It is not an ad but the story of a family and a place. The film opens by QR code on the anniversary bottle of sparkling wine.'
+facts:
+- 150 years
+- QR code on the bottle
+- Archive
+- Collage
+blocks:
+- type: film
+  vimeo: https://vimeo.com/1055952371
+  poster: /assets/media/gancia/carlo.jpg
+  button: Watch
+  caption: Full film · with sound
+- type: mosaic
+  label: archive
+  text: 'This is what we had to work with: family photos, labels, posters and old advertising. It is only a small part of the archive. Each picture had to be found, cleaned up and fitted into the story.'
+  note: 13 out of hundreds of pictures
+  items:
+  - file: /assets/media/gancia/archive-tasting.jpg
+    caption: Tasting
+    alt: 'Gancia archive: tasting'
+    shape: auto
+  - file: /assets/media/gancia/archive-bottles-poster.jpg
+    caption: Fratelli Gancia poster
+    alt: 'Gancia archive: Fratelli Gancia poster'
+    shape: auto
+  - file: /assets/media/gancia/archive-ad.mp4
+    poster: /assets/media/gancia/archive-ad.jpg
+    caption: Old Asti Spumante Gancia commercial
+    alt: 'Gancia archive: old Asti Spumante Gancia commercial'
+    shape: big
+  - file: /assets/media/gancia/archive-car.jpg
+    caption: Americano Gancia
+    alt: 'Gancia archive: Americano Gancia'
+    shape: auto
+  - file: /assets/media/gancia/poster-moto.jpg
+    caption: Vermouth Bianco poster
+    alt: 'Gancia archive: Vermouth Bianco poster'
+    shape: auto
+  - file: /assets/media/gancia/archive-gate.jpg
+    caption: Gate of the Gancia winery in Canelli
+    alt: 'Gancia archive: gate of the Gancia winery in Canelli'
+    shape: auto
+  - file: /assets/media/gancia/archive-moscato-label.jpg
+    caption: Moscato label
+    alt: 'Gancia archive: Moscato label'
+    shape: auto
+  - file: /assets/media/gancia/archive-bottling.jpg
+    caption: Bottling
+    alt: 'Gancia archive: bottling'
+    shape: auto
+  - file: /assets/media/gancia/archive-ad-grapes.jpg
+    caption: Gancia advertisement
+    alt: 'Gancia archive: Gancia advertisement'
+    shape: auto
+  - file: /assets/media/gancia/archive-vermouth-label.jpg
+    caption: Vino Vermouth label
+    alt: 'Gancia archive: Vino Vermouth label'
+    shape: auto
+  - file: /assets/media/gancia/archive-harvest.jpg
+    caption: Grape harvest
+    alt: 'Gancia archive: grape harvest'
+    shape: auto
+  - file: /assets/media/gancia/archive-factory.jpg
+    caption: The Gancia winery in Canelli
+    alt: 'Gancia archive: the Gancia winery in Canelli'
+    shape: auto
+  - file: /assets/media/gancia/poster-bianco.jpg
+    caption: Vermouth Bianco Gancia poster
+    alt: 'Gancia archive: Vermouth Bianco Gancia poster'
+    shape: auto
+- type: text
+  label: collage
+  text: Archive photos, engravings and patches of colour. With an illustrator from Mexico we put together a collage that moves as if someone were leafing through an old family album.
+  quiet: false
+- type: carousel
+  label: frames
+  height: medium
+  items:
+  - file: /assets/media/gancia/gate.jpg
+    alt: Gate of the Gancia winery
+  - file: /assets/media/gancia/king.jpg
+    alt: King Victor Emmanuel II
+  - file: /assets/media/gancia/2020.jpg
+    alt: Gancia in 2020
+  - file: /assets/media/gancia/cellar.jpg
+    alt: The Gancia wine cellar
+credits:
+- name: Sergey Kondyk
+  role: concept, art direction, animation
+- name: Eduardo Ramon (Mexico)
+  role: illustrations
+- name: Denis Blinov
+  role: sound design
+client_credits:
+- name: Anastasia Mintyukova
+  role: brand manager, Roust
+- name: Sergey Efimov, Ekaterina Dmitrichenko
+  role: project managers, Roust

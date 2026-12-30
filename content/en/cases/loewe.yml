@@ -1,0 +1,119 @@
+slug: loewe
+title: LOEWE
+published: true
+order: 1
+filters:
+- video
+- illustration
+- 3d
+card_desc: A film for the brand's 100th anniversary
+card_tags: '#film #archive #3d'
+card_layout: medium-left
+card_ratio: 1/1
+cover_type: video
+cover_image: /assets/media/card-loewe.jpg
+cover_video: /assets/media/card-loewe.mp4
+cover_slides: []
+cover_alt: LOEWE, a film for the brand's 100th anniversary, a TV set in 3D
+has_page: true
+seo_title: 'LOEWE: a film for the brand''s 100th anniversary · Sergey Kondyk'
+seo_description: 'A centenary film for LOEWE: script, archive work, hand-drawn illustrations, old TVs rebuilt in 3D and six language versions.'
+hero_image: /assets/media/loewe/tv.jpg
+hero_alt: A LOEWE TV rebuilt in 3D
+meta:
+- label: Type
+  value: anniversary brand film
+- label: Client
+  value: LOEWE
+- label: Scope
+  value: script, visual style, 3D, animation, editing, colour grading, 6 language versions
+h1: 'LOEWE: one hundred years of engineering'
+lead: 'A centenary film for the German maker of TVs and audio, from the first television van of 1934 to today''s OLED screens.
+
+
+  We went through a century of archives, wrote the script, drew the illustrations by hand and rebuilt the old TVs in 3D. Then each of the six language versions got its own edit and animation.'
+facts:
+- 100 years of history
+- 6 languages
+- Film
+- 3D
+blocks:
+# Английская короткая версия: заменить здесь vimeo и poster
+- type: film
+  vimeo: https://vimeo.com/1056010866
+  poster: /assets/media/loewe/1934.jpg
+  button: Watch
+  caption: Full film · with sound
+- type: text
+  label: archive
+  text: The archive came first. We sorted hundreds of photos and videos from a hundred years, gave them one look and built a story people would want to watch.
+  quiet: false
+- type: pair
+  left: /assets/media/loewe/1951.jpg
+  left_alt: '1951: the first mass-produced LOEWE TV set'
+  right: /assets/media/loewe/1997.jpg
+  right_alt: '1997: LOEWE xelos@Media, the first TV with internet'
+  split: equal
+- type: media
+  file: /assets/media/loewe/2016.jpg
+  alt: '2016: LOEWE is the first to get Dolby Vision certification for OLED TVs'
+  caption: Each era is a separate scene with its own material and light
+  size: full
+- type: text
+  label: 3D
+  text: 'We rebuilt TVs from different years in 3D. You can see how well thought out they were: knobs, dials, speaker grilles, cabinet materials.'
+  quiet: false
+- type: media
+  file: /assets/media/loewe/3d-materials.mp4
+  poster: /assets/media/loewe/3d-materials.jpg
+  alt: 'Design system of the film: typeface, colours, 3D materials'
+  caption: 'Design system of the film: typeface, colours, materials'
+  size: full
+- type: media
+  file: /assets/media/loewe/speaker-close.jpg
+  alt: Close-up of the acoustic fabric on a LOEWE speaker
+  caption: 'Texture says more than words: fabric, metal, light'
+  size: full
+- type: photo_text
+  image: /assets/media/loewe/speaker.jpg
+  alt: LOEWE klang mr speaker
+  caption: LOEWE klang mr
+  text: We drew the illustrations, icons and backgrounds by hand, so that a hundred-year story would have a warm human voice, not a stock one.
+- type: carousel
+  label: illustrations
+  height: medium
+  items:
+  - file: /assets/media/loewe/parts.jpg
+    alt: 'Drawing: radio parts'
+    caption: Parts, drawn by hand
+  - file: /assets/media/loewe/circuits.jpg
+    alt: 'Drawings: circuits and boards'
+    caption: Circuits and boards
+  - file: /assets/media/loewe/icons-dark.jpg
+    alt: Illustrations for the LOEWE film on a dark background
+  - file: /assets/media/loewe/icons-light.jpg
+    alt: A set of hand-drawn illustrations for the LOEWE film
+  - file: /assets/media/loewe/press.jpg
+    alt: Magazine spreads about LOEWE
+    caption: Press and archive
+  - file: /assets/media/loewe/infographic.jpg
+    alt: 'LOEWE infographics: partners and growth'
+    caption: Infographics
+- type: media
+  file: /assets/media/loewe/storyboard.jpg
+  alt: Storyboard of the LOEWE film
+  caption: The whole film on one board
+  size: right
+- type: text
+  label: languages
+  text: Six language versions, each cut separately, with its own voice-over, titles and timing.
+  quiet: true
+credits:
+- name: Sergey Kondyk
+  role: script, visual style, art direction, animation, editing, 3D modelling, colour grading, voice casting
+- name: Tatiana Sorokina
+  role: producer
+- name: Anton Lugovskoy
+  role: graphic design
+- name: Denis Danin (Artman)
+  role: project support
