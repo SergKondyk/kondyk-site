@@ -1,0 +1,18 @@
+slug: yandex-plus
+title: Yandex Plus
+published: true
+order: 5
+filters:
+- video
+- onboarding
+- 3d
+card_desc: 'A summer campaign: onboarding, media screens, three formats'
+card_tags: '#onboarding #3d'
+card_layout: medium-right
+card_ratio: 2/1
+cover_type: video
+cover_image: /assets/media/card-yandex.jpg
+cover_video: /assets/media/card-yandex.mp4
+cover_slides: []
+cover_alt: 'Yandex Plus, a summer campaign, a frame from the film'
+has_page: false

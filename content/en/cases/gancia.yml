@@ -1,0 +1,22 @@
+slug: gancia
+title: Gancia
+published: true
+order: 3
+filters:
+- video
+- illustration
+card_desc: '150 years of history in one film, opened by a QR code on the anniversary bottle'
+card_tags: '#archive #collage'
+card_layout: wide-right
+card_ratio: 16/9
+cover_type: slides
+cover_image: /assets/media/gancia-01.jpg
+cover_video: ''
+cover_slides:
+- /assets/media/gancia-02.jpg
+- /assets/media/gancia-05.jpg
+- /assets/media/gancia-04.jpg
+- /assets/media/gancia-03.jpg
+cover_alt: 'Gancia: Carlo Gancia, a collage from the archive'
+age: 18+
+has_page: false
