@@ -26,7 +26,7 @@ meta:
 - label: Client
   value: LOEWE
 - label: Scope
-  value: script, style, 3D, animation, editing, colour grading, 6 language versions
+  value: script, visual style, 3D, animation, editing, colour grading, 6 language versions
 h1: 'LOEWE: one hundred years of engineering'
 lead: 'A centenary film for the German maker of TVs and audio, from the first television van of 1934 to today''s OLED screens.
 
@@ -46,7 +46,7 @@ blocks:
   caption: Full film · with sound
 - type: text
   label: archive
-  text: The archive came first. Hundreds of photos and videos from a hundred years had to be sorted, brought to one look and built into a story you want to watch, not leaf through.
+  text: The archive came first. We sorted hundreds of photos and videos from a hundred years, gave them one look and built a story people would want to watch.
   quiet: false
 - type: pair
   left: /assets/media/loewe/1951.jpg
@@ -106,11 +106,11 @@ blocks:
   size: right
 - type: text
   label: languages
-  text: 'Six language versions, each put together separately: its own voice-over, its own titles, its own edit to fit the length of the phrases.'
+  text: Six language versions, each cut separately, with its own voice-over, titles and timing.
   quiet: true
 credits:
 - name: Sergey Kondyk
-  role: script, style, art direction, animation, editing, 3D modelling, colour grading, voice casting
+  role: script, visual style, art direction, animation, editing, 3D modelling, colour grading, voice casting
 - name: Tatiana Sorokina
   role: producer
 - name: Anton Lugovskoy

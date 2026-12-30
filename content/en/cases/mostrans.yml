@@ -12,15 +12,15 @@ card_tags: '#interfaces #interactive'
 card_layout: medium-right
 card_ratio: 16/9
 cover_type: video
-cover_image: /assets/media/card-mostrans.jpg
-cover_video: /assets/media/card-mostrans.mp4
+cover_image: /assets/media/mostrans/trams.jpg
+cover_video: ''
 cover_slides: []
-cover_alt: 'Moscow Transport, interactive exhibits for a forum'
+cover_alt: 'Moscow Transport, interactive exhibits for a forum: an illustration with trams'
 has_page: true
 seo_title: 'Seven exhibits for an urban forum: Moscow Transport · Sergey Kondyk'
 seo_description: 'Seven interactive exhibits for Moscow Transport at the Moscow Urban Forum: concept, interfaces, 230 illustrations, 3D and animation in two months.'
-hero_image: /assets/media/mostrans/hero.jpg
-hero_alt: Menu of an interactive exhibit about the development of Moscow transport
+hero_image: /assets/media/mostrans/electrobus.jpg
+hero_alt: Electric bus in 3D, a frame from an interactive exhibit
 meta:
 - label: Type
   value: interactive exhibits
@@ -29,7 +29,7 @@ meta:
 - label: Scope
   value: concept, art direction, interfaces, animation, team management
 h1: Seven exhibits for an urban forum
-lead: 'Interactive exhibits for Moscow Transport at the Moscow Urban Forum: electric buses, charging stations, cycle lanes, passenger sociology. The starting point was a set of dry technical briefs.
+lead: 'Interactive exhibits for Moscow Transport at the Moscow Urban Forum: electric buses, charging stations, cycle lanes, passenger research. The starting point was a set of dry technical briefs.
 
 
   My job was to rethink them and bring every exhibit to life. For two months I led a team of designers, illustrators, 3D modellers and programmers.'
@@ -42,10 +42,9 @@ facts:
 blocks:
 - type: film
   video: /assets/media/mostrans/troika.mp4
-  preview: /assets/media/mostrans/overview.mp4
-  poster: /assets/media/mostrans/overview.jpg
+  poster: /assets/media/mostrans/velo.jpg
   button: Watch
-  caption: “Single ticketing system” exhibit · with sound
+  caption: “Unified ticketing” exhibit · with sound
 - type: text
   label: brief
   text: 'People are used to interactive screens. To make them stop, an exhibit needs character: emotion, humour, a clear interface and characters worth a closer look.'
@@ -106,7 +105,7 @@ credits:
 - name: Maxim Slyusarev
   role: producer
 - name: Anton Lugovskoy
-  role: interface layout
+  role: UI layout
 - name: Dasha Solnechnaya, Katya Voronina, Alina Us
   role: illustrations
 - name: Maxim Pashko, Leonid Kotov

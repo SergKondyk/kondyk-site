@@ -69,7 +69,8 @@ ${counters(ctx)}
 `.replace(/\n{2,}/g, '\n');
 }
 
-function nav(ctx, current, onHome, path = '') {
+// tone — тон первого кадра под шапкой: { d: компьютер, m: телефон }; нет кадра — нет и подложки
+function nav(ctx, current, onHome, path = '', tone = null) {
   const index = `${ctx.root}index.html`;
   const p = onHome ? '' : index;
   const { t } = ctx;
@@ -80,7 +81,7 @@ function nav(ctx, current, onHome, path = '') {
     ? `<video src="${asset(site.avatar_video)}" poster="${asset(site.avatar)}" muted loop playsinline autoplay></video>`
     : `<img src="${asset(site.avatar)}" alt="${esc(site.name)}, ${esc(site.role)}">`;
   return `
-<header class="nav" data-nav>
+<header class="nav${tone ? ` is-over over-${tone.d} over-m-${tone.m}` : ''}" data-nav>
   <a href="${index}" class="logo">${esc(site.name)}</a>
   <div class="nav__right">
     <nav class="nav__links" aria-label="${t.nav_label}">
@@ -222,7 +223,7 @@ export function home(ctx) {
     { '@type': 'WebSite', '@id': `${ctx.home}#site`, url: ctx.home, name: site.name, inLanguage: ctx.lang, publisher: { '@id': `${B}/#person` } }] };
   const clients = (site.clients || []).join(' · ') + ((site.clients_desktop_only || []).length ? `<span class="d-only"> · ${site.clients_desktop_only.join(' · ')}</span>` : '');
   return head(ctx, { title: site.seo_title, description: site.seo_description, og_title: site.og_title, og_description: site.og_description, og_image: site.og_image, path: '', ld })
-  + nav(ctx, '', true, '') + `
+  + nav(ctx, '', true, '', ctx.tone) + `
 <main>
   <section class="hero watch" aria-label="${t.showreel_label}" data-watch data-label="${esc(h.label || t.showreel)}" data-video="${asset(h.reel || h.video)}" data-poster="${asset(h.image)}" tabindex="0" role="button">
     <img src="${asset(h.image)}" alt="${t.showreel}: ${esc(site.name)}, ${esc(site.role)}">
@@ -388,7 +389,7 @@ export function casePage(ctx, c, next) {
     sourceOrganization: (c.meta || []).find(m => /клиент|client/i.test(m.label)) ? { '@type': 'Organization', name: c.meta.find(m => /клиент|client/i.test(m.label)).value } : undefined };
   return head(ctx, { title: c.seo_title || `${c.title} — ${t.case_title} · ${ctx.site.name}`, description: c.seo_description || c.card_desc,
     og_image: c.og_image || c.hero_image || c.cover_image, path: `${c.slug}.html`, type: 'article', ld, models: needsModels(c.blocks) })
-  + nav(ctx, 'work', false, `${c.slug}.html`) + `
+  + nav(ctx, 'work', false, `${c.slug}.html`, c.tone) + `
 <main>
   <section class="case-hero" aria-label="${esc(c.title)}">
     <img src="${asset(c.hero_image || c.cover_image)}" alt="${esc(c.hero_alt || c.title)}"${c.hero_focus ? ` style="object-position:${esc(c.hero_focus)}"` : ''}>

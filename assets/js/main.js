@@ -54,6 +54,7 @@
   const onScroll = () => {
     const y = window.scrollY, dy = y - lastY;
     nav.classList.toggle('is-solid', y > solidAt());
+    if (heroEl) nav.classList.toggle('is-over', y <= solidAt());   // пока шапка над первым кадром
     if (!menuOpen) {
       if (y < 80) nav.classList.remove('is-hidden');
       else if (dy > 4) nav.classList.add('is-hidden');
@@ -488,7 +489,7 @@
     afternoon: ['Preparing adaptations. Phone and email are on.', 'Rendering. Something good seems to be coming out.',
       'Modelling an assembly mechanism. Tricky, but it seems to be working out.'],
     evening: ['Evening, editing to music.', 'Thinking over an idea.'],
-    night: ['Night here. I will reply in the morning, or write to me on Telegram.'],
+    night: ["Night here. I'll reply in the morning."],
     weekend: ['Day off. If it is urgent, write to me on Telegram.']
   } : {
     morning: ['Утро, пью чай и смотрю почту.'],

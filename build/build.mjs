@@ -84,6 +84,31 @@ for (const ctx of [en, ru]) {
 const pair = p => en.files.has(p) && ru.files.has(p) ? { en: en.home + p, ru: ru.home + p } : null;
 en.pair = ru.pair = pair;
 
+// тон верхней полосы первого кадра (под именем и меню): светлый — тёмный текст, тёмный — белый
+async function topTone(p, focus, aspect) {
+  if (!sharp || !p) return 'dark';
+  try {
+    const img = sharp(path.join(ROOT, p.replace(/^\/+/, '')));
+    const { width: w, height: h } = await img.metadata();
+    const [fx, fy] = String(focus || '50% 50%').split(/\s+/).map(v => (parseFloat(v) || 0) / 100);
+    const cw = Math.min(w, h * aspect), ch = Math.min(h, w / aspect);            // как object-fit: cover
+    const box = { left: Math.round((w - cw) * fx), top: Math.round((h - ch) * fy), width: Math.floor(cw), height: Math.max(1, Math.floor(ch * 0.2)) };
+    const { data } = await img.extract(box).resize(48, 6, { fit: 'fill' }).toColourspace('srgb').removeAlpha().raw().toBuffer({ resolveWithObject: true });
+    const lin = v => (v /= 255) <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4;
+    let sum = 0;
+    for (let i = 0; i < data.length; i += 3) sum += 0.2126 * lin(data[i]) + 0.7152 * lin(data[i + 1]) + 0.0722 * lin(data[i + 2]);
+    return sum / (data.length / 3) > 0.4 ? 'light' : 'dark';
+  } catch { return 'dark'; }
+}
+for (const ctx of [en, ru]) {
+  const h = ctx.site.hero || {};
+  ctx.tone = { d: await topTone(h.image, '', 2560 / 600), m: await topTone(h.mobile_image || h.image, '', 4 / 5) };
+  for (const c of ctx.cases) {
+    const img = c.hero_image || c.cover_image;
+    c.tone = { d: await topTone(img, c.hero_focus, 2560 / 600), m: await topTone(img, c.hero_focus, 1) };
+  }
+}
+
 // плитка: размеры кадров, чтобы решить, какая плитка широкая, а какая высокая
 async function dims(p) {
   if (!p) return null;

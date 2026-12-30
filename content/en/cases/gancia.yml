@@ -5,7 +5,7 @@ order: 3
 filters:
 - video
 - illustration
-card_desc: '150 years of history in one film, opened by a QR code on the anniversary bottle'
+card_desc: '150 years of an Italian winery in one film, opened by a QR code on the anniversary bottle'
 card_tags: '#archive #collage'
 card_layout: wide-right
 card_ratio: 16/9
@@ -18,7 +18,6 @@ cover_slides:
 - /assets/media/gancia-04.jpg
 - /assets/media/gancia-03.jpg
 cover_alt: 'Gancia: Carlo Gancia, a collage from the archive'
-age: 18+
 has_page: true
 seo_title: 'Gancia: 150 years of history in one film · Sergey Kondyk'
 seo_description: 'An animated film made from archive photos for the 150th anniversary of the Gancia winery. It opens by QR code on the anniversary bottle. Concept, art direction, animation.'
@@ -75,8 +74,8 @@ blocks:
     alt: 'Gancia archive: Vermouth Bianco poster'
     shape: auto
   - file: /assets/media/gancia/archive-gate.jpg
-    caption: Gate of the Gancia works in Canelli
-    alt: 'Gancia archive: gate of the Gancia works in Canelli'
+    caption: Gate of the Gancia winery in Canelli
+    alt: 'Gancia archive: gate of the Gancia winery in Canelli'
     shape: auto
   - file: /assets/media/gancia/archive-moscato-label.jpg
     caption: Moscato label
@@ -99,8 +98,8 @@ blocks:
     alt: 'Gancia archive: grape harvest'
     shape: auto
   - file: /assets/media/gancia/archive-factory.jpg
-    caption: The Gancia works in Canelli
-    alt: 'Gancia archive: the Gancia works in Canelli'
+    caption: The Gancia winery in Canelli
+    alt: 'Gancia archive: the Gancia winery in Canelli'
     shape: auto
   - file: /assets/media/gancia/poster-bianco.jpg
     caption: Vermouth Bianco Gancia poster

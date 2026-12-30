@@ -598,6 +598,21 @@ body.is-lab{background-color:var(--bg);
     box-shadow:0 1px 0 var(--line)}
 }
 
+/* ===================== Шапка поверх первого кадра ===================== */
+/* имя и меню читаются на любом кадре: белый текст на мягком затемнении или тёмный — на осветлении.
+   Тон кадра определяет сборка (build.mjs, topTone), отдельно для компьютера и телефона */
+.nav.is-over:not(.is-open){mix-blend-mode:normal;color:var(--over-ink)}
+.nav.is-over::before{content:"";position:absolute;inset:0 0 -36px 0;z-index:-1;pointer-events:none;
+  background:linear-gradient(to bottom,rgb(var(--over-bg)/.68) 0%,rgb(var(--over-bg)/.58) 50%,rgb(var(--over-bg)/0) 100%)}
+.nav.is-over.is-open::before{content:none}
+.nav.is-over .lang__off{opacity:.8}
+.over-dark{--over-ink:#fff;--over-bg:0 0 0}
+.over-light{--over-ink:var(--ink);--over-bg:242 241 239}
+@media (max-width:820px){
+  .over-m-dark{--over-ink:#fff;--over-bg:0 0 0}
+  .over-m-light{--over-ink:var(--ink);--over-bg:242 241 239}
+}
+
 /* ===================== «Уменьшить движение» в настройках системы ===================== */
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}

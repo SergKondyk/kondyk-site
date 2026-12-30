@@ -684,8 +684,7 @@ content:
       - { name: role, label: Должность, type: string }
       - { name: intro, label: 'Главная: текст под шоурилом (чёрным)', type: text }
       - { name: intro_muted, label: 'Главная: продолжение (серым)', type: text }
-      - { name: clients, label: 'Клиенты (везде)', type: string, list: true }
-      - { name: clients_desktop_only, label: 'Клиенты (только на компьютере)', type: string, list: true }
+      - { name: clients, label: Клиенты, type: string, list: true }
       - name: hero
         label: Шоурил наверху главной
         type: object

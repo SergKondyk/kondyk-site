@@ -6,7 +6,7 @@ filters:
 - video
 - onboarding
 - 3d
-card_desc: 'A summer campaign: onboarding, media screens, three formats'
+card_desc: 'A summer campaign for Yandex''s subscription service: onboarding, digital screens, three formats'
 card_tags: '#onboarding #3d'
 card_layout: medium-right
 card_ratio: 2/1
@@ -16,8 +16,8 @@ cover_video: /assets/media/card-yandex.mp4
 cover_slides: []
 cover_alt: 'Yandex Plus, a summer campaign, a frame from the film'
 has_page: true
-seo_title: 'Yandex Plus: time for the seaside · Sergey Kondyk'
-seo_description: 'An animated summer campaign for the Yandex Plus travel option: onboarding, 3D objects, three formats, media screens. Script, 3D, design and animation by Sergey Kondyk.'
+seo_title: 'Yandex Plus: time for the sea · Sergey Kondyk'
+seo_description: 'An animated summer campaign for Yandex Plus: onboarding, 3D objects, three formats, digital screens. Script, 3D, design and animation by Sergey Kondyk.'
 hero_image: /assets/media/yandex/column.jpg
 hero_alt: Plus coins, a frame from the campaign
 meta:
@@ -27,11 +27,11 @@ meta:
   value: Yandex Plus
 - label: Scope
   value: script, 3D, design, animation, adaptations
-h1: Time for the seaside with the “For travellers” option
-lead: 'A big summer project for Yandex Plus: a guide for people who like to travel and collect bonuses.
+h1: 'Time for the sea: a summer campaign for Yandex Plus'
+lead: 'A big summer project for Yandex Plus, Yandex''s subscription service: a guide for people who love to travel and collect bonuses.
 
 
-  A month of intensive work: the style and objects of the campaign, three formats in full and short versions, design for media screens and other digital media.'
+  A month of intensive work: the style and campaign objects, three formats in full and short versions, design for digital screens and other digital media.'
 facts:
 - 1 month
 - 3 formats
@@ -46,8 +46,8 @@ blocks:
   caption: Onboarding · 30 sec · with sound
 - type: media
   file: /assets/media/yandex/strip.jpg
-  alt: '3D objects of the campaign: sneakers, armchair, ball, bottle, mask'
-  caption: Objects of the campaign
+  alt: '3D campaign objects: sneakers, armchair, ball, bottle, mask'
+  caption: Campaign objects
   size: band
 - type: pair
   left: /assets/media/yandex/still-207.jpg
@@ -70,7 +70,7 @@ blocks:
   text: A month means a lot of calls, edits and versions. It helps when the people on the other side are a pleasure to work with.
 - type: media
   file: /assets/media/yandex/dark.jpg
-  alt: Wide format for media screens
+  alt: Wide format for digital screens
   caption: Wide format · 3840 × 1166
   size: full
 - type: text
@@ -90,7 +90,7 @@ blocks:
   split: wide-left
 - type: text
   label: in real life
-  text: Media screens in the Yandex office. Enough words, see how it turned out.
+  text: Digital screens in the Yandex office. Enough words, see how it turned out.
   quiet: false
 - type: media
   file: /assets/media/yandex/office.mp4

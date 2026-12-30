@@ -5,7 +5,7 @@ order: 4
 filters:
 - video
 - 3d
-card_desc: 'A video presentation of an online school for the US market'
+card_desc: 'A film for a US online school that helps people move into tech'
 card_tags: '#3d #sound'
 card_layout: small-left
 card_ratio: 16/9
@@ -15,23 +15,23 @@ cover_video: /assets/media/card-careerist.mp4
 cover_slides: []
 cover_alt: 'careerist.com: 3D coins, a frame from the film'
 has_page: true
-seo_title: 'Careerist: a video presentation of an online school · Sergey Kondyk'
-seo_description: 'A video presentation of the online school Careerist for the US market: concept, art direction, 3D and animation, sound design that follows the rhythm of the film.'
+seo_title: 'Careerist: a promo film for an online school · Sergey Kondyk'
+seo_description: 'A promo film for the online school Careerist for the US market: concept, art direction, 3D and animation, sound design that follows the rhythm of the film.'
 hero_image: /assets/media/careerist/coins.jpg
 hero_alt: 'Careerist: 3D coins and a student with a laptop'
 hero_focus: 72% 11%
 meta:
 - label: Type
-  value: video presentation
+  value: promo film
 - label: Client
   value: Careerist (USA)
 - label: Scope
   value: concept, art direction, 3D, animation
 h1: 'Careerist: a guide to a new career'
-lead: 'An online school that teaches people to change profession and find a job in IT in the US. It needed a film that speaks to an American audience in its own language: bold, direct, no officialese.
+lead: 'An online school that helps people change careers and find tech jobs in the US. It needed a film that talks to Americans the way they talk: bold, direct, no jargon.
 
 
-  We made daring graphics, 3D and sound that works on a par with the picture: every hit and transition adds confidence.'
+  We made bold graphics, 3D and sound that carries as much weight as the picture. Every hit and every cut adds confidence.'
 facts:
 - USA
 - 3D
@@ -42,7 +42,7 @@ blocks:
   preview: /assets/media/careerist/intro.mp4
   poster: /assets/media/careerist/intro.jpg
   button: Watch
-  caption: Video presentation · with sound
+  caption: Promo film · with sound
 - type: text
   label: style
   text: 'Orange, large type, real people in a grid and 3D coins. The school looks confident and modern, but does not forget that studying is serious.'
