@@ -42,7 +42,7 @@ facts:
 blocks:
 - type: film
   video: /assets/media/mostrans/troika.mp4
-  poster: /assets/media/mostrans/velo.jpg
+  poster: /assets/media/mostrans/troika.jpg
   button: Watch
   caption: “Unified ticketing” exhibit · with sound
 - type: text
@@ -51,6 +51,7 @@ blocks:
   quiet: false
 - type: carousel
   label: screens
+  caption: Original screens, in Russian
   height: large
   items:
   - file: /assets/media/mostrans/screen-1.jpg

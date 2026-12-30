@@ -512,6 +512,7 @@ body.is-lab{background-color:var(--bg);
 .carousel__item{flex:none;margin:0}
 .carousel__item img,.carousel__item video{height:var(--ch);width:auto;max-width:none;display:block;background:var(--soft);-webkit-user-drag:none}
 .carousel__item figcaption{font:400 13px/1.4 var(--sans);color:var(--muted);padding-top:10px;max-width:40ch}
+.carousel__cap{font:400 13px/1.5 var(--sans);color:var(--muted);padding:10px var(--m) 0}
 .carousel--small{--ch:clamp(220px,32vw,420px)}
 .carousel--medium{--ch:clamp(280px,36vw,520px)}
 .carousel--large{--ch:clamp(320px,52vw,760px)}

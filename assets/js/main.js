@@ -490,7 +490,7 @@
       'Modelling an assembly mechanism. Tricky, but it seems to be working out.'],
     evening: ['Evening, editing to music.', 'Thinking over an idea.'],
     night: ["Night here. I'll reply in the morning."],
-    weekend: ['Day off. If it is urgent, write to me on Telegram.']
+    weekend: ['Day off. If it is urgent, email me.']
   } : {
     morning: ['Утро, пью чай и смотрю почту.'],
     day: ['Рисую раскадровку карандашом. Но я на связи.', 'Моделирую сборочный механизм. Сложно, но вроде что-то получается.',

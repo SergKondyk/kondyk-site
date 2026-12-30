@@ -88,6 +88,7 @@ components:
         label: Карусель
         fields:
           - { name: label, label: 'Подпись слева, например «кадры»', type: string, default: кадры }
+          - { name: caption, label: 'Подпись под каруселью (необязательно)', type: string }
           - name: height
             label: Высота
             type: select
@@ -224,6 +225,7 @@ components:
         label: Карусель
         fields:
           - { name: label, label: 'Подпись слева, например «frames»', type: string, default: frames }
+          - { name: caption, label: 'Подпись под каруселью (необязательно)', type: string }
           - name: height
             label: Высота
             type: select

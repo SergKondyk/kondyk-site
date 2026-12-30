@@ -342,7 +342,8 @@ function block(ctx, b) {
       <div class="carousel__rail" data-rail>
       ${items.map(i => `<figure class="carousel__item">${mediaEl(ctx, i.file, i.poster, i.alt || i.caption, { attrs: ' draggable="false"' })}${i.caption ? `<figcaption>${typo(ctx, up(i.caption))}</figcaption>` : ''}</figure>`).join('\n      ')}
       </div>
-    </div>
+    </div>${b.caption ? `
+    <p class="carousel__cap">${typo(ctx, b.caption)}</p>` : ''}
   </section>`;
     }
     case 'mosaic': {
