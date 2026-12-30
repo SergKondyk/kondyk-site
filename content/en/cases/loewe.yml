@@ -17,9 +17,9 @@ cover_slides: []
 cover_alt: LOEWE, a film for the brand's 100th anniversary, a TV set in 3D
 has_page: true
 seo_title: 'LOEWE: a film for the brand''s 100th anniversary · Sergey Kondyk'
-seo_description: 'A centenary film for LOEWE: script, archive work, hand-drawn illustrations, old sets rebuilt in 3D and six language versions.'
+seo_description: 'A centenary film for LOEWE: script, archive work, hand-drawn illustrations, old TVs rebuilt in 3D and six language versions.'
 hero_image: /assets/media/loewe/tv.jpg
-hero_alt: A LOEWE TV set rebuilt in 3D
+hero_alt: A LOEWE TV rebuilt in 3D
 meta:
 - label: Type
   value: anniversary brand film
@@ -31,7 +31,7 @@ h1: 'LOEWE: one hundred years of engineering'
 lead: 'A centenary film for the German maker of TVs and audio, from the first television van of 1934 to today''s OLED screens.
 
 
-  We went through a century of archives, wrote the script, drew the illustrations by hand and rebuilt the old sets in 3D. Then each of the six language versions got its own edit and animation.'
+  We went through a century of archives, wrote the script, drew the illustrations by hand and rebuilt the old TVs in 3D. Then each of the six language versions got its own edit and animation.'
 facts:
 - 100 years of history
 - 6 languages
@@ -61,7 +61,7 @@ blocks:
   size: full
 - type: text
   label: 3D
-  text: 'We rebuilt sets from different years in 3D. You can see how well thought out they were: knobs, dials, speaker grilles, cabinet materials.'
+  text: 'We rebuilt TVs from different years in 3D. You can see how well thought out they were: knobs, dials, speaker grilles, cabinet materials.'
   quiet: false
 - type: media
   file: /assets/media/loewe/3d-materials.mp4
